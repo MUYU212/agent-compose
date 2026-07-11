@@ -284,6 +284,16 @@ func BridgeRuntimeLLMStreamResponse(c echo.Context, resp *http.Response, inbound
 					}
 					textOpen = false
 				}
+				// Close any tool calls left open. chat_completions upstream never
+				// emits StreamToolInputEnd, so without this the function_call item
+				// stays in_progress and the agent never executes the call.
+				if toolCallTracker != nil {
+					if finishEvents := toolCallTracker.FinishPendingEvents(); len(finishEvents) > 0 {
+						if err := writeEvents(finishEvents); err != nil {
+							return err
+						}
+					}
+				}
 			}
 		}
 		events, encodeErr := encoder.Encode(part)
