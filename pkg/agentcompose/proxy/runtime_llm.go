@@ -251,6 +251,16 @@ func BridgeRuntimeLLMStreamResponse(c echo.Context, resp *http.Response, inbound
 		return nil
 	}
 	textOpen := false
+	// toolCallTracker compensates for the bridge library's Responses stream
+	// encoder, which emits response.function_call_arguments.done for streamed
+	// tool input (StreamToolInputEnd) but never the matching
+	// response.output_item.done. Without it, clients that rely on
+	// output_item.done to materialise a completed function/custom tool call
+	// never see one. Only the Responses inbound protocol produces these events.
+	var toolCallTracker *responsesToolCallTracker
+	if inboundProtocol == protocolbridge.ProtocolOpenAIResponses {
+		toolCallTracker = newResponsesToolCallTracker()
+	}
 	encodePart := func(part protocolbridge.StreamPart) error {
 		if inboundProtocol == protocolbridge.ProtocolOpenAIResponses {
 			switch part.Type {
@@ -280,7 +290,24 @@ func BridgeRuntimeLLMStreamResponse(c echo.Context, resp *http.Response, inbound
 		if encodeErr != nil {
 			return encodeErr
 		}
-		return writeEvents(events)
+		if toolCallTracker != nil {
+			for _, event := range events {
+				toolCallTracker.Observe(event)
+			}
+		}
+		if err := writeEvents(events); err != nil {
+			return err
+		}
+		// Synthesize the response.output_item.done event the encoder omits for
+		// streamed function/custom tool input.
+		if toolCallTracker != nil && part.Type == protocolbridge.StreamToolInputEnd {
+			if doneEvent, ok := toolCallTracker.OutputItemDoneAfter(events); ok {
+				if err := writeEvents([]protocolbridge.RawStreamEvent{doneEvent}); err != nil {
+					return err
+				}
+			}
+		}
+		return nil
 	}
 	err = llms.ReadRawSSEEvents(resp.Body, func(event protocolbridge.RawStreamEvent) error {
 		parts, decodeErr := decoder.Decode(event)
