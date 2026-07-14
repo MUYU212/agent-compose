@@ -30,9 +30,11 @@ func (s fakeAgentDefinitionStore) GetAgentDefinition(context.Context, string) (d
 }
 
 type fakeAgentRuntime struct {
-	specs        []domain.ExecSpec
-	streamChunks []domain.ExecChunk
-	result       domain.ExecResult
+	specs         []domain.ExecSpec
+	streamChunks  []domain.ExecChunk
+	result        domain.ExecResult
+	waitForCancel bool
+	started       chan struct{}
 }
 
 func (r *fakeAgentRuntime) EnsureSandbox(context.Context, *domain.Sandbox, domain.VMState, domain.ProxyState) (domain.SandboxVMInfo, error) {
@@ -51,12 +53,19 @@ func (r *fakeAgentRuntime) Exec(context.Context, *domain.Sandbox, domain.VMState
 	return domain.ExecResult{}, nil
 }
 
-func (r *fakeAgentRuntime) ExecStream(_ context.Context, _ *domain.Sandbox, _ domain.VMState, spec domain.ExecSpec, stream domain.ExecStreamWriter) (domain.ExecResult, error) {
+func (r *fakeAgentRuntime) ExecStream(ctx context.Context, _ *domain.Sandbox, _ domain.VMState, spec domain.ExecSpec, stream domain.ExecStreamWriter) (domain.ExecResult, error) {
 	r.specs = append(r.specs, spec)
 	for _, chunk := range r.streamChunks {
 		if stream != nil {
 			stream(chunk)
 		}
+	}
+	if r.waitForCancel {
+		if r.started != nil {
+			close(r.started)
+		}
+		<-ctx.Done()
+		return r.result, ctx.Err()
 	}
 	if r.result.Stdout != "" || r.result.Stderr != "" || r.result.Output != "" || r.result.ExitCode != 0 || r.result.Success {
 		return r.result, nil

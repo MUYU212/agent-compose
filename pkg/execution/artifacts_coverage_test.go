@@ -47,6 +47,9 @@ func TestCellArtifactsAndAgentFilesWorkflows(t *testing.T) {
 	if config := AgentConfigFromDefinition(domain.AgentDefinition{Provider: "opencode", Model: "ignored", EnvItems: []domain.SandboxEnvVar{{Name: "OPENCODE_MODEL", Value: "env-model"}}}, "codex"); config.Model != "env-model" {
 		t.Fatalf("AgentConfigFromDefinition opencode = %#v", config)
 	}
+	if config := AgentConfigFromDefinition(domain.AgentDefinition{Provider: "opencode", Model: "provider/model"}, "codex"); config.Model != "provider/model" {
+		t.Fatalf("AgentConfigFromDefinition opencode definition model = %#v", config)
+	}
 	ApplyAgentProviderEnv(nil, []domain.SandboxEnvVar{{Name: "A", Value: "1"}})
 	sessionEnvTarget := &domain.Sandbox{EnvItems: []domain.SandboxEnvVar{{Name: "A", Value: "session"}}}
 	ApplyAgentProviderEnv(sessionEnvTarget, []domain.SandboxEnvVar{{Name: "A", Value: "agent"}, {Name: "B", Value: "agent"}})

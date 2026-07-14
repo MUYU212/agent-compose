@@ -328,7 +328,7 @@ describe("ClaudeRunner", () => {
       }
 
       expect(stdio.stderr).toContain("[tool:Edit]");
-      expect(stdio.stderr).toContain("answer");
+      expect(stdio.stdout).toContain("answer");
       expect(stdio.stderr).toContain("thinking");
     });
   });

@@ -20,7 +20,9 @@ func AgentConfigFromDefinition(agent domain.AgentDefinition, fallbackProvider st
 	}
 	model := strings.TrimSpace(agent.Model)
 	if provider == "opencode" {
-		model = strings.TrimSpace(domain.SandboxEnvMap(agent.EnvItems)["OPENCODE_MODEL"])
+		if envModel := strings.TrimSpace(domain.SandboxEnvMap(agent.EnvItems)["OPENCODE_MODEL"]); envModel != "" {
+			model = envModel
+		}
 	}
 	return AgentConfig{
 		Provider:          provider,

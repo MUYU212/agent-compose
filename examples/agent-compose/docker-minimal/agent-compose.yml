@@ -3,6 +3,7 @@ name: docker-minimal
 agents:
   reviewer:
     provider: codex
+    model: deepseek-v4-flash
     image: agent-compose-guest:latest
     driver:
       docker: {}

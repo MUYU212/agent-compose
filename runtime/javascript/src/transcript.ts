@@ -42,6 +42,13 @@ export class TranscriptWriter implements TextWriter {
     this.write(text.endsWith("\n") ? text : `${text}\n`);
   }
 
+  visible(text: string): void {
+    if (!text) return;
+    const normalized = normalizeNewlines(text);
+    this.chunks.push(normalized);
+    process.stdout.write(normalized);
+  }
+
   transcript(): string {
     return this.chunks.join("").trimEnd();
   }

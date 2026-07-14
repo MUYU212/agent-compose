@@ -7,6 +7,7 @@ export interface AgentResult {
   stopReason: string;
   finalText: string;
   transcript: string;
+  thinkingText?: string;
   stderr: string;
 }
 

@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import process from "node:process";
 import { flattenEnvMap } from "../mcp-config.js";
 import { uniqueDirectories } from "../paths.js";
 import { readStoredThread, writeStoredThread } from "../session-state.js";
@@ -77,6 +78,7 @@ function toClaudeMCPConfig(config: Record<string, unknown> | undefined): Record<
 export class ClaudeRunner {
   private readonly writer = new TranscriptWriter();
   private readonly pendingToolUses = new Map<string, PendingToolUse>();
+  private readonly thinkingChunks: string[] = [];
 
   constructor(private readonly options: RunnerOptions) {}
 
@@ -175,11 +177,12 @@ export class ClaudeRunner {
       return;
     }
     if (delta?.type === "text_delta" && typeof delta.text === "string") {
-      this.writer.write(delta.text);
+      this.writer.visible(delta.text);
       return;
     }
     if (delta?.type === "thinking_delta" && typeof delta.thinking === "string") {
-      this.writer.write(delta.thinking);
+      this.thinkingChunks.push(delta.thinking);
+      process.stderr.write(delta.thinking);
     }
   }
 
@@ -197,6 +200,7 @@ export class ClaudeRunner {
       stopReason: "completed",
       finalText: "",
       transcript: "",
+      thinkingText: "",
       stderr: "",
     };
 
@@ -209,18 +213,16 @@ export class ClaudeRunner {
             this.handleStreamEvent(message);
             break;
           case "assistant": {
-            if (!result.finalText) {
-              const assistantMessage = message.message as Record<string, unknown> | undefined;
-              const content = assistantMessage?.content;
-              const textBlocks = Array.isArray(content)
-                ? content
-                  .filter((item) => (item as Record<string, unknown>)?.type === "text")
-                  .map((item) => String((item as Record<string, unknown>).text || ""))
-                  .join("")
-                : "";
-              if (textBlocks) {
-                result.finalText = textBlocks;
-              }
+            const assistantMessage = message.message as Record<string, unknown> | undefined;
+            const content = assistantMessage?.content;
+            const textBlocks = Array.isArray(content)
+              ? content
+                .filter((item) => (item as Record<string, unknown>)?.type === "text")
+                .map((item) => String((item as Record<string, unknown>).text || ""))
+                .join("")
+              : "";
+            if (textBlocks) {
+              result.finalText = textBlocks;
             }
             break;
           }
@@ -269,6 +271,10 @@ export class ClaudeRunner {
     }
 
     result.transcript = this.writer.transcript();
+    result.thinkingText = this.thinkingChunks.join("").trimEnd();
+    if (result.transcript) {
+      process.stdout.write("\n");
+    }
     if (!result.finalText && result.transcript) {
       result.finalText = result.transcript;
     }

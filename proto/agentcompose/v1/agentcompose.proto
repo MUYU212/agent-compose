@@ -47,6 +47,10 @@ service ConfigService {
   rpc GetRuntimeConfig(google.protobuf.Empty) returns (RuntimeConfigResponse);
   rpc GetGlobalEnvConfig(google.protobuf.Empty) returns (GlobalEnvConfigResponse);
   rpc UpdateGlobalEnvConfig(UpdateGlobalEnvConfigRequest) returns (GlobalEnvConfigResponse);
+  rpc ListLLMProviderConfigs(ListLLMProviderConfigsRequest) returns (ListLLMProviderConfigsResponse);
+  rpc SaveLLMProviderConfig(SaveLLMProviderConfigRequest) returns (LLMProviderConfigResponse);
+  rpc DeleteLLMProviderConfig(DeleteLLMProviderConfigRequest) returns (google.protobuf.Empty);
+  rpc TestLLMProviderConfig(TestLLMProviderConfigRequest) returns (TestLLMProviderConfigResponse);
   rpc GetCapabilityGatewayConfig(google.protobuf.Empty) returns (CapabilityGatewayConfig);
   rpc UpdateCapabilityGatewayConfig(UpdateCapabilityGatewayConfigRequest) returns (CapabilityGatewayConfig);
   rpc ListWorkspaceConfigs(google.protobuf.Empty) returns (ListWorkspaceConfigsResponse);
@@ -537,6 +541,73 @@ message UpdateGlobalEnvConfigRequest {
 
 message GlobalEnvConfigResponse {
   repeated SessionEnvVar env_items = 1;
+}
+
+message LLMProviderModelConfig {
+  string model_id = 1;
+  string name = 2;
+  string description = 3;
+  bool default_model = 4;
+  bool enabled = 5;
+  string wire_api = 6;
+  int32 weight = 7;
+  string scope = 8;
+}
+
+message LLMProviderConfig {
+  string provider_id = 1;
+  string name = 2;
+  string provider_type = 3;
+  string default_wire_api = 4;
+  string base_url = 5;
+  bool api_key_set = 6;
+  string auth_header = 7;
+  string auth_scheme = 8;
+  string headers_json = 9;
+  bool use_generic_responses_text_parts = 10;
+  int32 weight = 11;
+  bool enabled = 12;
+  string scope = 13;
+  bool editable = 14;
+  string created_at = 15;
+  string updated_at = 16;
+  repeated LLMProviderModelConfig models = 17;
+  int32 active_facade_token_count = 18;
+}
+
+message ListLLMProviderConfigsRequest {
+  bool include_auto = 1;
+}
+
+message ListLLMProviderConfigsResponse {
+  repeated LLMProviderConfig providers = 1;
+}
+
+message SaveLLMProviderConfigRequest {
+  LLMProviderConfig provider = 1;
+  string api_key = 2;
+  bool clear_api_key = 3;
+}
+
+message LLMProviderConfigResponse {
+  LLMProviderConfig provider = 1;
+}
+
+message DeleteLLMProviderConfigRequest {
+  string provider_id = 1;
+}
+
+message TestLLMProviderConfigRequest {
+  LLMProviderConfig provider = 1;
+  string api_key = 2;
+  string model_id = 3;
+}
+
+message TestLLMProviderConfigResponse {
+  bool ok = 1;
+  string error = 2;
+  int64 latency_ms = 3;
+  string model = 4;
 }
 
 message CapabilityGatewayConfig {

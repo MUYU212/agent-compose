@@ -123,6 +123,18 @@ const (
 	// ConfigServiceUpdateGlobalEnvConfigProcedure is the fully-qualified name of the ConfigService's
 	// UpdateGlobalEnvConfig RPC.
 	ConfigServiceUpdateGlobalEnvConfigProcedure = "/agentcompose.v1.ConfigService/UpdateGlobalEnvConfig"
+	// ConfigServiceListLLMProviderConfigsProcedure is the fully-qualified name of the ConfigService's
+	// ListLLMProviderConfigs RPC.
+	ConfigServiceListLLMProviderConfigsProcedure = "/agentcompose.v1.ConfigService/ListLLMProviderConfigs"
+	// ConfigServiceSaveLLMProviderConfigProcedure is the fully-qualified name of the ConfigService's
+	// SaveLLMProviderConfig RPC.
+	ConfigServiceSaveLLMProviderConfigProcedure = "/agentcompose.v1.ConfigService/SaveLLMProviderConfig"
+	// ConfigServiceDeleteLLMProviderConfigProcedure is the fully-qualified name of the ConfigService's
+	// DeleteLLMProviderConfig RPC.
+	ConfigServiceDeleteLLMProviderConfigProcedure = "/agentcompose.v1.ConfigService/DeleteLLMProviderConfig"
+	// ConfigServiceTestLLMProviderConfigProcedure is the fully-qualified name of the ConfigService's
+	// TestLLMProviderConfig RPC.
+	ConfigServiceTestLLMProviderConfigProcedure = "/agentcompose.v1.ConfigService/TestLLMProviderConfig"
 	// ConfigServiceGetCapabilityGatewayConfigProcedure is the fully-qualified name of the
 	// ConfigService's GetCapabilityGatewayConfig RPC.
 	ConfigServiceGetCapabilityGatewayConfigProcedure = "/agentcompose.v1.ConfigService/GetCapabilityGatewayConfig"
@@ -991,6 +1003,10 @@ type ConfigServiceClient interface {
 	GetRuntimeConfig(context.Context, *connect.Request[emptypb.Empty]) (*connect.Response[v1.RuntimeConfigResponse], error)
 	GetGlobalEnvConfig(context.Context, *connect.Request[emptypb.Empty]) (*connect.Response[v1.GlobalEnvConfigResponse], error)
 	UpdateGlobalEnvConfig(context.Context, *connect.Request[v1.UpdateGlobalEnvConfigRequest]) (*connect.Response[v1.GlobalEnvConfigResponse], error)
+	ListLLMProviderConfigs(context.Context, *connect.Request[v1.ListLLMProviderConfigsRequest]) (*connect.Response[v1.ListLLMProviderConfigsResponse], error)
+	SaveLLMProviderConfig(context.Context, *connect.Request[v1.SaveLLMProviderConfigRequest]) (*connect.Response[v1.LLMProviderConfigResponse], error)
+	DeleteLLMProviderConfig(context.Context, *connect.Request[v1.DeleteLLMProviderConfigRequest]) (*connect.Response[emptypb.Empty], error)
+	TestLLMProviderConfig(context.Context, *connect.Request[v1.TestLLMProviderConfigRequest]) (*connect.Response[v1.TestLLMProviderConfigResponse], error)
 	GetCapabilityGatewayConfig(context.Context, *connect.Request[emptypb.Empty]) (*connect.Response[v1.CapabilityGatewayConfig], error)
 	UpdateCapabilityGatewayConfig(context.Context, *connect.Request[v1.UpdateCapabilityGatewayConfigRequest]) (*connect.Response[v1.CapabilityGatewayConfig], error)
 	ListWorkspaceConfigs(context.Context, *connect.Request[emptypb.Empty]) (*connect.Response[v1.ListWorkspaceConfigsResponse], error)
@@ -1026,6 +1042,30 @@ func NewConfigServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			httpClient,
 			baseURL+ConfigServiceUpdateGlobalEnvConfigProcedure,
 			connect.WithSchema(configServiceMethods.ByName("UpdateGlobalEnvConfig")),
+			connect.WithClientOptions(opts...),
+		),
+		listLLMProviderConfigs: connect.NewClient[v1.ListLLMProviderConfigsRequest, v1.ListLLMProviderConfigsResponse](
+			httpClient,
+			baseURL+ConfigServiceListLLMProviderConfigsProcedure,
+			connect.WithSchema(configServiceMethods.ByName("ListLLMProviderConfigs")),
+			connect.WithClientOptions(opts...),
+		),
+		saveLLMProviderConfig: connect.NewClient[v1.SaveLLMProviderConfigRequest, v1.LLMProviderConfigResponse](
+			httpClient,
+			baseURL+ConfigServiceSaveLLMProviderConfigProcedure,
+			connect.WithSchema(configServiceMethods.ByName("SaveLLMProviderConfig")),
+			connect.WithClientOptions(opts...),
+		),
+		deleteLLMProviderConfig: connect.NewClient[v1.DeleteLLMProviderConfigRequest, emptypb.Empty](
+			httpClient,
+			baseURL+ConfigServiceDeleteLLMProviderConfigProcedure,
+			connect.WithSchema(configServiceMethods.ByName("DeleteLLMProviderConfig")),
+			connect.WithClientOptions(opts...),
+		),
+		testLLMProviderConfig: connect.NewClient[v1.TestLLMProviderConfigRequest, v1.TestLLMProviderConfigResponse](
+			httpClient,
+			baseURL+ConfigServiceTestLLMProviderConfigProcedure,
+			connect.WithSchema(configServiceMethods.ByName("TestLLMProviderConfig")),
 			connect.WithClientOptions(opts...),
 		),
 		getCapabilityGatewayConfig: connect.NewClient[emptypb.Empty, v1.CapabilityGatewayConfig](
@@ -1072,6 +1112,10 @@ type configServiceClient struct {
 	getRuntimeConfig              *connect.Client[emptypb.Empty, v1.RuntimeConfigResponse]
 	getGlobalEnvConfig            *connect.Client[emptypb.Empty, v1.GlobalEnvConfigResponse]
 	updateGlobalEnvConfig         *connect.Client[v1.UpdateGlobalEnvConfigRequest, v1.GlobalEnvConfigResponse]
+	listLLMProviderConfigs        *connect.Client[v1.ListLLMProviderConfigsRequest, v1.ListLLMProviderConfigsResponse]
+	saveLLMProviderConfig         *connect.Client[v1.SaveLLMProviderConfigRequest, v1.LLMProviderConfigResponse]
+	deleteLLMProviderConfig       *connect.Client[v1.DeleteLLMProviderConfigRequest, emptypb.Empty]
+	testLLMProviderConfig         *connect.Client[v1.TestLLMProviderConfigRequest, v1.TestLLMProviderConfigResponse]
 	getCapabilityGatewayConfig    *connect.Client[emptypb.Empty, v1.CapabilityGatewayConfig]
 	updateCapabilityGatewayConfig *connect.Client[v1.UpdateCapabilityGatewayConfigRequest, v1.CapabilityGatewayConfig]
 	listWorkspaceConfigs          *connect.Client[emptypb.Empty, v1.ListWorkspaceConfigsResponse]
@@ -1093,6 +1137,26 @@ func (c *configServiceClient) GetGlobalEnvConfig(ctx context.Context, req *conne
 // UpdateGlobalEnvConfig calls agentcompose.v1.ConfigService.UpdateGlobalEnvConfig.
 func (c *configServiceClient) UpdateGlobalEnvConfig(ctx context.Context, req *connect.Request[v1.UpdateGlobalEnvConfigRequest]) (*connect.Response[v1.GlobalEnvConfigResponse], error) {
 	return c.updateGlobalEnvConfig.CallUnary(ctx, req)
+}
+
+// ListLLMProviderConfigs calls agentcompose.v1.ConfigService.ListLLMProviderConfigs.
+func (c *configServiceClient) ListLLMProviderConfigs(ctx context.Context, req *connect.Request[v1.ListLLMProviderConfigsRequest]) (*connect.Response[v1.ListLLMProviderConfigsResponse], error) {
+	return c.listLLMProviderConfigs.CallUnary(ctx, req)
+}
+
+// SaveLLMProviderConfig calls agentcompose.v1.ConfigService.SaveLLMProviderConfig.
+func (c *configServiceClient) SaveLLMProviderConfig(ctx context.Context, req *connect.Request[v1.SaveLLMProviderConfigRequest]) (*connect.Response[v1.LLMProviderConfigResponse], error) {
+	return c.saveLLMProviderConfig.CallUnary(ctx, req)
+}
+
+// DeleteLLMProviderConfig calls agentcompose.v1.ConfigService.DeleteLLMProviderConfig.
+func (c *configServiceClient) DeleteLLMProviderConfig(ctx context.Context, req *connect.Request[v1.DeleteLLMProviderConfigRequest]) (*connect.Response[emptypb.Empty], error) {
+	return c.deleteLLMProviderConfig.CallUnary(ctx, req)
+}
+
+// TestLLMProviderConfig calls agentcompose.v1.ConfigService.TestLLMProviderConfig.
+func (c *configServiceClient) TestLLMProviderConfig(ctx context.Context, req *connect.Request[v1.TestLLMProviderConfigRequest]) (*connect.Response[v1.TestLLMProviderConfigResponse], error) {
+	return c.testLLMProviderConfig.CallUnary(ctx, req)
 }
 
 // GetCapabilityGatewayConfig calls agentcompose.v1.ConfigService.GetCapabilityGatewayConfig.
@@ -1130,6 +1194,10 @@ type ConfigServiceHandler interface {
 	GetRuntimeConfig(context.Context, *connect.Request[emptypb.Empty]) (*connect.Response[v1.RuntimeConfigResponse], error)
 	GetGlobalEnvConfig(context.Context, *connect.Request[emptypb.Empty]) (*connect.Response[v1.GlobalEnvConfigResponse], error)
 	UpdateGlobalEnvConfig(context.Context, *connect.Request[v1.UpdateGlobalEnvConfigRequest]) (*connect.Response[v1.GlobalEnvConfigResponse], error)
+	ListLLMProviderConfigs(context.Context, *connect.Request[v1.ListLLMProviderConfigsRequest]) (*connect.Response[v1.ListLLMProviderConfigsResponse], error)
+	SaveLLMProviderConfig(context.Context, *connect.Request[v1.SaveLLMProviderConfigRequest]) (*connect.Response[v1.LLMProviderConfigResponse], error)
+	DeleteLLMProviderConfig(context.Context, *connect.Request[v1.DeleteLLMProviderConfigRequest]) (*connect.Response[emptypb.Empty], error)
+	TestLLMProviderConfig(context.Context, *connect.Request[v1.TestLLMProviderConfigRequest]) (*connect.Response[v1.TestLLMProviderConfigResponse], error)
 	GetCapabilityGatewayConfig(context.Context, *connect.Request[emptypb.Empty]) (*connect.Response[v1.CapabilityGatewayConfig], error)
 	UpdateCapabilityGatewayConfig(context.Context, *connect.Request[v1.UpdateCapabilityGatewayConfigRequest]) (*connect.Response[v1.CapabilityGatewayConfig], error)
 	ListWorkspaceConfigs(context.Context, *connect.Request[emptypb.Empty]) (*connect.Response[v1.ListWorkspaceConfigsResponse], error)
@@ -1161,6 +1229,30 @@ func NewConfigServiceHandler(svc ConfigServiceHandler, opts ...connect.HandlerOp
 		ConfigServiceUpdateGlobalEnvConfigProcedure,
 		svc.UpdateGlobalEnvConfig,
 		connect.WithSchema(configServiceMethods.ByName("UpdateGlobalEnvConfig")),
+		connect.WithHandlerOptions(opts...),
+	)
+	configServiceListLLMProviderConfigsHandler := connect.NewUnaryHandler(
+		ConfigServiceListLLMProviderConfigsProcedure,
+		svc.ListLLMProviderConfigs,
+		connect.WithSchema(configServiceMethods.ByName("ListLLMProviderConfigs")),
+		connect.WithHandlerOptions(opts...),
+	)
+	configServiceSaveLLMProviderConfigHandler := connect.NewUnaryHandler(
+		ConfigServiceSaveLLMProviderConfigProcedure,
+		svc.SaveLLMProviderConfig,
+		connect.WithSchema(configServiceMethods.ByName("SaveLLMProviderConfig")),
+		connect.WithHandlerOptions(opts...),
+	)
+	configServiceDeleteLLMProviderConfigHandler := connect.NewUnaryHandler(
+		ConfigServiceDeleteLLMProviderConfigProcedure,
+		svc.DeleteLLMProviderConfig,
+		connect.WithSchema(configServiceMethods.ByName("DeleteLLMProviderConfig")),
+		connect.WithHandlerOptions(opts...),
+	)
+	configServiceTestLLMProviderConfigHandler := connect.NewUnaryHandler(
+		ConfigServiceTestLLMProviderConfigProcedure,
+		svc.TestLLMProviderConfig,
+		connect.WithSchema(configServiceMethods.ByName("TestLLMProviderConfig")),
 		connect.WithHandlerOptions(opts...),
 	)
 	configServiceGetCapabilityGatewayConfigHandler := connect.NewUnaryHandler(
@@ -1207,6 +1299,14 @@ func NewConfigServiceHandler(svc ConfigServiceHandler, opts ...connect.HandlerOp
 			configServiceGetGlobalEnvConfigHandler.ServeHTTP(w, r)
 		case ConfigServiceUpdateGlobalEnvConfigProcedure:
 			configServiceUpdateGlobalEnvConfigHandler.ServeHTTP(w, r)
+		case ConfigServiceListLLMProviderConfigsProcedure:
+			configServiceListLLMProviderConfigsHandler.ServeHTTP(w, r)
+		case ConfigServiceSaveLLMProviderConfigProcedure:
+			configServiceSaveLLMProviderConfigHandler.ServeHTTP(w, r)
+		case ConfigServiceDeleteLLMProviderConfigProcedure:
+			configServiceDeleteLLMProviderConfigHandler.ServeHTTP(w, r)
+		case ConfigServiceTestLLMProviderConfigProcedure:
+			configServiceTestLLMProviderConfigHandler.ServeHTTP(w, r)
 		case ConfigServiceGetCapabilityGatewayConfigProcedure:
 			configServiceGetCapabilityGatewayConfigHandler.ServeHTTP(w, r)
 		case ConfigServiceUpdateCapabilityGatewayConfigProcedure:
@@ -1238,6 +1338,22 @@ func (UnimplementedConfigServiceHandler) GetGlobalEnvConfig(context.Context, *co
 
 func (UnimplementedConfigServiceHandler) UpdateGlobalEnvConfig(context.Context, *connect.Request[v1.UpdateGlobalEnvConfigRequest]) (*connect.Response[v1.GlobalEnvConfigResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v1.ConfigService.UpdateGlobalEnvConfig is not implemented"))
+}
+
+func (UnimplementedConfigServiceHandler) ListLLMProviderConfigs(context.Context, *connect.Request[v1.ListLLMProviderConfigsRequest]) (*connect.Response[v1.ListLLMProviderConfigsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v1.ConfigService.ListLLMProviderConfigs is not implemented"))
+}
+
+func (UnimplementedConfigServiceHandler) SaveLLMProviderConfig(context.Context, *connect.Request[v1.SaveLLMProviderConfigRequest]) (*connect.Response[v1.LLMProviderConfigResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v1.ConfigService.SaveLLMProviderConfig is not implemented"))
+}
+
+func (UnimplementedConfigServiceHandler) DeleteLLMProviderConfig(context.Context, *connect.Request[v1.DeleteLLMProviderConfigRequest]) (*connect.Response[emptypb.Empty], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v1.ConfigService.DeleteLLMProviderConfig is not implemented"))
+}
+
+func (UnimplementedConfigServiceHandler) TestLLMProviderConfig(context.Context, *connect.Request[v1.TestLLMProviderConfigRequest]) (*connect.Response[v1.TestLLMProviderConfigResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v1.ConfigService.TestLLMProviderConfig is not implemented"))
 }
 
 func (UnimplementedConfigServiceHandler) GetCapabilityGatewayConfig(context.Context, *connect.Request[emptypb.Empty]) (*connect.Response[v1.CapabilityGatewayConfig], error) {

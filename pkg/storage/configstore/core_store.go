@@ -76,7 +76,27 @@ func NewConfigStore(di do.Injector) (*ConfigStore, error) {
 		_ = db.Close()
 		return nil, err
 	}
+	// Provider credentials are stored in this database. SQLite creates files
+	// using the process umask, which can leave an existing data.db readable by
+	// other local users. Tighten the database after it has been materialized.
+	if err := secureSQLiteFile(dbPath); err != nil {
+		_ = db.Close()
+		return nil, err
+	}
 	return store, nil
+}
+
+func secureSQLiteFile(path string) error {
+	path = strings.TrimSpace(path)
+	if path == "" || path == ":memory:" || strings.HasPrefix(path, "file:") {
+		return nil
+	}
+	for _, candidate := range []string{path, path + "-wal", path + "-shm"} {
+		if err := os.Chmod(candidate, 0o600); err != nil && !errors.Is(err, os.ErrNotExist) {
+			return fmt.Errorf("secure agent-compose sqlite file %s: %w", candidate, err)
+		}
+	}
+	return nil
 }
 
 func FromDB(db *sql.DB) *ConfigStore {

@@ -114,7 +114,7 @@ func TestAgentExecutorStreamsOnlyHumanVisibleAgentOutput(t *testing.T) {
 	if err := store.UpdateSandbox(ctx, session); err != nil {
 		t.Fatalf("UpdateSession returned error: %v", err)
 	}
-	payload := execution.AgentResultPrefix + `{"provider":"codex","threadId":"agent-thread-1","finalText":"done","transcript":"loader agent transcript","stopReason":"completed"}`
+	payload := execution.AgentResultPrefix + `{"provider":"codex","threadId":"agent-thread-1","finalText":"done","transcript":"loader agent transcript","thinkingText":"thinking only","stopReason":"completed"}`
 	runtime := &fakeAgentRuntime{
 		streamChunks: []domain.ExecChunk{
 			{Text: payload},
@@ -157,7 +157,10 @@ func TestAgentExecutorStreamsOnlyHumanVisibleAgentOutput(t *testing.T) {
 	if !strings.Contains(cell.Stdout, "stdout transcript") || !strings.Contains(cell.Stderr, "loader agent transcript") {
 		t.Fatalf("cell stdout/stderr = %q/%q", cell.Stdout, cell.Stderr)
 	}
-	if !strings.Contains(cell.Output, "stdout transcript") || !strings.Contains(cell.Output, "loader agent transcript") || strings.Contains(cell.Output, execution.AgentResultPrefix) {
+	if cell.Stderr == "thinking only" {
+		t.Fatalf("cell stderr lost the complete execution transcript: %q", cell.Stderr)
+	}
+	if cell.Output != "done" || strings.Contains(cell.Output, execution.AgentResultPrefix) {
 		t.Fatalf("cell output = %q", cell.Output)
 	}
 }
@@ -232,5 +235,97 @@ func TestAgentExecutorPersistsFailedCellWhenStreamCallbackFails(t *testing.T) {
 	}
 	if len(events) < 2 || events[len(events)-1].Type != "agent.assistant.failed" {
 		t.Fatalf("events = %#v, want failed assistant event", events)
+	}
+}
+
+func TestAgentExecutorPersistsCancelledCellWhenRequestIsStopped(t *testing.T) {
+	root := t.TempDir()
+	config := &appconfig.Config{
+		DataRoot:             root,
+		SandboxRoot:          filepath.Join(root, "sandboxes"),
+		RuntimeDriver:        driverpkg.RuntimeDriverBoxlite,
+		DefaultImage:         "guest:latest",
+		GuestWorkspacePath:   "/workspace",
+		GuestStateRoot:       "/data/state",
+		GuestHomePath:        "/root",
+		JupyterProxyBasePath: "/agent-compose/session",
+		SandboxStartTimeout:  2 * time.Second,
+		AgentTimeout:         2 * time.Second,
+	}
+	store, err := sessionstore.NewWithConfig(config)
+	if err != nil {
+		t.Fatalf("NewWithConfig returned error: %v", err)
+	}
+	session, err := store.CreateSandbox(context.Background(), "agent cancel session", "", driverpkg.RuntimeDriverBoxlite, "guest:latest", "", domain.SandboxTypeManual, nil, nil, nil)
+	if err != nil {
+		t.Fatalf("CreateSession returned error: %v", err)
+	}
+	session.Summary.VMStatus = domain.VMStatusRunning
+	if err := store.UpdateSandbox(context.Background(), session); err != nil {
+		t.Fatalf("UpdateSession returned error: %v", err)
+	}
+
+	started := make(chan struct{})
+	runtime := &fakeAgentRuntime{
+		streamChunks:  []domain.ExecChunk{{Text: "partial reply", Stream: domain.StdioStdout}},
+		result:        domain.ExecResult{Stdout: "partial reply", Output: "partial reply"},
+		waitForCancel: true,
+		started:       started,
+	}
+	runner := NewAgentRunner(config, store, nil, nil, fakeRuntimeProvider{runtime: runtime})
+	executor := NewAgentExecutor(config, store, nil, runner)
+	ctx, cancel := context.WithCancel(context.Background())
+	type executionResult struct {
+		cell      domain.NotebookCell
+		assistant domain.SandboxEvent
+		err       error
+	}
+	done := make(chan executionResult, 1)
+	go func() {
+		cell, _, assistant, execErr := executor.ExecuteAgentRequest(ctx, session, execution.ExecuteAgentRequest{
+			Agent:   "codex",
+			Message: "hello",
+		})
+		done <- executionResult{cell: cell, assistant: assistant, err: execErr}
+	}()
+
+	select {
+	case <-started:
+	case <-time.After(time.Second):
+		t.Fatal("agent runtime did not start")
+	}
+	cancel()
+
+	var result executionResult
+	select {
+	case result = <-done:
+	case <-time.After(time.Second):
+		t.Fatal("agent runtime did not stop after cancellation")
+	}
+	if !errors.Is(result.err, context.Canceled) {
+		t.Fatalf("ExecuteAgentRequest error = %v, want context.Canceled", result.err)
+	}
+	if result.cell.Running || result.cell.Success || result.cell.StopReason != "cancelled" {
+		t.Fatalf("cancelled cell = %#v", result.cell)
+	}
+	if !strings.Contains(result.cell.Output, "partial reply") {
+		t.Fatalf("cancelled cell lost partial output: %q", result.cell.Output)
+	}
+	if result.assistant.Type != "agent.assistant.cancelled" || result.assistant.Level != "info" {
+		t.Fatalf("cancelled assistant event = %#v", result.assistant)
+	}
+	cells, err := store.ListCells(context.Background(), session.Summary.ID)
+	if err != nil {
+		t.Fatalf("ListCells returned error: %v", err)
+	}
+	if len(cells) == 0 || cells[len(cells)-1].Running || cells[len(cells)-1].StopReason != "cancelled" {
+		t.Fatalf("stored cancelled cells = %#v", cells)
+	}
+	loaded, err := store.GetSandbox(context.Background(), session.Summary.ID)
+	if err != nil {
+		t.Fatalf("GetSandbox returned error: %v", err)
+	}
+	if loaded.Summary.VMStatus != domain.VMStatusRunning {
+		t.Fatalf("cancelling a response stopped the session: %s", loaded.Summary.VMStatus)
 	}
 }

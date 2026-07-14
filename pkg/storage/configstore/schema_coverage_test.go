@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -15,6 +16,27 @@ import (
 	domain "agent-compose/pkg/model"
 	"agent-compose/pkg/storage/sessionstore"
 )
+
+func TestSecureSQLiteFilePermissions(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "data.db")
+	for _, candidate := range []string{path, path + "-wal", path + "-shm"} {
+		if err := os.WriteFile(candidate, []byte("fixture"), 0o644); err != nil {
+			t.Fatalf("write fixture %s: %v", candidate, err)
+		}
+	}
+	if err := secureSQLiteFile(path); err != nil {
+		t.Fatalf("secureSQLiteFile() error = %v", err)
+	}
+	for _, candidate := range []string{path, path + "-wal", path + "-shm"} {
+		info, err := os.Stat(candidate)
+		if err != nil {
+			t.Fatalf("stat fixture %s: %v", candidate, err)
+		}
+		if got := info.Mode().Perm(); got != 0o600 {
+			t.Fatalf("database file %s mode = %o, want 600", candidate, got)
+		}
+	}
+}
 
 func TestConfigStoreMigrationAndTimeParsingWorkflows(t *testing.T) {
 	testConfigStoreMigrationAndTimeParsingWorkflows(t)

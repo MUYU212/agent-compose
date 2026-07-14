@@ -410,6 +410,7 @@ type AgentRunResult struct {
 	FinalText     string
 	JSONText      string
 	Transcript    string
+	ThinkingText  string
 	Success       bool
 	ExitCode      int
 	ThreadID      string

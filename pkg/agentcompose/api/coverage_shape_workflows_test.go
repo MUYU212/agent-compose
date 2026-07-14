@@ -730,6 +730,30 @@ func (s *fakeConfigStore) SaveCapabilityGateway(_ context.Context, settings doma
 	return settings, nil
 }
 
+func (s *fakeConfigStore) ListLLMProviderConfigs(context.Context) ([]llms.ProviderConfig, error) {
+	return nil, nil
+}
+
+func (s *fakeConfigStore) GetLLMProviderConfig(_ context.Context, id string) (llms.ProviderConfig, error) {
+	return llms.ProviderConfig{}, domain.ResourceError(domain.ErrNotFound, "llm provider", id, "not found", nil)
+}
+
+func (s *fakeConfigStore) GetLLMProviderAPIKey(_ context.Context, id string) (string, error) {
+	return "", domain.ResourceError(domain.ErrNotFound, "llm provider", id, "not found", nil)
+}
+
+func (s *fakeConfigStore) SaveSystemLLMProviderConfig(_ context.Context, item llms.ProviderConfig, _ bool) (llms.ProviderConfig, error) {
+	return item, nil
+}
+
+func (s *fakeConfigStore) DeleteSystemLLMProviderConfig(context.Context, string) error {
+	return nil
+}
+
+func (s *fakeConfigStore) CountActiveLLMFacadeTokensForProvider(context.Context, string) (int, error) {
+	return 0, nil
+}
+
 type fakeAgentDefinitionStore struct {
 	agents          map[string]domain.AgentDefinition
 	workspace       domain.WorkspaceConfig

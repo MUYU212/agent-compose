@@ -186,6 +186,7 @@ func RegisterRoutes(di do.Injector) {
 	app.Any(path+"*", echo.WrapHandler(handler))
 
 	registerProxyRoutes(app, di)
+	registerSessionAttachmentRoutes(app, di)
 	registerWorkspaceRoutes(app, di)
 	registerRuntimeLLMFacadeRoutes(app, di)
 	registerWebhookRoutes(app, di)
@@ -413,6 +414,15 @@ func registerWorkspaceRoutes(app *echo.Echo, di do.Injector) {
 			}
 			return workspace, content, nil
 		},
+	})
+}
+
+func registerSessionAttachmentRoutes(app *echo.Echo, di do.Injector) {
+	config := do.MustInvoke[*appconfig.Config](di)
+	proxy.RegisterSessionAttachmentRoutes(app, proxy.SessionAttachmentOptions{
+		UploadLimitBytes:   config.WorkspaceUploadLimitBytes,
+		GuestWorkspacePath: config.GuestWorkspacePath,
+		Store:              do.MustInvoke[*sessionstore.Store](di),
 	})
 }
 

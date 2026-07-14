@@ -2,6 +2,7 @@ package adapters
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -98,6 +99,7 @@ func (e *AgentExecutor) ExecuteAgentRequest(ctx context.Context, session *domain
 		streamErrMu.Unlock()
 	}
 	persistFailedCell := func(finalErr error, execResult domain.ExecResult, result domain.AgentRunResult) (domain.NotebookCell, domain.SandboxEvent, domain.SandboxEvent, error) {
+		cancelled := errors.Is(finalErr, context.Canceled) || errors.Is(ctx.Err(), context.Canceled)
 		assistantEvent := domain.SandboxEvent{
 			ID:        uuid.NewString(),
 			Type:      "agent.assistant.failed",
@@ -105,10 +107,15 @@ func (e *AgentExecutor) ExecuteAgentRequest(ctx context.Context, session *domain
 			CreatedAt: time.Now().UTC(),
 			Message:   fmt.Sprintf("%s run failed: %v", agent, finalErr),
 		}
+		if cancelled {
+			assistantEvent.Type = "agent.assistant.cancelled"
+			assistantEvent.Level = "info"
+			assistantEvent.Message = fmt.Sprintf("%s response stopped", agent)
+		}
 		execResult = execution.MergeExecResults(execResult, streamed.Result(execution.FirstNonZeroInt(execResult.ExitCode, 1), false))
 		execResult.ExitCode = execution.FirstNonZeroInt(execResult.ExitCode, 1)
 		execResult.Success = false
-		if strings.TrimSpace(execResult.Output) == "" {
+		if strings.TrimSpace(execResult.Output) == "" && !cancelled {
 			execResult.Output = assistantEvent.Message
 		}
 		if err := execution.WriteCellArtifacts(hostCellDir, message, execResult); err != nil {
@@ -133,6 +140,9 @@ func (e *AgentExecutor) ExecuteAgentRequest(ctx context.Context, session *domain
 		cell.Agent = firstNonEmpty(result.Agent, cell.Agent, agent)
 		cell.AgentThreadID = agentThreadID
 		cell.StopReason = result.StopReason
+		if cancelled {
+			cell.StopReason = "cancelled"
+		}
 		cell.AgentResume = resumeInfo
 		failedCell := cell
 		cellMu.Unlock()
@@ -169,8 +179,8 @@ func (e *AgentExecutor) ExecuteAgentRequest(ctx context.Context, session *domain
 			cell.Stderr += filtered.Text
 		} else {
 			cell.Stdout += filtered.Text
+			cell.Output += filtered.Text
 		}
-		cell.Output += filtered.Text
 		snapshot := cell
 		cellMu.Unlock()
 		persistErr := e.store.AddCell(ctx, session, snapshot)
@@ -201,7 +211,9 @@ func (e *AgentExecutor) ExecuteAgentRequest(ctx context.Context, session *domain
 	}
 
 	execResult = execution.MergeExecResults(execResult, streamed.Result(execResult.ExitCode, result.Success))
-	if strings.TrimSpace(execResult.Output) == "" {
+	if result.Success && strings.TrimSpace(result.FinalText) != "" {
+		execResult.Output = strings.TrimSpace(result.FinalText)
+	} else if strings.TrimSpace(execResult.Output) == "" {
 		execResult.Output = firstNonEmpty(result.DisplayOutput, result.Transcript, result.FinalText)
 	}
 	if err := execution.WriteCellArtifacts(hostCellDir, message, execResult); err != nil {
@@ -218,7 +230,7 @@ func (e *AgentExecutor) ExecuteAgentRequest(ctx context.Context, session *domain
 	}
 	cellMu.Lock()
 	cell.Stdout = execResult.Stdout
-	cell.Stderr = execResult.Stderr
+	cell.Stderr = firstNonEmpty(execResult.Stderr, result.ThinkingText)
 	cell.Output = execResult.Output
 	cell.ExitCode = execResult.ExitCode
 	cell.Success = result.Success

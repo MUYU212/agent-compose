@@ -360,8 +360,9 @@ describe("runtime JavaScript E2E", () => {
       expect(stdio.stdout).toContain(`${RESULT_PREFIX}{`);
       expect(stdio.stdout).toContain("e2e-claude-session");
       expect(stdio.stdout).toContain("claude final");
+      expect(stdio.stdout).toContain("claude partial");
       expect(stdio.stderr).toContain("[tool:Read]");
-      expect(stdio.stderr).toContain("claude partial");
+      expect(stdio.stderr).not.toContain("claude partial");
       expect(stdio.stderr).toContain("auth warning");
       expect(stdio.stderr).toContain("local command output");
 	  expect(claudeMockState.lastArgs).toMatchObject({

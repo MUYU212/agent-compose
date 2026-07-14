@@ -4196,6 +4196,650 @@ func (x *GlobalEnvConfigResponse) GetEnvItems() []*SessionEnvVar {
 	return nil
 }
 
+type LLMProviderModelConfig struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ModelId       string                 `protobuf:"bytes,1,opt,name=model_id,json=modelId,proto3" json:"model_id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	DefaultModel  bool                   `protobuf:"varint,4,opt,name=default_model,json=defaultModel,proto3" json:"default_model,omitempty"`
+	Enabled       bool                   `protobuf:"varint,5,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	WireApi       string                 `protobuf:"bytes,6,opt,name=wire_api,json=wireApi,proto3" json:"wire_api,omitempty"`
+	Weight        int32                  `protobuf:"varint,7,opt,name=weight,proto3" json:"weight,omitempty"`
+	Scope         string                 `protobuf:"bytes,8,opt,name=scope,proto3" json:"scope,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LLMProviderModelConfig) Reset() {
+	*x = LLMProviderModelConfig{}
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LLMProviderModelConfig) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LLMProviderModelConfig) ProtoMessage() {}
+
+func (x *LLMProviderModelConfig) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LLMProviderModelConfig.ProtoReflect.Descriptor instead.
+func (*LLMProviderModelConfig) Descriptor() ([]byte, []int) {
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *LLMProviderModelConfig) GetModelId() string {
+	if x != nil {
+		return x.ModelId
+	}
+	return ""
+}
+
+func (x *LLMProviderModelConfig) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *LLMProviderModelConfig) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *LLMProviderModelConfig) GetDefaultModel() bool {
+	if x != nil {
+		return x.DefaultModel
+	}
+	return false
+}
+
+func (x *LLMProviderModelConfig) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *LLMProviderModelConfig) GetWireApi() string {
+	if x != nil {
+		return x.WireApi
+	}
+	return ""
+}
+
+func (x *LLMProviderModelConfig) GetWeight() int32 {
+	if x != nil {
+		return x.Weight
+	}
+	return 0
+}
+
+func (x *LLMProviderModelConfig) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+type LLMProviderConfig struct {
+	state                        protoimpl.MessageState    `protogen:"open.v1"`
+	ProviderId                   string                    `protobuf:"bytes,1,opt,name=provider_id,json=providerId,proto3" json:"provider_id,omitempty"`
+	Name                         string                    `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	ProviderType                 string                    `protobuf:"bytes,3,opt,name=provider_type,json=providerType,proto3" json:"provider_type,omitempty"`
+	DefaultWireApi               string                    `protobuf:"bytes,4,opt,name=default_wire_api,json=defaultWireApi,proto3" json:"default_wire_api,omitempty"`
+	BaseUrl                      string                    `protobuf:"bytes,5,opt,name=base_url,json=baseUrl,proto3" json:"base_url,omitempty"`
+	ApiKeySet                    bool                      `protobuf:"varint,6,opt,name=api_key_set,json=apiKeySet,proto3" json:"api_key_set,omitempty"`
+	AuthHeader                   string                    `protobuf:"bytes,7,opt,name=auth_header,json=authHeader,proto3" json:"auth_header,omitempty"`
+	AuthScheme                   string                    `protobuf:"bytes,8,opt,name=auth_scheme,json=authScheme,proto3" json:"auth_scheme,omitempty"`
+	HeadersJson                  string                    `protobuf:"bytes,9,opt,name=headers_json,json=headersJson,proto3" json:"headers_json,omitempty"`
+	UseGenericResponsesTextParts bool                      `protobuf:"varint,10,opt,name=use_generic_responses_text_parts,json=useGenericResponsesTextParts,proto3" json:"use_generic_responses_text_parts,omitempty"`
+	Weight                       int32                     `protobuf:"varint,11,opt,name=weight,proto3" json:"weight,omitempty"`
+	Enabled                      bool                      `protobuf:"varint,12,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Scope                        string                    `protobuf:"bytes,13,opt,name=scope,proto3" json:"scope,omitempty"`
+	Editable                     bool                      `protobuf:"varint,14,opt,name=editable,proto3" json:"editable,omitempty"`
+	CreatedAt                    string                    `protobuf:"bytes,15,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt                    string                    `protobuf:"bytes,16,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	Models                       []*LLMProviderModelConfig `protobuf:"bytes,17,rep,name=models,proto3" json:"models,omitempty"`
+	ActiveFacadeTokenCount       int32                     `protobuf:"varint,18,opt,name=active_facade_token_count,json=activeFacadeTokenCount,proto3" json:"active_facade_token_count,omitempty"`
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
+}
+
+func (x *LLMProviderConfig) Reset() {
+	*x = LLMProviderConfig{}
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LLMProviderConfig) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LLMProviderConfig) ProtoMessage() {}
+
+func (x *LLMProviderConfig) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LLMProviderConfig.ProtoReflect.Descriptor instead.
+func (*LLMProviderConfig) Descriptor() ([]byte, []int) {
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *LLMProviderConfig) GetProviderId() string {
+	if x != nil {
+		return x.ProviderId
+	}
+	return ""
+}
+
+func (x *LLMProviderConfig) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *LLMProviderConfig) GetProviderType() string {
+	if x != nil {
+		return x.ProviderType
+	}
+	return ""
+}
+
+func (x *LLMProviderConfig) GetDefaultWireApi() string {
+	if x != nil {
+		return x.DefaultWireApi
+	}
+	return ""
+}
+
+func (x *LLMProviderConfig) GetBaseUrl() string {
+	if x != nil {
+		return x.BaseUrl
+	}
+	return ""
+}
+
+func (x *LLMProviderConfig) GetApiKeySet() bool {
+	if x != nil {
+		return x.ApiKeySet
+	}
+	return false
+}
+
+func (x *LLMProviderConfig) GetAuthHeader() string {
+	if x != nil {
+		return x.AuthHeader
+	}
+	return ""
+}
+
+func (x *LLMProviderConfig) GetAuthScheme() string {
+	if x != nil {
+		return x.AuthScheme
+	}
+	return ""
+}
+
+func (x *LLMProviderConfig) GetHeadersJson() string {
+	if x != nil {
+		return x.HeadersJson
+	}
+	return ""
+}
+
+func (x *LLMProviderConfig) GetUseGenericResponsesTextParts() bool {
+	if x != nil {
+		return x.UseGenericResponsesTextParts
+	}
+	return false
+}
+
+func (x *LLMProviderConfig) GetWeight() int32 {
+	if x != nil {
+		return x.Weight
+	}
+	return 0
+}
+
+func (x *LLMProviderConfig) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *LLMProviderConfig) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *LLMProviderConfig) GetEditable() bool {
+	if x != nil {
+		return x.Editable
+	}
+	return false
+}
+
+func (x *LLMProviderConfig) GetCreatedAt() string {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return ""
+}
+
+func (x *LLMProviderConfig) GetUpdatedAt() string {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return ""
+}
+
+func (x *LLMProviderConfig) GetModels() []*LLMProviderModelConfig {
+	if x != nil {
+		return x.Models
+	}
+	return nil
+}
+
+func (x *LLMProviderConfig) GetActiveFacadeTokenCount() int32 {
+	if x != nil {
+		return x.ActiveFacadeTokenCount
+	}
+	return 0
+}
+
+type ListLLMProviderConfigsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	IncludeAuto   bool                   `protobuf:"varint,1,opt,name=include_auto,json=includeAuto,proto3" json:"include_auto,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListLLMProviderConfigsRequest) Reset() {
+	*x = ListLLMProviderConfigsRequest{}
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListLLMProviderConfigsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListLLMProviderConfigsRequest) ProtoMessage() {}
+
+func (x *ListLLMProviderConfigsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListLLMProviderConfigsRequest.ProtoReflect.Descriptor instead.
+func (*ListLLMProviderConfigsRequest) Descriptor() ([]byte, []int) {
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *ListLLMProviderConfigsRequest) GetIncludeAuto() bool {
+	if x != nil {
+		return x.IncludeAuto
+	}
+	return false
+}
+
+type ListLLMProviderConfigsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Providers     []*LLMProviderConfig   `protobuf:"bytes,1,rep,name=providers,proto3" json:"providers,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListLLMProviderConfigsResponse) Reset() {
+	*x = ListLLMProviderConfigsResponse{}
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListLLMProviderConfigsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListLLMProviderConfigsResponse) ProtoMessage() {}
+
+func (x *ListLLMProviderConfigsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListLLMProviderConfigsResponse.ProtoReflect.Descriptor instead.
+func (*ListLLMProviderConfigsResponse) Descriptor() ([]byte, []int) {
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *ListLLMProviderConfigsResponse) GetProviders() []*LLMProviderConfig {
+	if x != nil {
+		return x.Providers
+	}
+	return nil
+}
+
+type SaveLLMProviderConfigRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Provider      *LLMProviderConfig     `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
+	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	ClearApiKey   bool                   `protobuf:"varint,3,opt,name=clear_api_key,json=clearApiKey,proto3" json:"clear_api_key,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SaveLLMProviderConfigRequest) Reset() {
+	*x = SaveLLMProviderConfigRequest{}
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SaveLLMProviderConfigRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SaveLLMProviderConfigRequest) ProtoMessage() {}
+
+func (x *SaveLLMProviderConfigRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SaveLLMProviderConfigRequest.ProtoReflect.Descriptor instead.
+func (*SaveLLMProviderConfigRequest) Descriptor() ([]byte, []int) {
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *SaveLLMProviderConfigRequest) GetProvider() *LLMProviderConfig {
+	if x != nil {
+		return x.Provider
+	}
+	return nil
+}
+
+func (x *SaveLLMProviderConfigRequest) GetApiKey() string {
+	if x != nil {
+		return x.ApiKey
+	}
+	return ""
+}
+
+func (x *SaveLLMProviderConfigRequest) GetClearApiKey() bool {
+	if x != nil {
+		return x.ClearApiKey
+	}
+	return false
+}
+
+type LLMProviderConfigResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Provider      *LLMProviderConfig     `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LLMProviderConfigResponse) Reset() {
+	*x = LLMProviderConfigResponse{}
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LLMProviderConfigResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LLMProviderConfigResponse) ProtoMessage() {}
+
+func (x *LLMProviderConfigResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LLMProviderConfigResponse.ProtoReflect.Descriptor instead.
+func (*LLMProviderConfigResponse) Descriptor() ([]byte, []int) {
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *LLMProviderConfigResponse) GetProvider() *LLMProviderConfig {
+	if x != nil {
+		return x.Provider
+	}
+	return nil
+}
+
+type DeleteLLMProviderConfigRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProviderId    string                 `protobuf:"bytes,1,opt,name=provider_id,json=providerId,proto3" json:"provider_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteLLMProviderConfigRequest) Reset() {
+	*x = DeleteLLMProviderConfigRequest{}
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteLLMProviderConfigRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteLLMProviderConfigRequest) ProtoMessage() {}
+
+func (x *DeleteLLMProviderConfigRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteLLMProviderConfigRequest.ProtoReflect.Descriptor instead.
+func (*DeleteLLMProviderConfigRequest) Descriptor() ([]byte, []int) {
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *DeleteLLMProviderConfigRequest) GetProviderId() string {
+	if x != nil {
+		return x.ProviderId
+	}
+	return ""
+}
+
+type TestLLMProviderConfigRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Provider      *LLMProviderConfig     `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
+	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	ModelId       string                 `protobuf:"bytes,3,opt,name=model_id,json=modelId,proto3" json:"model_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TestLLMProviderConfigRequest) Reset() {
+	*x = TestLLMProviderConfigRequest{}
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TestLLMProviderConfigRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TestLLMProviderConfigRequest) ProtoMessage() {}
+
+func (x *TestLLMProviderConfigRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TestLLMProviderConfigRequest.ProtoReflect.Descriptor instead.
+func (*TestLLMProviderConfigRequest) Descriptor() ([]byte, []int) {
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *TestLLMProviderConfigRequest) GetProvider() *LLMProviderConfig {
+	if x != nil {
+		return x.Provider
+	}
+	return nil
+}
+
+func (x *TestLLMProviderConfigRequest) GetApiKey() string {
+	if x != nil {
+		return x.ApiKey
+	}
+	return ""
+}
+
+func (x *TestLLMProviderConfigRequest) GetModelId() string {
+	if x != nil {
+		return x.ModelId
+	}
+	return ""
+}
+
+type TestLLMProviderConfigResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ok            bool                   `protobuf:"varint,1,opt,name=ok,proto3" json:"ok,omitempty"`
+	Error         string                 `protobuf:"bytes,2,opt,name=error,proto3" json:"error,omitempty"`
+	LatencyMs     int64                  `protobuf:"varint,3,opt,name=latency_ms,json=latencyMs,proto3" json:"latency_ms,omitempty"`
+	Model         string                 `protobuf:"bytes,4,opt,name=model,proto3" json:"model,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TestLLMProviderConfigResponse) Reset() {
+	*x = TestLLMProviderConfigResponse{}
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TestLLMProviderConfigResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TestLLMProviderConfigResponse) ProtoMessage() {}
+
+func (x *TestLLMProviderConfigResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TestLLMProviderConfigResponse.ProtoReflect.Descriptor instead.
+func (*TestLLMProviderConfigResponse) Descriptor() ([]byte, []int) {
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *TestLLMProviderConfigResponse) GetOk() bool {
+	if x != nil {
+		return x.Ok
+	}
+	return false
+}
+
+func (x *TestLLMProviderConfigResponse) GetError() string {
+	if x != nil {
+		return x.Error
+	}
+	return ""
+}
+
+func (x *TestLLMProviderConfigResponse) GetLatencyMs() int64 {
+	if x != nil {
+		return x.LatencyMs
+	}
+	return 0
+}
+
+func (x *TestLLMProviderConfigResponse) GetModel() string {
+	if x != nil {
+		return x.Model
+	}
+	return ""
+}
+
 type CapabilityGatewayConfig struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Addr          string                 `protobuf:"bytes,1,opt,name=addr,proto3" json:"addr,omitempty"`
@@ -4206,7 +4850,7 @@ type CapabilityGatewayConfig struct {
 
 func (x *CapabilityGatewayConfig) Reset() {
 	*x = CapabilityGatewayConfig{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[48]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4218,7 +4862,7 @@ func (x *CapabilityGatewayConfig) String() string {
 func (*CapabilityGatewayConfig) ProtoMessage() {}
 
 func (x *CapabilityGatewayConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[48]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4231,7 +4875,7 @@ func (x *CapabilityGatewayConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CapabilityGatewayConfig.ProtoReflect.Descriptor instead.
 func (*CapabilityGatewayConfig) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{48}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *CapabilityGatewayConfig) GetAddr() string {
@@ -4258,7 +4902,7 @@ type UpdateCapabilityGatewayConfigRequest struct {
 
 func (x *UpdateCapabilityGatewayConfigRequest) Reset() {
 	*x = UpdateCapabilityGatewayConfigRequest{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[49]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4270,7 +4914,7 @@ func (x *UpdateCapabilityGatewayConfigRequest) String() string {
 func (*UpdateCapabilityGatewayConfigRequest) ProtoMessage() {}
 
 func (x *UpdateCapabilityGatewayConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[49]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4283,7 +4927,7 @@ func (x *UpdateCapabilityGatewayConfigRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UpdateCapabilityGatewayConfigRequest.ProtoReflect.Descriptor instead.
 func (*UpdateCapabilityGatewayConfigRequest) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{49}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *UpdateCapabilityGatewayConfigRequest) GetAddr() string {
@@ -4309,7 +4953,7 @@ type LoaderIDRequest struct {
 
 func (x *LoaderIDRequest) Reset() {
 	*x = LoaderIDRequest{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[50]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4321,7 +4965,7 @@ func (x *LoaderIDRequest) String() string {
 func (*LoaderIDRequest) ProtoMessage() {}
 
 func (x *LoaderIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[50]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4334,7 +4978,7 @@ func (x *LoaderIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoaderIDRequest.ProtoReflect.Descriptor instead.
 func (*LoaderIDRequest) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{50}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *LoaderIDRequest) GetLoaderId() string {
@@ -4354,7 +4998,7 @@ type LoaderRunIDRequest struct {
 
 func (x *LoaderRunIDRequest) Reset() {
 	*x = LoaderRunIDRequest{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[51]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4366,7 +5010,7 @@ func (x *LoaderRunIDRequest) String() string {
 func (*LoaderRunIDRequest) ProtoMessage() {}
 
 func (x *LoaderRunIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[51]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4379,7 +5023,7 @@ func (x *LoaderRunIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoaderRunIDRequest.ProtoReflect.Descriptor instead.
 func (*LoaderRunIDRequest) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{51}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *LoaderRunIDRequest) GetLoaderId() string {
@@ -4414,7 +5058,7 @@ type LoaderTrigger struct {
 
 func (x *LoaderTrigger) Reset() {
 	*x = LoaderTrigger{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[52]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4426,7 +5070,7 @@ func (x *LoaderTrigger) String() string {
 func (*LoaderTrigger) ProtoMessage() {}
 
 func (x *LoaderTrigger) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[52]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4439,7 +5083,7 @@ func (x *LoaderTrigger) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoaderTrigger.ProtoReflect.Descriptor instead.
 func (*LoaderTrigger) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{52}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *LoaderTrigger) GetLoaderId() string {
@@ -4540,7 +5184,7 @@ type LoaderSummary struct {
 
 func (x *LoaderSummary) Reset() {
 	*x = LoaderSummary{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[53]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4552,7 +5196,7 @@ func (x *LoaderSummary) String() string {
 func (*LoaderSummary) ProtoMessage() {}
 
 func (x *LoaderSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[53]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4565,7 +5209,7 @@ func (x *LoaderSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoaderSummary.ProtoReflect.Descriptor instead.
 func (*LoaderSummary) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{53}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *LoaderSummary) GetLoaderId() string {
@@ -4721,7 +5365,7 @@ type LoaderDetail struct {
 
 func (x *LoaderDetail) Reset() {
 	*x = LoaderDetail{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[54]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4733,7 +5377,7 @@ func (x *LoaderDetail) String() string {
 func (*LoaderDetail) ProtoMessage() {}
 
 func (x *LoaderDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[54]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4746,7 +5390,7 @@ func (x *LoaderDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoaderDetail.ProtoReflect.Descriptor instead.
 func (*LoaderDetail) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{54}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *LoaderDetail) GetSummary() *LoaderSummary {
@@ -4793,7 +5437,7 @@ type LoaderResponse struct {
 
 func (x *LoaderResponse) Reset() {
 	*x = LoaderResponse{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[55]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4805,7 +5449,7 @@ func (x *LoaderResponse) String() string {
 func (*LoaderResponse) ProtoMessage() {}
 
 func (x *LoaderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[55]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4818,7 +5462,7 @@ func (x *LoaderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoaderResponse.ProtoReflect.Descriptor instead.
 func (*LoaderResponse) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{55}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *LoaderResponse) GetLoader() *LoaderDetail {
@@ -4837,7 +5481,7 @@ type ListLoadersResponse struct {
 
 func (x *ListLoadersResponse) Reset() {
 	*x = ListLoadersResponse{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[56]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4849,7 +5493,7 @@ func (x *ListLoadersResponse) String() string {
 func (*ListLoadersResponse) ProtoMessage() {}
 
 func (x *ListLoadersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[56]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4862,7 +5506,7 @@ func (x *ListLoadersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLoadersResponse.ProtoReflect.Descriptor instead.
 func (*ListLoadersResponse) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{56}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ListLoadersResponse) GetLoaders() []*LoaderSummary {
@@ -4894,7 +5538,7 @@ type CreateLoaderRequest struct {
 
 func (x *CreateLoaderRequest) Reset() {
 	*x = CreateLoaderRequest{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[57]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4906,7 +5550,7 @@ func (x *CreateLoaderRequest) String() string {
 func (*CreateLoaderRequest) ProtoMessage() {}
 
 func (x *CreateLoaderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[57]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4919,7 +5563,7 @@ func (x *CreateLoaderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateLoaderRequest.ProtoReflect.Descriptor instead.
 func (*CreateLoaderRequest) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{57}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *CreateLoaderRequest) GetName() string {
@@ -5043,7 +5687,7 @@ type UpdateLoaderRequest struct {
 
 func (x *UpdateLoaderRequest) Reset() {
 	*x = UpdateLoaderRequest{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[58]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5055,7 +5699,7 @@ func (x *UpdateLoaderRequest) String() string {
 func (*UpdateLoaderRequest) ProtoMessage() {}
 
 func (x *UpdateLoaderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[58]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5068,7 +5712,7 @@ func (x *UpdateLoaderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateLoaderRequest.ProtoReflect.Descriptor instead.
 func (*UpdateLoaderRequest) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{58}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *UpdateLoaderRequest) GetLoaderId() string {
@@ -5184,7 +5828,7 @@ type GetCapabilityStatusRequest struct {
 
 func (x *GetCapabilityStatusRequest) Reset() {
 	*x = GetCapabilityStatusRequest{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[59]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5196,7 +5840,7 @@ func (x *GetCapabilityStatusRequest) String() string {
 func (*GetCapabilityStatusRequest) ProtoMessage() {}
 
 func (x *GetCapabilityStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[59]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5209,7 +5853,7 @@ func (x *GetCapabilityStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCapabilityStatusRequest.ProtoReflect.Descriptor instead.
 func (*GetCapabilityStatusRequest) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{59}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{68}
 }
 
 type CapabilityStatusResponse struct {
@@ -5228,7 +5872,7 @@ type CapabilityStatusResponse struct {
 
 func (x *CapabilityStatusResponse) Reset() {
 	*x = CapabilityStatusResponse{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[60]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5240,7 +5884,7 @@ func (x *CapabilityStatusResponse) String() string {
 func (*CapabilityStatusResponse) ProtoMessage() {}
 
 func (x *CapabilityStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[60]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5253,7 +5897,7 @@ func (x *CapabilityStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CapabilityStatusResponse.ProtoReflect.Descriptor instead.
 func (*CapabilityStatusResponse) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{60}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *CapabilityStatusResponse) GetConfigured() bool {
@@ -5320,7 +5964,7 @@ type ListCapabilitySetsRequest struct {
 
 func (x *ListCapabilitySetsRequest) Reset() {
 	*x = ListCapabilitySetsRequest{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[61]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5332,7 +5976,7 @@ func (x *ListCapabilitySetsRequest) String() string {
 func (*ListCapabilitySetsRequest) ProtoMessage() {}
 
 func (x *ListCapabilitySetsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[61]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5345,7 +5989,7 @@ func (x *ListCapabilitySetsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCapabilitySetsRequest.ProtoReflect.Descriptor instead.
 func (*ListCapabilitySetsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{61}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{70}
 }
 
 type CapabilitySet struct {
@@ -5360,7 +6004,7 @@ type CapabilitySet struct {
 
 func (x *CapabilitySet) Reset() {
 	*x = CapabilitySet{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[62]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5372,7 +6016,7 @@ func (x *CapabilitySet) String() string {
 func (*CapabilitySet) ProtoMessage() {}
 
 func (x *CapabilitySet) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[62]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5385,7 +6029,7 @@ func (x *CapabilitySet) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CapabilitySet.ProtoReflect.Descriptor instead.
 func (*CapabilitySet) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{62}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *CapabilitySet) GetId() string {
@@ -5425,7 +6069,7 @@ type ListCapabilitySetsResponse struct {
 
 func (x *ListCapabilitySetsResponse) Reset() {
 	*x = ListCapabilitySetsResponse{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[63]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5437,7 +6081,7 @@ func (x *ListCapabilitySetsResponse) String() string {
 func (*ListCapabilitySetsResponse) ProtoMessage() {}
 
 func (x *ListCapabilitySetsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[63]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5450,7 +6094,7 @@ func (x *ListCapabilitySetsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCapabilitySetsResponse.ProtoReflect.Descriptor instead.
 func (*ListCapabilitySetsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{63}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *ListCapabilitySetsResponse) GetCapsets() []*CapabilitySet {
@@ -5469,7 +6113,7 @@ type GetCapabilityCatalogRequest struct {
 
 func (x *GetCapabilityCatalogRequest) Reset() {
 	*x = GetCapabilityCatalogRequest{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[64]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5481,7 +6125,7 @@ func (x *GetCapabilityCatalogRequest) String() string {
 func (*GetCapabilityCatalogRequest) ProtoMessage() {}
 
 func (x *GetCapabilityCatalogRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[64]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5494,7 +6138,7 @@ func (x *GetCapabilityCatalogRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCapabilityCatalogRequest.ProtoReflect.Descriptor instead.
 func (*GetCapabilityCatalogRequest) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{64}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *GetCapabilityCatalogRequest) GetCapsetId() string {
@@ -5520,7 +6164,7 @@ type CapabilityEndpoint struct {
 
 func (x *CapabilityEndpoint) Reset() {
 	*x = CapabilityEndpoint{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[65]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5532,7 +6176,7 @@ func (x *CapabilityEndpoint) String() string {
 func (*CapabilityEndpoint) ProtoMessage() {}
 
 func (x *CapabilityEndpoint) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[65]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5545,7 +6189,7 @@ func (x *CapabilityEndpoint) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CapabilityEndpoint.ProtoReflect.Descriptor instead.
 func (*CapabilityEndpoint) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{65}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *CapabilityEndpoint) GetProtocol() string {
@@ -5620,7 +6264,7 @@ type CapabilityMethod struct {
 
 func (x *CapabilityMethod) Reset() {
 	*x = CapabilityMethod{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[66]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5632,7 +6276,7 @@ func (x *CapabilityMethod) String() string {
 func (*CapabilityMethod) ProtoMessage() {}
 
 func (x *CapabilityMethod) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[66]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5645,7 +6289,7 @@ func (x *CapabilityMethod) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CapabilityMethod.ProtoReflect.Descriptor instead.
 func (*CapabilityMethod) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{66}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *CapabilityMethod) GetServiceId() string {
@@ -5716,7 +6360,7 @@ type GetCapabilityCatalogResponse struct {
 
 func (x *GetCapabilityCatalogResponse) Reset() {
 	*x = GetCapabilityCatalogResponse{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[67]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5728,7 +6372,7 @@ func (x *GetCapabilityCatalogResponse) String() string {
 func (*GetCapabilityCatalogResponse) ProtoMessage() {}
 
 func (x *GetCapabilityCatalogResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[67]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5741,7 +6385,7 @@ func (x *GetCapabilityCatalogResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCapabilityCatalogResponse.ProtoReflect.Descriptor instead.
 func (*GetCapabilityCatalogResponse) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{67}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *GetCapabilityCatalogResponse) GetCapsetId() string {
@@ -5782,7 +6426,7 @@ type ValidateLoaderRequest struct {
 
 func (x *ValidateLoaderRequest) Reset() {
 	*x = ValidateLoaderRequest{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[68]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5794,7 +6438,7 @@ func (x *ValidateLoaderRequest) String() string {
 func (*ValidateLoaderRequest) ProtoMessage() {}
 
 func (x *ValidateLoaderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[68]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5807,7 +6451,7 @@ func (x *ValidateLoaderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidateLoaderRequest.ProtoReflect.Descriptor instead.
 func (*ValidateLoaderRequest) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{68}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ValidateLoaderRequest) GetScript() string {
@@ -5834,7 +6478,7 @@ type ValidateLoaderResponse struct {
 
 func (x *ValidateLoaderResponse) Reset() {
 	*x = ValidateLoaderResponse{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[69]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5846,7 +6490,7 @@ func (x *ValidateLoaderResponse) String() string {
 func (*ValidateLoaderResponse) ProtoMessage() {}
 
 func (x *ValidateLoaderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[69]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5859,7 +6503,7 @@ func (x *ValidateLoaderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidateLoaderResponse.ProtoReflect.Descriptor instead.
 func (*ValidateLoaderResponse) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{69}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ValidateLoaderResponse) GetTriggers() []*LoaderTrigger {
@@ -5886,7 +6530,7 @@ type SetLoaderEnabledRequest struct {
 
 func (x *SetLoaderEnabledRequest) Reset() {
 	*x = SetLoaderEnabledRequest{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[70]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5898,7 +6542,7 @@ func (x *SetLoaderEnabledRequest) String() string {
 func (*SetLoaderEnabledRequest) ProtoMessage() {}
 
 func (x *SetLoaderEnabledRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[70]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5911,7 +6555,7 @@ func (x *SetLoaderEnabledRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetLoaderEnabledRequest.ProtoReflect.Descriptor instead.
 func (*SetLoaderEnabledRequest) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{70}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *SetLoaderEnabledRequest) GetLoaderId() string {
@@ -5939,7 +6583,7 @@ type SetLoaderTriggerEnabledRequest struct {
 
 func (x *SetLoaderTriggerEnabledRequest) Reset() {
 	*x = SetLoaderTriggerEnabledRequest{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[71]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5951,7 +6595,7 @@ func (x *SetLoaderTriggerEnabledRequest) String() string {
 func (*SetLoaderTriggerEnabledRequest) ProtoMessage() {}
 
 func (x *SetLoaderTriggerEnabledRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[71]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5964,7 +6608,7 @@ func (x *SetLoaderTriggerEnabledRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetLoaderTriggerEnabledRequest.ProtoReflect.Descriptor instead.
 func (*SetLoaderTriggerEnabledRequest) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{71}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *SetLoaderTriggerEnabledRequest) GetLoaderId() string {
@@ -6010,7 +6654,7 @@ type LoaderRunSummary struct {
 
 func (x *LoaderRunSummary) Reset() {
 	*x = LoaderRunSummary{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[72]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6022,7 +6666,7 @@ func (x *LoaderRunSummary) String() string {
 func (*LoaderRunSummary) ProtoMessage() {}
 
 func (x *LoaderRunSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[72]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6035,7 +6679,7 @@ func (x *LoaderRunSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoaderRunSummary.ProtoReflect.Descriptor instead.
 func (*LoaderRunSummary) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{72}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *LoaderRunSummary) GetRunId() string {
@@ -6145,7 +6789,7 @@ type LoaderRunDetail struct {
 
 func (x *LoaderRunDetail) Reset() {
 	*x = LoaderRunDetail{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[73]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6157,7 +6801,7 @@ func (x *LoaderRunDetail) String() string {
 func (*LoaderRunDetail) ProtoMessage() {}
 
 func (x *LoaderRunDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[73]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6170,7 +6814,7 @@ func (x *LoaderRunDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoaderRunDetail.ProtoReflect.Descriptor instead.
 func (*LoaderRunDetail) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{73}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *LoaderRunDetail) GetSummary() *LoaderRunSummary {
@@ -6189,7 +6833,7 @@ type LoaderRunResponse struct {
 
 func (x *LoaderRunResponse) Reset() {
 	*x = LoaderRunResponse{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[74]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6201,7 +6845,7 @@ func (x *LoaderRunResponse) String() string {
 func (*LoaderRunResponse) ProtoMessage() {}
 
 func (x *LoaderRunResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[74]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6214,7 +6858,7 @@ func (x *LoaderRunResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoaderRunResponse.ProtoReflect.Descriptor instead.
 func (*LoaderRunResponse) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{74}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *LoaderRunResponse) GetRun() *LoaderRunDetail {
@@ -6234,7 +6878,7 @@ type ListLoaderRunsRequest struct {
 
 func (x *ListLoaderRunsRequest) Reset() {
 	*x = ListLoaderRunsRequest{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[75]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6246,7 +6890,7 @@ func (x *ListLoaderRunsRequest) String() string {
 func (*ListLoaderRunsRequest) ProtoMessage() {}
 
 func (x *ListLoaderRunsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[75]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6259,7 +6903,7 @@ func (x *ListLoaderRunsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLoaderRunsRequest.ProtoReflect.Descriptor instead.
 func (*ListLoaderRunsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{75}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *ListLoaderRunsRequest) GetLoaderId() string {
@@ -6285,7 +6929,7 @@ type ListLoaderRunsResponse struct {
 
 func (x *ListLoaderRunsResponse) Reset() {
 	*x = ListLoaderRunsResponse{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[76]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6297,7 +6941,7 @@ func (x *ListLoaderRunsResponse) String() string {
 func (*ListLoaderRunsResponse) ProtoMessage() {}
 
 func (x *ListLoaderRunsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[76]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6310,7 +6954,7 @@ func (x *ListLoaderRunsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLoaderRunsResponse.ProtoReflect.Descriptor instead.
 func (*ListLoaderRunsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{76}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *ListLoaderRunsResponse) GetRuns() []*LoaderRunSummary {
@@ -6332,7 +6976,7 @@ type RunLoaderNowRequest struct {
 
 func (x *RunLoaderNowRequest) Reset() {
 	*x = RunLoaderNowRequest{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[77]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6344,7 +6988,7 @@ func (x *RunLoaderNowRequest) String() string {
 func (*RunLoaderNowRequest) ProtoMessage() {}
 
 func (x *RunLoaderNowRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[77]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6357,7 +7001,7 @@ func (x *RunLoaderNowRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunLoaderNowRequest.ProtoReflect.Descriptor instead.
 func (*RunLoaderNowRequest) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{77}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *RunLoaderNowRequest) GetLoaderId() string {
@@ -6408,7 +7052,7 @@ type LoaderEvent struct {
 
 func (x *LoaderEvent) Reset() {
 	*x = LoaderEvent{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[78]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6420,7 +7064,7 @@ func (x *LoaderEvent) String() string {
 func (*LoaderEvent) ProtoMessage() {}
 
 func (x *LoaderEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[78]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6433,7 +7077,7 @@ func (x *LoaderEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoaderEvent.ProtoReflect.Descriptor instead.
 func (*LoaderEvent) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{78}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *LoaderEvent) GetId() string {
@@ -6530,7 +7174,7 @@ type ListLoaderEventsRequest struct {
 
 func (x *ListLoaderEventsRequest) Reset() {
 	*x = ListLoaderEventsRequest{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[79]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6542,7 +7186,7 @@ func (x *ListLoaderEventsRequest) String() string {
 func (*ListLoaderEventsRequest) ProtoMessage() {}
 
 func (x *ListLoaderEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[79]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6555,7 +7199,7 @@ func (x *ListLoaderEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLoaderEventsRequest.ProtoReflect.Descriptor instead.
 func (*ListLoaderEventsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{79}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *ListLoaderEventsRequest) GetLoaderId() string {
@@ -6581,7 +7225,7 @@ type ListLoaderEventsResponse struct {
 
 func (x *ListLoaderEventsResponse) Reset() {
 	*x = ListLoaderEventsResponse{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[80]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6593,7 +7237,7 @@ func (x *ListLoaderEventsResponse) String() string {
 func (*ListLoaderEventsResponse) ProtoMessage() {}
 
 func (x *ListLoaderEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[80]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6606,7 +7250,7 @@ func (x *ListLoaderEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLoaderEventsResponse.ProtoReflect.Descriptor instead.
 func (*ListLoaderEventsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{80}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ListLoaderEventsResponse) GetEvents() []*LoaderEvent {
@@ -6625,7 +7269,7 @@ type DashboardOverviewResponse struct {
 
 func (x *DashboardOverviewResponse) Reset() {
 	*x = DashboardOverviewResponse{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[81]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6637,7 +7281,7 @@ func (x *DashboardOverviewResponse) String() string {
 func (*DashboardOverviewResponse) ProtoMessage() {}
 
 func (x *DashboardOverviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[81]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6650,7 +7294,7 @@ func (x *DashboardOverviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardOverviewResponse.ProtoReflect.Descriptor instead.
 func (*DashboardOverviewResponse) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{81}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *DashboardOverviewResponse) GetOverview() *DashboardOverview {
@@ -6670,7 +7314,7 @@ type DashboardOverviewEvent struct {
 
 func (x *DashboardOverviewEvent) Reset() {
 	*x = DashboardOverviewEvent{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[82]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6682,7 +7326,7 @@ func (x *DashboardOverviewEvent) String() string {
 func (*DashboardOverviewEvent) ProtoMessage() {}
 
 func (x *DashboardOverviewEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[82]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6695,7 +7339,7 @@ func (x *DashboardOverviewEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardOverviewEvent.ProtoReflect.Descriptor instead.
 func (*DashboardOverviewEvent) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{82}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *DashboardOverviewEvent) GetOverview() *DashboardOverview {
@@ -6722,7 +7366,7 @@ type DashboardOverview struct {
 
 func (x *DashboardOverview) Reset() {
 	*x = DashboardOverview{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[83]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6734,7 +7378,7 @@ func (x *DashboardOverview) String() string {
 func (*DashboardOverview) ProtoMessage() {}
 
 func (x *DashboardOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[83]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6747,7 +7391,7 @@ func (x *DashboardOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardOverview.ProtoReflect.Descriptor instead.
 func (*DashboardOverview) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{83}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *DashboardOverview) GetRuns() *RunOverview {
@@ -6775,7 +7419,7 @@ type RunOverview struct {
 
 func (x *RunOverview) Reset() {
 	*x = RunOverview{}
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[84]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6787,7 +7431,7 @@ func (x *RunOverview) String() string {
 func (*RunOverview) ProtoMessage() {}
 
 func (x *RunOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[84]
+	mi := &file_proto_agentcompose_v1_agentcompose_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6800,7 +7444,7 @@ func (x *RunOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunOverview.ProtoReflect.Descriptor instead.
 func (*RunOverview) Descriptor() ([]byte, []int) {
-	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{84}
+	return file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *RunOverview) GetRunningCount() uint32 {
@@ -7192,7 +7836,64 @@ const file_proto_agentcompose_v1_agentcompose_proto_rawDesc = "" +
 	"\x1cUpdateGlobalEnvConfigRequest\x12;\n" +
 	"\tenv_items\x18\x01 \x03(\v2\x1e.agentcompose.v1.SessionEnvVarR\benvItems\"V\n" +
 	"\x17GlobalEnvConfigResponse\x12;\n" +
-	"\tenv_items\x18\x01 \x03(\v2\x1e.agentcompose.v1.SessionEnvVarR\benvItems\"J\n" +
+	"\tenv_items\x18\x01 \x03(\v2\x1e.agentcompose.v1.SessionEnvVarR\benvItems\"\xf1\x01\n" +
+	"\x16LLMProviderModelConfig\x12\x19\n" +
+	"\bmodel_id\x18\x01 \x01(\tR\amodelId\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
+	"\vdescription\x18\x03 \x01(\tR\vdescription\x12#\n" +
+	"\rdefault_model\x18\x04 \x01(\bR\fdefaultModel\x12\x18\n" +
+	"\aenabled\x18\x05 \x01(\bR\aenabled\x12\x19\n" +
+	"\bwire_api\x18\x06 \x01(\tR\awireApi\x12\x16\n" +
+	"\x06weight\x18\a \x01(\x05R\x06weight\x12\x14\n" +
+	"\x05scope\x18\b \x01(\tR\x05scope\"\x9d\x05\n" +
+	"\x11LLMProviderConfig\x12\x1f\n" +
+	"\vprovider_id\x18\x01 \x01(\tR\n" +
+	"providerId\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12#\n" +
+	"\rprovider_type\x18\x03 \x01(\tR\fproviderType\x12(\n" +
+	"\x10default_wire_api\x18\x04 \x01(\tR\x0edefaultWireApi\x12\x19\n" +
+	"\bbase_url\x18\x05 \x01(\tR\abaseUrl\x12\x1e\n" +
+	"\vapi_key_set\x18\x06 \x01(\bR\tapiKeySet\x12\x1f\n" +
+	"\vauth_header\x18\a \x01(\tR\n" +
+	"authHeader\x12\x1f\n" +
+	"\vauth_scheme\x18\b \x01(\tR\n" +
+	"authScheme\x12!\n" +
+	"\fheaders_json\x18\t \x01(\tR\vheadersJson\x12F\n" +
+	" use_generic_responses_text_parts\x18\n" +
+	" \x01(\bR\x1cuseGenericResponsesTextParts\x12\x16\n" +
+	"\x06weight\x18\v \x01(\x05R\x06weight\x12\x18\n" +
+	"\aenabled\x18\f \x01(\bR\aenabled\x12\x14\n" +
+	"\x05scope\x18\r \x01(\tR\x05scope\x12\x1a\n" +
+	"\beditable\x18\x0e \x01(\bR\beditable\x12\x1d\n" +
+	"\n" +
+	"created_at\x18\x0f \x01(\tR\tcreatedAt\x12\x1d\n" +
+	"\n" +
+	"updated_at\x18\x10 \x01(\tR\tupdatedAt\x12?\n" +
+	"\x06models\x18\x11 \x03(\v2'.agentcompose.v1.LLMProviderModelConfigR\x06models\x129\n" +
+	"\x19active_facade_token_count\x18\x12 \x01(\x05R\x16activeFacadeTokenCount\"B\n" +
+	"\x1dListLLMProviderConfigsRequest\x12!\n" +
+	"\finclude_auto\x18\x01 \x01(\bR\vincludeAuto\"b\n" +
+	"\x1eListLLMProviderConfigsResponse\x12@\n" +
+	"\tproviders\x18\x01 \x03(\v2\".agentcompose.v1.LLMProviderConfigR\tproviders\"\x9b\x01\n" +
+	"\x1cSaveLLMProviderConfigRequest\x12>\n" +
+	"\bprovider\x18\x01 \x01(\v2\".agentcompose.v1.LLMProviderConfigR\bprovider\x12\x17\n" +
+	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\"\n" +
+	"\rclear_api_key\x18\x03 \x01(\bR\vclearApiKey\"[\n" +
+	"\x19LLMProviderConfigResponse\x12>\n" +
+	"\bprovider\x18\x01 \x01(\v2\".agentcompose.v1.LLMProviderConfigR\bprovider\"A\n" +
+	"\x1eDeleteLLMProviderConfigRequest\x12\x1f\n" +
+	"\vprovider_id\x18\x01 \x01(\tR\n" +
+	"providerId\"\x92\x01\n" +
+	"\x1cTestLLMProviderConfigRequest\x12>\n" +
+	"\bprovider\x18\x01 \x01(\v2\".agentcompose.v1.LLMProviderConfigR\bprovider\x12\x17\n" +
+	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x19\n" +
+	"\bmodel_id\x18\x03 \x01(\tR\amodelId\"z\n" +
+	"\x1dTestLLMProviderConfigResponse\x12\x0e\n" +
+	"\x02ok\x18\x01 \x01(\bR\x02ok\x12\x14\n" +
+	"\x05error\x18\x02 \x01(\tR\x05error\x12\x1d\n" +
+	"\n" +
+	"latency_ms\x18\x03 \x01(\x03R\tlatencyMs\x12\x14\n" +
+	"\x05model\x18\x04 \x01(\tR\x05model\"J\n" +
 	"\x17CapabilityGatewayConfig\x12\x12\n" +
 	"\x04addr\x18\x01 \x01(\tR\x04addr\x12\x1b\n" +
 	"\ttoken_set\x18\x02 \x01(\bR\btokenSet\"P\n" +
@@ -7505,11 +8206,16 @@ const file_proto_agentcompose_v1_agentcompose_proto_rawDesc = "" +
 	"\x12CreateAgentSession\x12*.agentcompose.v1.CreateAgentSessionRequest\x1a .agentcompose.v1.SessionResponse2c\n" +
 	"\n" +
 	"LLMService\x12U\n" +
-	"\bGenerate\x12#.agentcompose.v1.GenerateLLMRequest\x1a$.agentcompose.v1.GenerateLLMResponse2\xaf\a\n" +
+	"\bGenerate\x12#.agentcompose.v1.GenerateLLMRequest\x1a$.agentcompose.v1.GenerateLLMResponse2\xfa\n" +
+	"\n" +
 	"\rConfigService\x12R\n" +
 	"\x10GetRuntimeConfig\x12\x16.google.protobuf.Empty\x1a&.agentcompose.v1.RuntimeConfigResponse\x12V\n" +
 	"\x12GetGlobalEnvConfig\x12\x16.google.protobuf.Empty\x1a(.agentcompose.v1.GlobalEnvConfigResponse\x12p\n" +
-	"\x15UpdateGlobalEnvConfig\x12-.agentcompose.v1.UpdateGlobalEnvConfigRequest\x1a(.agentcompose.v1.GlobalEnvConfigResponse\x12^\n" +
+	"\x15UpdateGlobalEnvConfig\x12-.agentcompose.v1.UpdateGlobalEnvConfigRequest\x1a(.agentcompose.v1.GlobalEnvConfigResponse\x12y\n" +
+	"\x16ListLLMProviderConfigs\x12..agentcompose.v1.ListLLMProviderConfigsRequest\x1a/.agentcompose.v1.ListLLMProviderConfigsResponse\x12r\n" +
+	"\x15SaveLLMProviderConfig\x12-.agentcompose.v1.SaveLLMProviderConfigRequest\x1a*.agentcompose.v1.LLMProviderConfigResponse\x12b\n" +
+	"\x17DeleteLLMProviderConfig\x12/.agentcompose.v1.DeleteLLMProviderConfigRequest\x1a\x16.google.protobuf.Empty\x12v\n" +
+	"\x15TestLLMProviderConfig\x12-.agentcompose.v1.TestLLMProviderConfigRequest\x1a..agentcompose.v1.TestLLMProviderConfigResponse\x12^\n" +
 	"\x1aGetCapabilityGatewayConfig\x12\x16.google.protobuf.Empty\x1a(.agentcompose.v1.CapabilityGatewayConfig\x12\x80\x01\n" +
 	"\x1dUpdateCapabilityGatewayConfig\x125.agentcompose.v1.UpdateCapabilityGatewayConfigRequest\x1a(.agentcompose.v1.CapabilityGatewayConfig\x12]\n" +
 	"\x14ListWorkspaceConfigs\x12\x16.google.protobuf.Empty\x1a-.agentcompose.v1.ListWorkspaceConfigsResponse\x12p\n" +
@@ -7550,7 +8256,7 @@ func file_proto_agentcompose_v1_agentcompose_proto_rawDescGZIP() []byte {
 }
 
 var file_proto_agentcompose_v1_agentcompose_proto_enumTypes = make([]protoimpl.EnumInfo, 9)
-var file_proto_agentcompose_v1_agentcompose_proto_msgTypes = make([]protoimpl.MessageInfo, 86)
+var file_proto_agentcompose_v1_agentcompose_proto_msgTypes = make([]protoimpl.MessageInfo, 95)
 var file_proto_agentcompose_v1_agentcompose_proto_goTypes = []any{
 	(CellType)(0),                                // 0: agentcompose.v1.CellType
 	(ExecuteCellStreamEventType)(0),              // 1: agentcompose.v1.ExecuteCellStreamEventType
@@ -7609,45 +8315,54 @@ var file_proto_agentcompose_v1_agentcompose_proto_goTypes = []any{
 	(*CreateAgentSessionRequest)(nil),            // 54: agentcompose.v1.CreateAgentSessionRequest
 	(*UpdateGlobalEnvConfigRequest)(nil),         // 55: agentcompose.v1.UpdateGlobalEnvConfigRequest
 	(*GlobalEnvConfigResponse)(nil),              // 56: agentcompose.v1.GlobalEnvConfigResponse
-	(*CapabilityGatewayConfig)(nil),              // 57: agentcompose.v1.CapabilityGatewayConfig
-	(*UpdateCapabilityGatewayConfigRequest)(nil), // 58: agentcompose.v1.UpdateCapabilityGatewayConfigRequest
-	(*LoaderIDRequest)(nil),                      // 59: agentcompose.v1.LoaderIDRequest
-	(*LoaderRunIDRequest)(nil),                   // 60: agentcompose.v1.LoaderRunIDRequest
-	(*LoaderTrigger)(nil),                        // 61: agentcompose.v1.LoaderTrigger
-	(*LoaderSummary)(nil),                        // 62: agentcompose.v1.LoaderSummary
-	(*LoaderDetail)(nil),                         // 63: agentcompose.v1.LoaderDetail
-	(*LoaderResponse)(nil),                       // 64: agentcompose.v1.LoaderResponse
-	(*ListLoadersResponse)(nil),                  // 65: agentcompose.v1.ListLoadersResponse
-	(*CreateLoaderRequest)(nil),                  // 66: agentcompose.v1.CreateLoaderRequest
-	(*UpdateLoaderRequest)(nil),                  // 67: agentcompose.v1.UpdateLoaderRequest
-	(*GetCapabilityStatusRequest)(nil),           // 68: agentcompose.v1.GetCapabilityStatusRequest
-	(*CapabilityStatusResponse)(nil),             // 69: agentcompose.v1.CapabilityStatusResponse
-	(*ListCapabilitySetsRequest)(nil),            // 70: agentcompose.v1.ListCapabilitySetsRequest
-	(*CapabilitySet)(nil),                        // 71: agentcompose.v1.CapabilitySet
-	(*ListCapabilitySetsResponse)(nil),           // 72: agentcompose.v1.ListCapabilitySetsResponse
-	(*GetCapabilityCatalogRequest)(nil),          // 73: agentcompose.v1.GetCapabilityCatalogRequest
-	(*CapabilityEndpoint)(nil),                   // 74: agentcompose.v1.CapabilityEndpoint
-	(*CapabilityMethod)(nil),                     // 75: agentcompose.v1.CapabilityMethod
-	(*GetCapabilityCatalogResponse)(nil),         // 76: agentcompose.v1.GetCapabilityCatalogResponse
-	(*ValidateLoaderRequest)(nil),                // 77: agentcompose.v1.ValidateLoaderRequest
-	(*ValidateLoaderResponse)(nil),               // 78: agentcompose.v1.ValidateLoaderResponse
-	(*SetLoaderEnabledRequest)(nil),              // 79: agentcompose.v1.SetLoaderEnabledRequest
-	(*SetLoaderTriggerEnabledRequest)(nil),       // 80: agentcompose.v1.SetLoaderTriggerEnabledRequest
-	(*LoaderRunSummary)(nil),                     // 81: agentcompose.v1.LoaderRunSummary
-	(*LoaderRunDetail)(nil),                      // 82: agentcompose.v1.LoaderRunDetail
-	(*LoaderRunResponse)(nil),                    // 83: agentcompose.v1.LoaderRunResponse
-	(*ListLoaderRunsRequest)(nil),                // 84: agentcompose.v1.ListLoaderRunsRequest
-	(*ListLoaderRunsResponse)(nil),               // 85: agentcompose.v1.ListLoaderRunsResponse
-	(*RunLoaderNowRequest)(nil),                  // 86: agentcompose.v1.RunLoaderNowRequest
-	(*LoaderEvent)(nil),                          // 87: agentcompose.v1.LoaderEvent
-	(*ListLoaderEventsRequest)(nil),              // 88: agentcompose.v1.ListLoaderEventsRequest
-	(*ListLoaderEventsResponse)(nil),             // 89: agentcompose.v1.ListLoaderEventsResponse
-	(*DashboardOverviewResponse)(nil),            // 90: agentcompose.v1.DashboardOverviewResponse
-	(*DashboardOverviewEvent)(nil),               // 91: agentcompose.v1.DashboardOverviewEvent
-	(*DashboardOverview)(nil),                    // 92: agentcompose.v1.DashboardOverview
-	(*RunOverview)(nil),                          // 93: agentcompose.v1.RunOverview
-	nil,                                          // 94: agentcompose.v1.CapabilityEndpoint.MetadataEntry
-	(*emptypb.Empty)(nil),                        // 95: google.protobuf.Empty
+	(*LLMProviderModelConfig)(nil),               // 57: agentcompose.v1.LLMProviderModelConfig
+	(*LLMProviderConfig)(nil),                    // 58: agentcompose.v1.LLMProviderConfig
+	(*ListLLMProviderConfigsRequest)(nil),        // 59: agentcompose.v1.ListLLMProviderConfigsRequest
+	(*ListLLMProviderConfigsResponse)(nil),       // 60: agentcompose.v1.ListLLMProviderConfigsResponse
+	(*SaveLLMProviderConfigRequest)(nil),         // 61: agentcompose.v1.SaveLLMProviderConfigRequest
+	(*LLMProviderConfigResponse)(nil),            // 62: agentcompose.v1.LLMProviderConfigResponse
+	(*DeleteLLMProviderConfigRequest)(nil),       // 63: agentcompose.v1.DeleteLLMProviderConfigRequest
+	(*TestLLMProviderConfigRequest)(nil),         // 64: agentcompose.v1.TestLLMProviderConfigRequest
+	(*TestLLMProviderConfigResponse)(nil),        // 65: agentcompose.v1.TestLLMProviderConfigResponse
+	(*CapabilityGatewayConfig)(nil),              // 66: agentcompose.v1.CapabilityGatewayConfig
+	(*UpdateCapabilityGatewayConfigRequest)(nil), // 67: agentcompose.v1.UpdateCapabilityGatewayConfigRequest
+	(*LoaderIDRequest)(nil),                      // 68: agentcompose.v1.LoaderIDRequest
+	(*LoaderRunIDRequest)(nil),                   // 69: agentcompose.v1.LoaderRunIDRequest
+	(*LoaderTrigger)(nil),                        // 70: agentcompose.v1.LoaderTrigger
+	(*LoaderSummary)(nil),                        // 71: agentcompose.v1.LoaderSummary
+	(*LoaderDetail)(nil),                         // 72: agentcompose.v1.LoaderDetail
+	(*LoaderResponse)(nil),                       // 73: agentcompose.v1.LoaderResponse
+	(*ListLoadersResponse)(nil),                  // 74: agentcompose.v1.ListLoadersResponse
+	(*CreateLoaderRequest)(nil),                  // 75: agentcompose.v1.CreateLoaderRequest
+	(*UpdateLoaderRequest)(nil),                  // 76: agentcompose.v1.UpdateLoaderRequest
+	(*GetCapabilityStatusRequest)(nil),           // 77: agentcompose.v1.GetCapabilityStatusRequest
+	(*CapabilityStatusResponse)(nil),             // 78: agentcompose.v1.CapabilityStatusResponse
+	(*ListCapabilitySetsRequest)(nil),            // 79: agentcompose.v1.ListCapabilitySetsRequest
+	(*CapabilitySet)(nil),                        // 80: agentcompose.v1.CapabilitySet
+	(*ListCapabilitySetsResponse)(nil),           // 81: agentcompose.v1.ListCapabilitySetsResponse
+	(*GetCapabilityCatalogRequest)(nil),          // 82: agentcompose.v1.GetCapabilityCatalogRequest
+	(*CapabilityEndpoint)(nil),                   // 83: agentcompose.v1.CapabilityEndpoint
+	(*CapabilityMethod)(nil),                     // 84: agentcompose.v1.CapabilityMethod
+	(*GetCapabilityCatalogResponse)(nil),         // 85: agentcompose.v1.GetCapabilityCatalogResponse
+	(*ValidateLoaderRequest)(nil),                // 86: agentcompose.v1.ValidateLoaderRequest
+	(*ValidateLoaderResponse)(nil),               // 87: agentcompose.v1.ValidateLoaderResponse
+	(*SetLoaderEnabledRequest)(nil),              // 88: agentcompose.v1.SetLoaderEnabledRequest
+	(*SetLoaderTriggerEnabledRequest)(nil),       // 89: agentcompose.v1.SetLoaderTriggerEnabledRequest
+	(*LoaderRunSummary)(nil),                     // 90: agentcompose.v1.LoaderRunSummary
+	(*LoaderRunDetail)(nil),                      // 91: agentcompose.v1.LoaderRunDetail
+	(*LoaderRunResponse)(nil),                    // 92: agentcompose.v1.LoaderRunResponse
+	(*ListLoaderRunsRequest)(nil),                // 93: agentcompose.v1.ListLoaderRunsRequest
+	(*ListLoaderRunsResponse)(nil),               // 94: agentcompose.v1.ListLoaderRunsResponse
+	(*RunLoaderNowRequest)(nil),                  // 95: agentcompose.v1.RunLoaderNowRequest
+	(*LoaderEvent)(nil),                          // 96: agentcompose.v1.LoaderEvent
+	(*ListLoaderEventsRequest)(nil),              // 97: agentcompose.v1.ListLoaderEventsRequest
+	(*ListLoaderEventsResponse)(nil),             // 98: agentcompose.v1.ListLoaderEventsResponse
+	(*DashboardOverviewResponse)(nil),            // 99: agentcompose.v1.DashboardOverviewResponse
+	(*DashboardOverviewEvent)(nil),               // 100: agentcompose.v1.DashboardOverviewEvent
+	(*DashboardOverview)(nil),                    // 101: agentcompose.v1.DashboardOverview
+	(*RunOverview)(nil),                          // 102: agentcompose.v1.RunOverview
+	nil,                                          // 103: agentcompose.v1.CapabilityEndpoint.MetadataEntry
+	(*emptypb.Empty)(nil),                        // 104: google.protobuf.Empty
 }
 var file_proto_agentcompose_v1_agentcompose_proto_depIdxs = []int32{
 	10,  // 0: agentcompose.v1.CreateSessionRequest.tags:type_name -> agentcompose.v1.SessionTag
@@ -7698,128 +8413,141 @@ var file_proto_agentcompose_v1_agentcompose_proto_depIdxs = []int32{
 	11,  // 45: agentcompose.v1.CreateAgentSessionRequest.env_items:type_name -> agentcompose.v1.SessionEnvVar
 	11,  // 46: agentcompose.v1.UpdateGlobalEnvConfigRequest.env_items:type_name -> agentcompose.v1.SessionEnvVar
 	11,  // 47: agentcompose.v1.GlobalEnvConfigResponse.env_items:type_name -> agentcompose.v1.SessionEnvVar
-	4,   // 48: agentcompose.v1.LoaderTrigger.kind:type_name -> agentcompose.v1.LoaderTriggerKind
-	62,  // 49: agentcompose.v1.LoaderDetail.summary:type_name -> agentcompose.v1.LoaderSummary
-	61,  // 50: agentcompose.v1.LoaderDetail.triggers:type_name -> agentcompose.v1.LoaderTrigger
-	11,  // 51: agentcompose.v1.LoaderDetail.env_items:type_name -> agentcompose.v1.SessionEnvVar
-	63,  // 52: agentcompose.v1.LoaderResponse.loader:type_name -> agentcompose.v1.LoaderDetail
-	62,  // 53: agentcompose.v1.ListLoadersResponse.loaders:type_name -> agentcompose.v1.LoaderSummary
-	11,  // 54: agentcompose.v1.CreateLoaderRequest.env_items:type_name -> agentcompose.v1.SessionEnvVar
-	11,  // 55: agentcompose.v1.UpdateLoaderRequest.env_items:type_name -> agentcompose.v1.SessionEnvVar
-	71,  // 56: agentcompose.v1.ListCapabilitySetsResponse.capsets:type_name -> agentcompose.v1.CapabilitySet
-	94,  // 57: agentcompose.v1.CapabilityEndpoint.metadata:type_name -> agentcompose.v1.CapabilityEndpoint.MetadataEntry
-	74,  // 58: agentcompose.v1.CapabilityMethod.endpoints:type_name -> agentcompose.v1.CapabilityEndpoint
-	75,  // 59: agentcompose.v1.GetCapabilityCatalogResponse.methods:type_name -> agentcompose.v1.CapabilityMethod
-	61,  // 60: agentcompose.v1.ValidateLoaderResponse.triggers:type_name -> agentcompose.v1.LoaderTrigger
-	4,   // 61: agentcompose.v1.LoaderRunSummary.trigger_kind:type_name -> agentcompose.v1.LoaderTriggerKind
-	81,  // 62: agentcompose.v1.LoaderRunDetail.summary:type_name -> agentcompose.v1.LoaderRunSummary
-	82,  // 63: agentcompose.v1.LoaderRunResponse.run:type_name -> agentcompose.v1.LoaderRunDetail
-	81,  // 64: agentcompose.v1.ListLoaderRunsResponse.runs:type_name -> agentcompose.v1.LoaderRunSummary
-	87,  // 65: agentcompose.v1.ListLoaderEventsResponse.events:type_name -> agentcompose.v1.LoaderEvent
-	92,  // 66: agentcompose.v1.DashboardOverviewResponse.overview:type_name -> agentcompose.v1.DashboardOverview
-	92,  // 67: agentcompose.v1.DashboardOverviewEvent.overview:type_name -> agentcompose.v1.DashboardOverview
-	93,  // 68: agentcompose.v1.DashboardOverview.runs:type_name -> agentcompose.v1.RunOverview
-	12,  // 69: agentcompose.v1.SessionService.CreateSession:input_type -> agentcompose.v1.CreateSessionRequest
-	9,   // 70: agentcompose.v1.SessionService.ResumeSession:input_type -> agentcompose.v1.SessionIDRequest
-	9,   // 71: agentcompose.v1.SessionService.StopSession:input_type -> agentcompose.v1.SessionIDRequest
-	9,   // 72: agentcompose.v1.SessionService.GetSession:input_type -> agentcompose.v1.SessionIDRequest
-	22,  // 73: agentcompose.v1.SessionService.ListSessions:input_type -> agentcompose.v1.ListSessionsRequest
-	9,   // 74: agentcompose.v1.SessionService.GetSessionProxy:input_type -> agentcompose.v1.SessionIDRequest
-	9,   // 75: agentcompose.v1.SessionService.WatchSession:input_type -> agentcompose.v1.SessionIDRequest
-	29,  // 76: agentcompose.v1.KernelService.ExecuteCell:input_type -> agentcompose.v1.ExecuteCellRequest
-	29,  // 77: agentcompose.v1.KernelService.ExecuteCellStream:input_type -> agentcompose.v1.ExecuteCellRequest
-	9,   // 78: agentcompose.v1.KernelService.ListCells:input_type -> agentcompose.v1.SessionIDRequest
-	35,  // 79: agentcompose.v1.AgentService.SendAgentMessage:input_type -> agentcompose.v1.SendAgentMessageRequest
-	35,  // 80: agentcompose.v1.AgentService.SendAgentMessageStream:input_type -> agentcompose.v1.SendAgentMessageRequest
-	9,   // 81: agentcompose.v1.AgentService.ListSessionEvents:input_type -> agentcompose.v1.SessionIDRequest
-	47,  // 82: agentcompose.v1.AgentDefinitionService.ListAgentDefinitions:input_type -> agentcompose.v1.ListAgentDefinitionsRequest
-	45,  // 83: agentcompose.v1.AgentDefinitionService.GetAgentDefinition:input_type -> agentcompose.v1.AgentDefinitionIDRequest
-	49,  // 84: agentcompose.v1.AgentDefinitionService.CreateAgentDefinition:input_type -> agentcompose.v1.CreateAgentDefinitionRequest
-	50,  // 85: agentcompose.v1.AgentDefinitionService.UpdateAgentDefinition:input_type -> agentcompose.v1.UpdateAgentDefinitionRequest
-	45,  // 86: agentcompose.v1.AgentDefinitionService.DeleteAgentDefinition:input_type -> agentcompose.v1.AgentDefinitionIDRequest
-	51,  // 87: agentcompose.v1.AgentDefinitionService.SetAgentDefinitionEnabled:input_type -> agentcompose.v1.SetAgentDefinitionEnabledRequest
-	52,  // 88: agentcompose.v1.AgentDefinitionService.ValidateAgentDefinition:input_type -> agentcompose.v1.ValidateAgentDefinitionRequest
-	54,  // 89: agentcompose.v1.AgentDefinitionService.CreateAgentSession:input_type -> agentcompose.v1.CreateAgentSessionRequest
-	38,  // 90: agentcompose.v1.LLMService.Generate:input_type -> agentcompose.v1.GenerateLLMRequest
-	95,  // 91: agentcompose.v1.ConfigService.GetRuntimeConfig:input_type -> google.protobuf.Empty
-	95,  // 92: agentcompose.v1.ConfigService.GetGlobalEnvConfig:input_type -> google.protobuf.Empty
-	55,  // 93: agentcompose.v1.ConfigService.UpdateGlobalEnvConfig:input_type -> agentcompose.v1.UpdateGlobalEnvConfigRequest
-	95,  // 94: agentcompose.v1.ConfigService.GetCapabilityGatewayConfig:input_type -> google.protobuf.Empty
-	58,  // 95: agentcompose.v1.ConfigService.UpdateCapabilityGatewayConfig:input_type -> agentcompose.v1.UpdateCapabilityGatewayConfigRequest
-	95,  // 96: agentcompose.v1.ConfigService.ListWorkspaceConfigs:input_type -> google.protobuf.Empty
-	16,  // 97: agentcompose.v1.ConfigService.CreateWorkspaceConfig:input_type -> agentcompose.v1.CreateWorkspaceConfigRequest
-	17,  // 98: agentcompose.v1.ConfigService.UpdateWorkspaceConfig:input_type -> agentcompose.v1.UpdateWorkspaceConfigRequest
-	15,  // 99: agentcompose.v1.ConfigService.DeleteWorkspaceConfig:input_type -> agentcompose.v1.WorkspaceConfigIDRequest
-	77,  // 100: agentcompose.v1.LoaderService.ValidateLoader:input_type -> agentcompose.v1.ValidateLoaderRequest
-	95,  // 101: agentcompose.v1.LoaderService.ListLoaders:input_type -> google.protobuf.Empty
-	59,  // 102: agentcompose.v1.LoaderService.GetLoader:input_type -> agentcompose.v1.LoaderIDRequest
-	66,  // 103: agentcompose.v1.LoaderService.CreateLoader:input_type -> agentcompose.v1.CreateLoaderRequest
-	67,  // 104: agentcompose.v1.LoaderService.UpdateLoader:input_type -> agentcompose.v1.UpdateLoaderRequest
-	59,  // 105: agentcompose.v1.LoaderService.DeleteLoader:input_type -> agentcompose.v1.LoaderIDRequest
-	79,  // 106: agentcompose.v1.LoaderService.SetLoaderEnabled:input_type -> agentcompose.v1.SetLoaderEnabledRequest
-	80,  // 107: agentcompose.v1.LoaderService.SetLoaderTriggerEnabled:input_type -> agentcompose.v1.SetLoaderTriggerEnabledRequest
-	86,  // 108: agentcompose.v1.LoaderService.RunLoaderNow:input_type -> agentcompose.v1.RunLoaderNowRequest
-	84,  // 109: agentcompose.v1.LoaderService.ListLoaderRuns:input_type -> agentcompose.v1.ListLoaderRunsRequest
-	60,  // 110: agentcompose.v1.LoaderService.GetLoaderRun:input_type -> agentcompose.v1.LoaderRunIDRequest
-	88,  // 111: agentcompose.v1.LoaderService.ListLoaderEvents:input_type -> agentcompose.v1.ListLoaderEventsRequest
-	95,  // 112: agentcompose.v1.DashboardService.GetDashboardOverview:input_type -> google.protobuf.Empty
-	95,  // 113: agentcompose.v1.DashboardService.WatchDashboardOverview:input_type -> google.protobuf.Empty
-	68,  // 114: agentcompose.v1.CapabilityService.GetCapabilityStatus:input_type -> agentcompose.v1.GetCapabilityStatusRequest
-	70,  // 115: agentcompose.v1.CapabilityService.ListCapabilitySets:input_type -> agentcompose.v1.ListCapabilitySetsRequest
-	73,  // 116: agentcompose.v1.CapabilityService.GetCapabilityCatalog:input_type -> agentcompose.v1.GetCapabilityCatalogRequest
-	24,  // 117: agentcompose.v1.SessionService.CreateSession:output_type -> agentcompose.v1.SessionResponse
-	24,  // 118: agentcompose.v1.SessionService.ResumeSession:output_type -> agentcompose.v1.SessionResponse
-	24,  // 119: agentcompose.v1.SessionService.StopSession:output_type -> agentcompose.v1.SessionResponse
-	24,  // 120: agentcompose.v1.SessionService.GetSession:output_type -> agentcompose.v1.SessionResponse
-	25,  // 121: agentcompose.v1.SessionService.ListSessions:output_type -> agentcompose.v1.ListSessionsResponse
-	26,  // 122: agentcompose.v1.SessionService.GetSessionProxy:output_type -> agentcompose.v1.SessionProxyResponse
-	27,  // 123: agentcompose.v1.SessionService.WatchSession:output_type -> agentcompose.v1.WatchSessionResponse
-	30,  // 124: agentcompose.v1.KernelService.ExecuteCell:output_type -> agentcompose.v1.ExecuteCellResponse
-	31,  // 125: agentcompose.v1.KernelService.ExecuteCellStream:output_type -> agentcompose.v1.ExecuteCellStreamResponse
-	32,  // 126: agentcompose.v1.KernelService.ListCells:output_type -> agentcompose.v1.ListCellsResponse
-	36,  // 127: agentcompose.v1.AgentService.SendAgentMessage:output_type -> agentcompose.v1.SendAgentMessageResponse
-	37,  // 128: agentcompose.v1.AgentService.SendAgentMessageStream:output_type -> agentcompose.v1.SendAgentMessageStreamResponse
-	40,  // 129: agentcompose.v1.AgentService.ListSessionEvents:output_type -> agentcompose.v1.ListSessionEventsResponse
-	48,  // 130: agentcompose.v1.AgentDefinitionService.ListAgentDefinitions:output_type -> agentcompose.v1.ListAgentDefinitionsResponse
-	46,  // 131: agentcompose.v1.AgentDefinitionService.GetAgentDefinition:output_type -> agentcompose.v1.AgentDefinitionResponse
-	46,  // 132: agentcompose.v1.AgentDefinitionService.CreateAgentDefinition:output_type -> agentcompose.v1.AgentDefinitionResponse
-	46,  // 133: agentcompose.v1.AgentDefinitionService.UpdateAgentDefinition:output_type -> agentcompose.v1.AgentDefinitionResponse
-	95,  // 134: agentcompose.v1.AgentDefinitionService.DeleteAgentDefinition:output_type -> google.protobuf.Empty
-	46,  // 135: agentcompose.v1.AgentDefinitionService.SetAgentDefinitionEnabled:output_type -> agentcompose.v1.AgentDefinitionResponse
-	53,  // 136: agentcompose.v1.AgentDefinitionService.ValidateAgentDefinition:output_type -> agentcompose.v1.ValidateAgentDefinitionResponse
-	24,  // 137: agentcompose.v1.AgentDefinitionService.CreateAgentSession:output_type -> agentcompose.v1.SessionResponse
-	39,  // 138: agentcompose.v1.LLMService.Generate:output_type -> agentcompose.v1.GenerateLLMResponse
-	21,  // 139: agentcompose.v1.ConfigService.GetRuntimeConfig:output_type -> agentcompose.v1.RuntimeConfigResponse
-	56,  // 140: agentcompose.v1.ConfigService.GetGlobalEnvConfig:output_type -> agentcompose.v1.GlobalEnvConfigResponse
-	56,  // 141: agentcompose.v1.ConfigService.UpdateGlobalEnvConfig:output_type -> agentcompose.v1.GlobalEnvConfigResponse
-	57,  // 142: agentcompose.v1.ConfigService.GetCapabilityGatewayConfig:output_type -> agentcompose.v1.CapabilityGatewayConfig
-	57,  // 143: agentcompose.v1.ConfigService.UpdateCapabilityGatewayConfig:output_type -> agentcompose.v1.CapabilityGatewayConfig
-	19,  // 144: agentcompose.v1.ConfigService.ListWorkspaceConfigs:output_type -> agentcompose.v1.ListWorkspaceConfigsResponse
-	18,  // 145: agentcompose.v1.ConfigService.CreateWorkspaceConfig:output_type -> agentcompose.v1.WorkspaceConfigResponse
-	18,  // 146: agentcompose.v1.ConfigService.UpdateWorkspaceConfig:output_type -> agentcompose.v1.WorkspaceConfigResponse
-	95,  // 147: agentcompose.v1.ConfigService.DeleteWorkspaceConfig:output_type -> google.protobuf.Empty
-	78,  // 148: agentcompose.v1.LoaderService.ValidateLoader:output_type -> agentcompose.v1.ValidateLoaderResponse
-	65,  // 149: agentcompose.v1.LoaderService.ListLoaders:output_type -> agentcompose.v1.ListLoadersResponse
-	64,  // 150: agentcompose.v1.LoaderService.GetLoader:output_type -> agentcompose.v1.LoaderResponse
-	64,  // 151: agentcompose.v1.LoaderService.CreateLoader:output_type -> agentcompose.v1.LoaderResponse
-	64,  // 152: agentcompose.v1.LoaderService.UpdateLoader:output_type -> agentcompose.v1.LoaderResponse
-	95,  // 153: agentcompose.v1.LoaderService.DeleteLoader:output_type -> google.protobuf.Empty
-	64,  // 154: agentcompose.v1.LoaderService.SetLoaderEnabled:output_type -> agentcompose.v1.LoaderResponse
-	64,  // 155: agentcompose.v1.LoaderService.SetLoaderTriggerEnabled:output_type -> agentcompose.v1.LoaderResponse
-	83,  // 156: agentcompose.v1.LoaderService.RunLoaderNow:output_type -> agentcompose.v1.LoaderRunResponse
-	85,  // 157: agentcompose.v1.LoaderService.ListLoaderRuns:output_type -> agentcompose.v1.ListLoaderRunsResponse
-	83,  // 158: agentcompose.v1.LoaderService.GetLoaderRun:output_type -> agentcompose.v1.LoaderRunResponse
-	89,  // 159: agentcompose.v1.LoaderService.ListLoaderEvents:output_type -> agentcompose.v1.ListLoaderEventsResponse
-	90,  // 160: agentcompose.v1.DashboardService.GetDashboardOverview:output_type -> agentcompose.v1.DashboardOverviewResponse
-	91,  // 161: agentcompose.v1.DashboardService.WatchDashboardOverview:output_type -> agentcompose.v1.DashboardOverviewEvent
-	69,  // 162: agentcompose.v1.CapabilityService.GetCapabilityStatus:output_type -> agentcompose.v1.CapabilityStatusResponse
-	72,  // 163: agentcompose.v1.CapabilityService.ListCapabilitySets:output_type -> agentcompose.v1.ListCapabilitySetsResponse
-	76,  // 164: agentcompose.v1.CapabilityService.GetCapabilityCatalog:output_type -> agentcompose.v1.GetCapabilityCatalogResponse
-	117, // [117:165] is the sub-list for method output_type
-	69,  // [69:117] is the sub-list for method input_type
-	69,  // [69:69] is the sub-list for extension type_name
-	69,  // [69:69] is the sub-list for extension extendee
-	0,   // [0:69] is the sub-list for field type_name
+	57,  // 48: agentcompose.v1.LLMProviderConfig.models:type_name -> agentcompose.v1.LLMProviderModelConfig
+	58,  // 49: agentcompose.v1.ListLLMProviderConfigsResponse.providers:type_name -> agentcompose.v1.LLMProviderConfig
+	58,  // 50: agentcompose.v1.SaveLLMProviderConfigRequest.provider:type_name -> agentcompose.v1.LLMProviderConfig
+	58,  // 51: agentcompose.v1.LLMProviderConfigResponse.provider:type_name -> agentcompose.v1.LLMProviderConfig
+	58,  // 52: agentcompose.v1.TestLLMProviderConfigRequest.provider:type_name -> agentcompose.v1.LLMProviderConfig
+	4,   // 53: agentcompose.v1.LoaderTrigger.kind:type_name -> agentcompose.v1.LoaderTriggerKind
+	71,  // 54: agentcompose.v1.LoaderDetail.summary:type_name -> agentcompose.v1.LoaderSummary
+	70,  // 55: agentcompose.v1.LoaderDetail.triggers:type_name -> agentcompose.v1.LoaderTrigger
+	11,  // 56: agentcompose.v1.LoaderDetail.env_items:type_name -> agentcompose.v1.SessionEnvVar
+	72,  // 57: agentcompose.v1.LoaderResponse.loader:type_name -> agentcompose.v1.LoaderDetail
+	71,  // 58: agentcompose.v1.ListLoadersResponse.loaders:type_name -> agentcompose.v1.LoaderSummary
+	11,  // 59: agentcompose.v1.CreateLoaderRequest.env_items:type_name -> agentcompose.v1.SessionEnvVar
+	11,  // 60: agentcompose.v1.UpdateLoaderRequest.env_items:type_name -> agentcompose.v1.SessionEnvVar
+	80,  // 61: agentcompose.v1.ListCapabilitySetsResponse.capsets:type_name -> agentcompose.v1.CapabilitySet
+	103, // 62: agentcompose.v1.CapabilityEndpoint.metadata:type_name -> agentcompose.v1.CapabilityEndpoint.MetadataEntry
+	83,  // 63: agentcompose.v1.CapabilityMethod.endpoints:type_name -> agentcompose.v1.CapabilityEndpoint
+	84,  // 64: agentcompose.v1.GetCapabilityCatalogResponse.methods:type_name -> agentcompose.v1.CapabilityMethod
+	70,  // 65: agentcompose.v1.ValidateLoaderResponse.triggers:type_name -> agentcompose.v1.LoaderTrigger
+	4,   // 66: agentcompose.v1.LoaderRunSummary.trigger_kind:type_name -> agentcompose.v1.LoaderTriggerKind
+	90,  // 67: agentcompose.v1.LoaderRunDetail.summary:type_name -> agentcompose.v1.LoaderRunSummary
+	91,  // 68: agentcompose.v1.LoaderRunResponse.run:type_name -> agentcompose.v1.LoaderRunDetail
+	90,  // 69: agentcompose.v1.ListLoaderRunsResponse.runs:type_name -> agentcompose.v1.LoaderRunSummary
+	96,  // 70: agentcompose.v1.ListLoaderEventsResponse.events:type_name -> agentcompose.v1.LoaderEvent
+	101, // 71: agentcompose.v1.DashboardOverviewResponse.overview:type_name -> agentcompose.v1.DashboardOverview
+	101, // 72: agentcompose.v1.DashboardOverviewEvent.overview:type_name -> agentcompose.v1.DashboardOverview
+	102, // 73: agentcompose.v1.DashboardOverview.runs:type_name -> agentcompose.v1.RunOverview
+	12,  // 74: agentcompose.v1.SessionService.CreateSession:input_type -> agentcompose.v1.CreateSessionRequest
+	9,   // 75: agentcompose.v1.SessionService.ResumeSession:input_type -> agentcompose.v1.SessionIDRequest
+	9,   // 76: agentcompose.v1.SessionService.StopSession:input_type -> agentcompose.v1.SessionIDRequest
+	9,   // 77: agentcompose.v1.SessionService.GetSession:input_type -> agentcompose.v1.SessionIDRequest
+	22,  // 78: agentcompose.v1.SessionService.ListSessions:input_type -> agentcompose.v1.ListSessionsRequest
+	9,   // 79: agentcompose.v1.SessionService.GetSessionProxy:input_type -> agentcompose.v1.SessionIDRequest
+	9,   // 80: agentcompose.v1.SessionService.WatchSession:input_type -> agentcompose.v1.SessionIDRequest
+	29,  // 81: agentcompose.v1.KernelService.ExecuteCell:input_type -> agentcompose.v1.ExecuteCellRequest
+	29,  // 82: agentcompose.v1.KernelService.ExecuteCellStream:input_type -> agentcompose.v1.ExecuteCellRequest
+	9,   // 83: agentcompose.v1.KernelService.ListCells:input_type -> agentcompose.v1.SessionIDRequest
+	35,  // 84: agentcompose.v1.AgentService.SendAgentMessage:input_type -> agentcompose.v1.SendAgentMessageRequest
+	35,  // 85: agentcompose.v1.AgentService.SendAgentMessageStream:input_type -> agentcompose.v1.SendAgentMessageRequest
+	9,   // 86: agentcompose.v1.AgentService.ListSessionEvents:input_type -> agentcompose.v1.SessionIDRequest
+	47,  // 87: agentcompose.v1.AgentDefinitionService.ListAgentDefinitions:input_type -> agentcompose.v1.ListAgentDefinitionsRequest
+	45,  // 88: agentcompose.v1.AgentDefinitionService.GetAgentDefinition:input_type -> agentcompose.v1.AgentDefinitionIDRequest
+	49,  // 89: agentcompose.v1.AgentDefinitionService.CreateAgentDefinition:input_type -> agentcompose.v1.CreateAgentDefinitionRequest
+	50,  // 90: agentcompose.v1.AgentDefinitionService.UpdateAgentDefinition:input_type -> agentcompose.v1.UpdateAgentDefinitionRequest
+	45,  // 91: agentcompose.v1.AgentDefinitionService.DeleteAgentDefinition:input_type -> agentcompose.v1.AgentDefinitionIDRequest
+	51,  // 92: agentcompose.v1.AgentDefinitionService.SetAgentDefinitionEnabled:input_type -> agentcompose.v1.SetAgentDefinitionEnabledRequest
+	52,  // 93: agentcompose.v1.AgentDefinitionService.ValidateAgentDefinition:input_type -> agentcompose.v1.ValidateAgentDefinitionRequest
+	54,  // 94: agentcompose.v1.AgentDefinitionService.CreateAgentSession:input_type -> agentcompose.v1.CreateAgentSessionRequest
+	38,  // 95: agentcompose.v1.LLMService.Generate:input_type -> agentcompose.v1.GenerateLLMRequest
+	104, // 96: agentcompose.v1.ConfigService.GetRuntimeConfig:input_type -> google.protobuf.Empty
+	104, // 97: agentcompose.v1.ConfigService.GetGlobalEnvConfig:input_type -> google.protobuf.Empty
+	55,  // 98: agentcompose.v1.ConfigService.UpdateGlobalEnvConfig:input_type -> agentcompose.v1.UpdateGlobalEnvConfigRequest
+	59,  // 99: agentcompose.v1.ConfigService.ListLLMProviderConfigs:input_type -> agentcompose.v1.ListLLMProviderConfigsRequest
+	61,  // 100: agentcompose.v1.ConfigService.SaveLLMProviderConfig:input_type -> agentcompose.v1.SaveLLMProviderConfigRequest
+	63,  // 101: agentcompose.v1.ConfigService.DeleteLLMProviderConfig:input_type -> agentcompose.v1.DeleteLLMProviderConfigRequest
+	64,  // 102: agentcompose.v1.ConfigService.TestLLMProviderConfig:input_type -> agentcompose.v1.TestLLMProviderConfigRequest
+	104, // 103: agentcompose.v1.ConfigService.GetCapabilityGatewayConfig:input_type -> google.protobuf.Empty
+	67,  // 104: agentcompose.v1.ConfigService.UpdateCapabilityGatewayConfig:input_type -> agentcompose.v1.UpdateCapabilityGatewayConfigRequest
+	104, // 105: agentcompose.v1.ConfigService.ListWorkspaceConfigs:input_type -> google.protobuf.Empty
+	16,  // 106: agentcompose.v1.ConfigService.CreateWorkspaceConfig:input_type -> agentcompose.v1.CreateWorkspaceConfigRequest
+	17,  // 107: agentcompose.v1.ConfigService.UpdateWorkspaceConfig:input_type -> agentcompose.v1.UpdateWorkspaceConfigRequest
+	15,  // 108: agentcompose.v1.ConfigService.DeleteWorkspaceConfig:input_type -> agentcompose.v1.WorkspaceConfigIDRequest
+	86,  // 109: agentcompose.v1.LoaderService.ValidateLoader:input_type -> agentcompose.v1.ValidateLoaderRequest
+	104, // 110: agentcompose.v1.LoaderService.ListLoaders:input_type -> google.protobuf.Empty
+	68,  // 111: agentcompose.v1.LoaderService.GetLoader:input_type -> agentcompose.v1.LoaderIDRequest
+	75,  // 112: agentcompose.v1.LoaderService.CreateLoader:input_type -> agentcompose.v1.CreateLoaderRequest
+	76,  // 113: agentcompose.v1.LoaderService.UpdateLoader:input_type -> agentcompose.v1.UpdateLoaderRequest
+	68,  // 114: agentcompose.v1.LoaderService.DeleteLoader:input_type -> agentcompose.v1.LoaderIDRequest
+	88,  // 115: agentcompose.v1.LoaderService.SetLoaderEnabled:input_type -> agentcompose.v1.SetLoaderEnabledRequest
+	89,  // 116: agentcompose.v1.LoaderService.SetLoaderTriggerEnabled:input_type -> agentcompose.v1.SetLoaderTriggerEnabledRequest
+	95,  // 117: agentcompose.v1.LoaderService.RunLoaderNow:input_type -> agentcompose.v1.RunLoaderNowRequest
+	93,  // 118: agentcompose.v1.LoaderService.ListLoaderRuns:input_type -> agentcompose.v1.ListLoaderRunsRequest
+	69,  // 119: agentcompose.v1.LoaderService.GetLoaderRun:input_type -> agentcompose.v1.LoaderRunIDRequest
+	97,  // 120: agentcompose.v1.LoaderService.ListLoaderEvents:input_type -> agentcompose.v1.ListLoaderEventsRequest
+	104, // 121: agentcompose.v1.DashboardService.GetDashboardOverview:input_type -> google.protobuf.Empty
+	104, // 122: agentcompose.v1.DashboardService.WatchDashboardOverview:input_type -> google.protobuf.Empty
+	77,  // 123: agentcompose.v1.CapabilityService.GetCapabilityStatus:input_type -> agentcompose.v1.GetCapabilityStatusRequest
+	79,  // 124: agentcompose.v1.CapabilityService.ListCapabilitySets:input_type -> agentcompose.v1.ListCapabilitySetsRequest
+	82,  // 125: agentcompose.v1.CapabilityService.GetCapabilityCatalog:input_type -> agentcompose.v1.GetCapabilityCatalogRequest
+	24,  // 126: agentcompose.v1.SessionService.CreateSession:output_type -> agentcompose.v1.SessionResponse
+	24,  // 127: agentcompose.v1.SessionService.ResumeSession:output_type -> agentcompose.v1.SessionResponse
+	24,  // 128: agentcompose.v1.SessionService.StopSession:output_type -> agentcompose.v1.SessionResponse
+	24,  // 129: agentcompose.v1.SessionService.GetSession:output_type -> agentcompose.v1.SessionResponse
+	25,  // 130: agentcompose.v1.SessionService.ListSessions:output_type -> agentcompose.v1.ListSessionsResponse
+	26,  // 131: agentcompose.v1.SessionService.GetSessionProxy:output_type -> agentcompose.v1.SessionProxyResponse
+	27,  // 132: agentcompose.v1.SessionService.WatchSession:output_type -> agentcompose.v1.WatchSessionResponse
+	30,  // 133: agentcompose.v1.KernelService.ExecuteCell:output_type -> agentcompose.v1.ExecuteCellResponse
+	31,  // 134: agentcompose.v1.KernelService.ExecuteCellStream:output_type -> agentcompose.v1.ExecuteCellStreamResponse
+	32,  // 135: agentcompose.v1.KernelService.ListCells:output_type -> agentcompose.v1.ListCellsResponse
+	36,  // 136: agentcompose.v1.AgentService.SendAgentMessage:output_type -> agentcompose.v1.SendAgentMessageResponse
+	37,  // 137: agentcompose.v1.AgentService.SendAgentMessageStream:output_type -> agentcompose.v1.SendAgentMessageStreamResponse
+	40,  // 138: agentcompose.v1.AgentService.ListSessionEvents:output_type -> agentcompose.v1.ListSessionEventsResponse
+	48,  // 139: agentcompose.v1.AgentDefinitionService.ListAgentDefinitions:output_type -> agentcompose.v1.ListAgentDefinitionsResponse
+	46,  // 140: agentcompose.v1.AgentDefinitionService.GetAgentDefinition:output_type -> agentcompose.v1.AgentDefinitionResponse
+	46,  // 141: agentcompose.v1.AgentDefinitionService.CreateAgentDefinition:output_type -> agentcompose.v1.AgentDefinitionResponse
+	46,  // 142: agentcompose.v1.AgentDefinitionService.UpdateAgentDefinition:output_type -> agentcompose.v1.AgentDefinitionResponse
+	104, // 143: agentcompose.v1.AgentDefinitionService.DeleteAgentDefinition:output_type -> google.protobuf.Empty
+	46,  // 144: agentcompose.v1.AgentDefinitionService.SetAgentDefinitionEnabled:output_type -> agentcompose.v1.AgentDefinitionResponse
+	53,  // 145: agentcompose.v1.AgentDefinitionService.ValidateAgentDefinition:output_type -> agentcompose.v1.ValidateAgentDefinitionResponse
+	24,  // 146: agentcompose.v1.AgentDefinitionService.CreateAgentSession:output_type -> agentcompose.v1.SessionResponse
+	39,  // 147: agentcompose.v1.LLMService.Generate:output_type -> agentcompose.v1.GenerateLLMResponse
+	21,  // 148: agentcompose.v1.ConfigService.GetRuntimeConfig:output_type -> agentcompose.v1.RuntimeConfigResponse
+	56,  // 149: agentcompose.v1.ConfigService.GetGlobalEnvConfig:output_type -> agentcompose.v1.GlobalEnvConfigResponse
+	56,  // 150: agentcompose.v1.ConfigService.UpdateGlobalEnvConfig:output_type -> agentcompose.v1.GlobalEnvConfigResponse
+	60,  // 151: agentcompose.v1.ConfigService.ListLLMProviderConfigs:output_type -> agentcompose.v1.ListLLMProviderConfigsResponse
+	62,  // 152: agentcompose.v1.ConfigService.SaveLLMProviderConfig:output_type -> agentcompose.v1.LLMProviderConfigResponse
+	104, // 153: agentcompose.v1.ConfigService.DeleteLLMProviderConfig:output_type -> google.protobuf.Empty
+	65,  // 154: agentcompose.v1.ConfigService.TestLLMProviderConfig:output_type -> agentcompose.v1.TestLLMProviderConfigResponse
+	66,  // 155: agentcompose.v1.ConfigService.GetCapabilityGatewayConfig:output_type -> agentcompose.v1.CapabilityGatewayConfig
+	66,  // 156: agentcompose.v1.ConfigService.UpdateCapabilityGatewayConfig:output_type -> agentcompose.v1.CapabilityGatewayConfig
+	19,  // 157: agentcompose.v1.ConfigService.ListWorkspaceConfigs:output_type -> agentcompose.v1.ListWorkspaceConfigsResponse
+	18,  // 158: agentcompose.v1.ConfigService.CreateWorkspaceConfig:output_type -> agentcompose.v1.WorkspaceConfigResponse
+	18,  // 159: agentcompose.v1.ConfigService.UpdateWorkspaceConfig:output_type -> agentcompose.v1.WorkspaceConfigResponse
+	104, // 160: agentcompose.v1.ConfigService.DeleteWorkspaceConfig:output_type -> google.protobuf.Empty
+	87,  // 161: agentcompose.v1.LoaderService.ValidateLoader:output_type -> agentcompose.v1.ValidateLoaderResponse
+	74,  // 162: agentcompose.v1.LoaderService.ListLoaders:output_type -> agentcompose.v1.ListLoadersResponse
+	73,  // 163: agentcompose.v1.LoaderService.GetLoader:output_type -> agentcompose.v1.LoaderResponse
+	73,  // 164: agentcompose.v1.LoaderService.CreateLoader:output_type -> agentcompose.v1.LoaderResponse
+	73,  // 165: agentcompose.v1.LoaderService.UpdateLoader:output_type -> agentcompose.v1.LoaderResponse
+	104, // 166: agentcompose.v1.LoaderService.DeleteLoader:output_type -> google.protobuf.Empty
+	73,  // 167: agentcompose.v1.LoaderService.SetLoaderEnabled:output_type -> agentcompose.v1.LoaderResponse
+	73,  // 168: agentcompose.v1.LoaderService.SetLoaderTriggerEnabled:output_type -> agentcompose.v1.LoaderResponse
+	92,  // 169: agentcompose.v1.LoaderService.RunLoaderNow:output_type -> agentcompose.v1.LoaderRunResponse
+	94,  // 170: agentcompose.v1.LoaderService.ListLoaderRuns:output_type -> agentcompose.v1.ListLoaderRunsResponse
+	92,  // 171: agentcompose.v1.LoaderService.GetLoaderRun:output_type -> agentcompose.v1.LoaderRunResponse
+	98,  // 172: agentcompose.v1.LoaderService.ListLoaderEvents:output_type -> agentcompose.v1.ListLoaderEventsResponse
+	99,  // 173: agentcompose.v1.DashboardService.GetDashboardOverview:output_type -> agentcompose.v1.DashboardOverviewResponse
+	100, // 174: agentcompose.v1.DashboardService.WatchDashboardOverview:output_type -> agentcompose.v1.DashboardOverviewEvent
+	78,  // 175: agentcompose.v1.CapabilityService.GetCapabilityStatus:output_type -> agentcompose.v1.CapabilityStatusResponse
+	81,  // 176: agentcompose.v1.CapabilityService.ListCapabilitySets:output_type -> agentcompose.v1.ListCapabilitySetsResponse
+	85,  // 177: agentcompose.v1.CapabilityService.GetCapabilityCatalog:output_type -> agentcompose.v1.GetCapabilityCatalogResponse
+	126, // [126:178] is the sub-list for method output_type
+	74,  // [74:126] is the sub-list for method input_type
+	74,  // [74:74] is the sub-list for extension type_name
+	74,  // [74:74] is the sub-list for extension extendee
+	0,   // [0:74] is the sub-list for field type_name
 }
 
 func init() { file_proto_agentcompose_v1_agentcompose_proto_init() }
@@ -7833,7 +8561,7 @@ func file_proto_agentcompose_v1_agentcompose_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_agentcompose_v1_agentcompose_proto_rawDesc), len(file_proto_agentcompose_v1_agentcompose_proto_rawDesc)),
 			NumEnums:      9,
-			NumMessages:   86,
+			NumMessages:   95,
 			NumExtensions: 0,
 			NumServices:   9,
 		},

@@ -14,13 +14,14 @@ const (
 )
 
 type agentExecResponse struct {
-	Provider   string `json:"provider"`
-	ThreadID   string `json:"threadId"`
-	StopReason string `json:"stopReason"`
-	FinalText  string `json:"finalText"`
-	JSON       any    `json:"json"`
-	Transcript string `json:"transcript"`
-	Stderr     string `json:"stderr"`
+	Provider     string `json:"provider"`
+	ThreadID     string `json:"threadId"`
+	StopReason   string `json:"stopReason"`
+	FinalText    string `json:"finalText"`
+	JSON         any    `json:"json"`
+	Transcript   string `json:"transcript"`
+	ThinkingText string `json:"thinkingText,omitempty"`
+	Stderr       string `json:"stderr"`
 }
 
 func ParseAgentExecResult(agent string, result domain.ExecResult) (domain.AgentRunResult, error) {
@@ -41,11 +42,12 @@ func ParseAgentExecResult(agent string, result domain.ExecResult) (domain.AgentR
 		}
 		return domain.AgentRunResult{}, fmt.Errorf("decode agent result for %s: no result payload found", agent)
 	}
-	humanOutput := strings.TrimSpace(result.Stderr)
-	if transcript := strings.TrimSpace(payload.Transcript); transcript != "" {
-		humanOutput = transcript
-	} else if strings.TrimSpace(humanOutput) == "" {
-		humanOutput = strings.TrimSpace(payload.FinalText)
+	humanOutput := strings.TrimSpace(payload.FinalText)
+	if humanOutput == "" {
+		humanOutput = strings.TrimSpace(payload.Transcript)
+	}
+	if humanOutput == "" {
+		humanOutput = strings.TrimSpace(result.Stderr)
 	}
 	return domain.AgentRunResult{
 		Agent:         firstNonEmpty(strings.TrimSpace(payload.Provider), domain.NormalizeAgentKind(agent)),
@@ -53,6 +55,7 @@ func ParseAgentExecResult(agent string, result domain.ExecResult) (domain.AgentR
 		FinalText:     strings.TrimSpace(payload.FinalText),
 		JSONText:      strings.TrimSpace(payload.FinalText),
 		Transcript:    strings.TrimSpace(payload.Transcript),
+		ThinkingText:  strings.TrimSpace(payload.ThinkingText),
 		ThreadID:      strings.TrimSpace(payload.ThreadID),
 		StopReason:    strings.TrimSpace(payload.StopReason),
 		ExitCode:      result.ExitCode,

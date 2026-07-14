@@ -317,6 +317,30 @@ describe("runner execution", () => {
     });
   });
 
+  it("separates Claude thinking from visible text and keeps the latest assistant text", async () => {
+    const { ClaudeRunner } = await import("../src/runners/claude.js");
+    await withTempSession(async (root) => {
+      claudeState.messages = [
+        { type: "stream_event", session_id: "claude-session", event: { type: "content_block_delta", delta: { type: "thinking_delta", thinking: "internal reasoning" } } },
+        { type: "stream_event", session_id: "claude-session", event: { type: "content_block_delta", delta: { type: "text_delta", text: "visible partial" } } },
+        { type: "assistant", message: { content: [{ type: "thinking", thinking: "ignored" }, { type: "text", text: "first answer" }] } },
+        { type: "assistant", message: { content: [{ type: "text", text: "final answer" }] } },
+      ];
+      const stdio = captureStdio();
+      try {
+        const result = await new ClaudeRunner(runnerOptions(root, "", "claude")).runPrompt("prompt");
+        expect(result.finalText).toBe("final answer");
+        expect(result.transcript).toBe("visible partial");
+        expect(result.thinkingText).toBe("internal reasoning");
+        expect(stdio.stdout).toContain("visible partial");
+        expect(stdio.stderr).toContain("internal reasoning");
+        expect(stdio.stderr).not.toContain("visible partial");
+      } finally {
+        stdio.restore();
+      }
+    });
+  });
+
   it("reuses the same Claude provider thread file across two prompt turns", async () => {
     const { ClaudeRunner } = await import("../src/runners/claude.js");
     await withTempSession(async (root) => {
