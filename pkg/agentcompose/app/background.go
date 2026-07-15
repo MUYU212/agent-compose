@@ -29,7 +29,13 @@ type backgroundLoaderManager interface {
 	Start()
 }
 
-func startBackgroundManagers(ctx context.Context, sandboxes *sessionstore.Store, configDB *configstore.ConfigStore, bridge runtimeReconciler, loaders backgroundLoaderManager, events *events.Dispatcher, capProxy *capproxy.Server, capTokens *adapters.CapabilitySandboxResolver) error {
+type workflowBackgroundComponents struct {
+	recover    func(context.Context) error
+	controller func(context.Context) error
+	scheduler  func(context.Context) error
+}
+
+func startBackgroundManagers(ctx context.Context, sandboxes *sessionstore.Store, configDB *configstore.ConfigStore, bridge runtimeReconciler, loaders backgroundLoaderManager, events *events.Dispatcher, capProxy *capproxy.Server, capTokens *adapters.CapabilitySandboxResolver, workflow workflowBackgroundComponents) error {
 	startedAt := time.Now().UTC()
 	reconcileCtx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
@@ -41,9 +47,43 @@ func startBackgroundManagers(ctx context.Context, sandboxes *sessionstore.Store,
 			slog.Warn("failed to rebuild capability sandbox token index on startup", "error", err)
 		}
 	}
+	if err := startWorkflowBackgroundManagers(ctx, reconcileCtx, workflow); err != nil {
+		slog.Error("failed to recover workflow runtime; workflow workers were not started", "error", err)
+	}
 	loaders.Start()
 	events.Start()
 	return startCapabilityProxy(ctx, capProxy)
+}
+
+func startWorkflowBackgroundManagers(rootCtx, reconcileCtx context.Context, components workflowBackgroundComponents) error {
+	if components.recover == nil && components.controller == nil && components.scheduler == nil {
+		return nil
+	}
+	if reconcileCtx == nil {
+		reconcileCtx = context.Background()
+	}
+	if components.recover != nil {
+		if err := components.recover(reconcileCtx); err != nil {
+			return err
+		}
+	}
+	if rootCtx == nil {
+		rootCtx = context.Background()
+	}
+	startWorkflowBackgroundRunner(rootCtx, "controller", components.controller)
+	startWorkflowBackgroundRunner(rootCtx, "scheduler", components.scheduler)
+	return nil
+}
+
+func startWorkflowBackgroundRunner(ctx context.Context, name string, runner func(context.Context) error) {
+	if runner == nil {
+		return
+	}
+	go func() {
+		if err := runner(ctx); err != nil && ctx.Err() == nil {
+			slog.Error("workflow background manager stopped", "manager", name, "error", err)
+		}
+	}()
 }
 
 func reconcilePersistedSandboxes(ctx context.Context, store *sessionstore.Store, configDB *configstore.ConfigStore, bridge runtimeReconciler, startedAt time.Time) error {

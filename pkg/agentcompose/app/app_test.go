@@ -14,11 +14,13 @@ import (
 	"github.com/labstack/echo/v4"
 	"github.com/samber/do/v2"
 
+	"agent-compose/pkg/agentcompose/adapters"
 	appconfig "agent-compose/pkg/config"
 	driverpkg "agent-compose/pkg/driver"
 	domain "agent-compose/pkg/model"
 	"agent-compose/pkg/projects"
 	"agent-compose/pkg/volumes"
+	"agent-compose/pkg/workflows"
 	agentcomposev2 "agent-compose/proto/agentcompose/v2"
 	"agent-compose/proto/agentcompose/v2/agentcomposev2connect"
 )
@@ -58,6 +60,8 @@ func TestSetupRegistersServiceGraph(t *testing.T) {
 		{method: http.MethodPost, path: "/agentcompose.v2.CacheService/*"},
 		{method: http.MethodPost, path: "/agentcompose.v2.VolumeService/*"},
 		{method: http.MethodPost, path: "/agentcompose.v2.SandboxService/*"},
+		{method: http.MethodPost, path: "/agentcompose.v2.WorkflowService/*"},
+		{method: http.MethodPost, path: "/agentcompose.v2.WorkflowRunService/*"},
 		{method: http.MethodGet, path: "/agent-compose/jupyter/:sessionID"},
 		{method: http.MethodPost, path: "/agent-compose/jupyter/:sessionID/*"},
 	} {
@@ -69,6 +73,31 @@ func TestSetupRegistersServiceGraph(t *testing.T) {
 	volumeManager := do.MustInvoke[*volumes.Manager](di)
 	if volumeManager == nil || volumeManager.Drivers[domain.VolumeDriverLocal] == nil {
 		t.Fatalf("volume manager was not registered with local driver: %#v", volumeManager)
+	}
+	if do.MustInvoke[*workflows.DefinitionService](di) == nil ||
+		do.MustInvoke[*workflows.ArtifactStore](di) == nil ||
+		do.MustInvoke[*adapters.WorkflowSandboxManager](di) == nil ||
+		do.MustInvoke[*adapters.WorkflowAgentInvoker](di) == nil ||
+		do.MustInvoke[*adapters.WorkflowCommandInvoker](di) == nil ||
+		do.MustInvoke[*adapters.WorkflowLLMInvoker](di) == nil ||
+		do.MustInvoke[*adapters.WorkflowEventPublisher](di) == nil ||
+		do.MustInvoke[*workflows.EventHub](di) == nil ||
+		do.MustInvoke[*workflows.Controller](di) == nil ||
+		do.MustInvoke[*workflows.WorkflowScheduler](di) == nil {
+		t.Fatal("workflow service graph was not registered")
+	}
+	executors := do.MustInvoke[*workflows.ExecutorRegistry](di)
+	for _, nodeType := range []workflows.NodeType{
+		workflows.NodeTypeCommand,
+		workflows.NodeTypeAgent,
+		workflows.NodeTypeLLM,
+		workflows.NodeTypeCondition,
+		workflows.NodeTypeAction,
+		workflows.NodeTypePublishEvent,
+	} {
+		if _, ok := executors.Lookup(nodeType, workflows.DefaultNodeVersion); !ok {
+			t.Fatalf("workflow executor %s@%s was not registered", nodeType, workflows.DefaultNodeVersion)
+		}
 	}
 	req := httptest.NewRequest(http.MethodGet, strings.TrimRight(config.JupyterProxyBasePath, "/")+"/missing", nil)
 	rec := httptest.NewRecorder()

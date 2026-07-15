@@ -33,6 +33,7 @@ import (
 	"agent-compose/pkg/storage/configstore"
 	"agent-compose/pkg/storage/sessionstore"
 	"agent-compose/pkg/volumes"
+	"agent-compose/pkg/workflows"
 	"agent-compose/pkg/workspaces"
 	"agent-compose/proto/agentcompose/v1/agentcomposev1connect"
 	"agent-compose/proto/agentcompose/v2/agentcomposev2connect"
@@ -79,6 +80,22 @@ func RegisterDependencies(di do.Injector) {
 	do.Provide(di, NewRunController)
 	do.Provide(di, NewRunSupervisor)
 	do.Provide(di, NewProjectController)
+	do.Provide(di, NewWorkflowCatalog)
+	do.Provide(di, NewWorkflowEventHub)
+	do.Provide(di, NewWorkflowExpressionEnvironment)
+	do.Provide(di, NewWorkflowCapabilityActionProvider)
+	do.Provide(di, NewWorkflowActionRegistry)
+	do.Provide(di, NewWorkflowDefinitionService)
+	do.Provide(di, NewWorkflowArtifactStore)
+	do.Provide(di, NewWorkflowSandboxManager)
+	do.Provide(di, NewWorkflowFrozenAgentResolver)
+	do.Provide(di, NewWorkflowAgentInvoker)
+	do.Provide(di, NewWorkflowCommandInvoker)
+	do.Provide(di, NewWorkflowLLMInvoker)
+	do.Provide(di, NewWorkflowEventPublisher)
+	do.Provide(di, NewWorkflowExecutorRegistry)
+	do.Provide(di, NewWorkflowController)
+	do.Provide(di, NewWorkflowScheduler)
 }
 
 func RegisterRoutes(di do.Injector) {
@@ -184,6 +201,16 @@ func RegisterRoutes(di do.Injector) {
 	)
 	path, handler = agentcomposev2connect.NewSandboxServiceHandler(sandboxHandler)
 	app.Any(path+"*", echo.WrapHandler(handler))
+	workflowHandler := api.NewWorkflowHandler(do.MustInvoke[*workflows.DefinitionService](di))
+	path, handler = agentcomposev2connect.NewWorkflowServiceHandler(workflowHandler)
+	app.Any(path+"*", echo.WrapHandler(handler))
+	workflowRunHandler := api.NewWorkflowRunHandler(
+		do.MustInvoke[*workflows.Controller](di),
+		do.MustInvoke[*configstore.ConfigStore](di),
+		do.MustInvoke[*workflows.EventHub](di),
+	)
+	path, handler = agentcomposev2connect.NewWorkflowRunServiceHandler(workflowRunHandler)
+	app.Any(path+"*", echo.WrapHandler(handler))
 
 	registerProxyRoutes(app, di)
 	registerSessionAttachmentRoutes(app, di)
@@ -202,6 +229,11 @@ func StartBackground(di do.Injector) error {
 		do.MustInvoke[*events.Dispatcher](di),
 		do.MustInvoke[*capproxy.Server](di),
 		do.MustInvoke[*adapters.CapabilitySandboxResolver](di),
+		workflowBackgroundComponents{
+			recover:    do.MustInvoke[*workflows.Controller](di).Recover,
+			controller: do.MustInvoke[*workflows.Controller](di).Run,
+			scheduler:  do.MustInvoke[*workflows.WorkflowScheduler](di).Run,
+		},
 	)
 }
 

@@ -24,6 +24,7 @@
 - 每个 agent 可配 **MCP server、可复用 skill、具名 volume**。
 - **Jupyter 代理**，支持 notebook 风格的 guest runtime。
 - **v1/v2 Connect API** 与生成的 TypeScript client。
+- **多 Agent 工作流编排 V1**：不可变 revision、DAG 并行/条件/汇聚、持久运行与事件续订。详见[工作流编排文档](workflows-v1.md)。
 
 ## 工作原理
 

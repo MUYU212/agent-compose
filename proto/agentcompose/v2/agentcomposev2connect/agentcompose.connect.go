@@ -35,6 +35,10 @@ const (
 	VolumeServiceName = "agentcompose.v2.VolumeService"
 	// SandboxServiceName is the fully-qualified name of the SandboxService service.
 	SandboxServiceName = "agentcompose.v2.SandboxService"
+	// WorkflowServiceName is the fully-qualified name of the WorkflowService service.
+	WorkflowServiceName = "agentcompose.v2.WorkflowService"
+	// WorkflowRunServiceName is the fully-qualified name of the WorkflowRunService service.
+	WorkflowRunServiceName = "agentcompose.v2.WorkflowRunService"
 )
 
 // These constants are the fully-qualified names of the RPCs defined in this package. They're
@@ -131,6 +135,60 @@ const (
 	// SandboxServiceGetSandboxStatsProcedure is the fully-qualified name of the SandboxService's
 	// GetSandboxStats RPC.
 	SandboxServiceGetSandboxStatsProcedure = "/agentcompose.v2.SandboxService/GetSandboxStats"
+	// WorkflowServiceCreateWorkflowProcedure is the fully-qualified name of the WorkflowService's
+	// CreateWorkflow RPC.
+	WorkflowServiceCreateWorkflowProcedure = "/agentcompose.v2.WorkflowService/CreateWorkflow"
+	// WorkflowServiceGetWorkflowProcedure is the fully-qualified name of the WorkflowService's
+	// GetWorkflow RPC.
+	WorkflowServiceGetWorkflowProcedure = "/agentcompose.v2.WorkflowService/GetWorkflow"
+	// WorkflowServiceListWorkflowsProcedure is the fully-qualified name of the WorkflowService's
+	// ListWorkflows RPC.
+	WorkflowServiceListWorkflowsProcedure = "/agentcompose.v2.WorkflowService/ListWorkflows"
+	// WorkflowServiceUpdateWorkflowDraftProcedure is the fully-qualified name of the WorkflowService's
+	// UpdateWorkflowDraft RPC.
+	WorkflowServiceUpdateWorkflowDraftProcedure = "/agentcompose.v2.WorkflowService/UpdateWorkflowDraft"
+	// WorkflowServiceValidateWorkflowDraftProcedure is the fully-qualified name of the
+	// WorkflowService's ValidateWorkflowDraft RPC.
+	WorkflowServiceValidateWorkflowDraftProcedure = "/agentcompose.v2.WorkflowService/ValidateWorkflowDraft"
+	// WorkflowServicePublishWorkflowProcedure is the fully-qualified name of the WorkflowService's
+	// PublishWorkflow RPC.
+	WorkflowServicePublishWorkflowProcedure = "/agentcompose.v2.WorkflowService/PublishWorkflow"
+	// WorkflowServiceGetWorkflowRevisionProcedure is the fully-qualified name of the WorkflowService's
+	// GetWorkflowRevision RPC.
+	WorkflowServiceGetWorkflowRevisionProcedure = "/agentcompose.v2.WorkflowService/GetWorkflowRevision"
+	// WorkflowServiceListWorkflowRevisionsProcedure is the fully-qualified name of the
+	// WorkflowService's ListWorkflowRevisions RPC.
+	WorkflowServiceListWorkflowRevisionsProcedure = "/agentcompose.v2.WorkflowService/ListWorkflowRevisions"
+	// WorkflowServiceDeleteWorkflowProcedure is the fully-qualified name of the WorkflowService's
+	// DeleteWorkflow RPC.
+	WorkflowServiceDeleteWorkflowProcedure = "/agentcompose.v2.WorkflowService/DeleteWorkflow"
+	// WorkflowServiceSetWorkflowEnabledProcedure is the fully-qualified name of the WorkflowService's
+	// SetWorkflowEnabled RPC.
+	WorkflowServiceSetWorkflowEnabledProcedure = "/agentcompose.v2.WorkflowService/SetWorkflowEnabled"
+	// WorkflowServiceSetWorkflowTriggerEnabledProcedure is the fully-qualified name of the
+	// WorkflowService's SetWorkflowTriggerEnabled RPC.
+	WorkflowServiceSetWorkflowTriggerEnabledProcedure = "/agentcompose.v2.WorkflowService/SetWorkflowTriggerEnabled"
+	// WorkflowServiceListWorkflowNodeTypesProcedure is the fully-qualified name of the
+	// WorkflowService's ListWorkflowNodeTypes RPC.
+	WorkflowServiceListWorkflowNodeTypesProcedure = "/agentcompose.v2.WorkflowService/ListWorkflowNodeTypes"
+	// WorkflowRunServiceStartWorkflowRunProcedure is the fully-qualified name of the
+	// WorkflowRunService's StartWorkflowRun RPC.
+	WorkflowRunServiceStartWorkflowRunProcedure = "/agentcompose.v2.WorkflowRunService/StartWorkflowRun"
+	// WorkflowRunServiceGetWorkflowRunProcedure is the fully-qualified name of the WorkflowRunService's
+	// GetWorkflowRun RPC.
+	WorkflowRunServiceGetWorkflowRunProcedure = "/agentcompose.v2.WorkflowRunService/GetWorkflowRun"
+	// WorkflowRunServiceListWorkflowRunsProcedure is the fully-qualified name of the
+	// WorkflowRunService's ListWorkflowRuns RPC.
+	WorkflowRunServiceListWorkflowRunsProcedure = "/agentcompose.v2.WorkflowRunService/ListWorkflowRuns"
+	// WorkflowRunServiceGetWorkflowNodeRunProcedure is the fully-qualified name of the
+	// WorkflowRunService's GetWorkflowNodeRun RPC.
+	WorkflowRunServiceGetWorkflowNodeRunProcedure = "/agentcompose.v2.WorkflowRunService/GetWorkflowNodeRun"
+	// WorkflowRunServiceFollowWorkflowRunEventsProcedure is the fully-qualified name of the
+	// WorkflowRunService's FollowWorkflowRunEvents RPC.
+	WorkflowRunServiceFollowWorkflowRunEventsProcedure = "/agentcompose.v2.WorkflowRunService/FollowWorkflowRunEvents"
+	// WorkflowRunServiceStopWorkflowRunProcedure is the fully-qualified name of the
+	// WorkflowRunService's StopWorkflowRun RPC.
+	WorkflowRunServiceStopWorkflowRunProcedure = "/agentcompose.v2.WorkflowRunService/StopWorkflowRun"
 )
 
 // ProjectServiceClient is a client for the agentcompose.v2.ProjectService service.
@@ -1309,4 +1367,560 @@ func (UnimplementedSandboxServiceHandler) RemoveSandbox(context.Context, *connec
 
 func (UnimplementedSandboxServiceHandler) GetSandboxStats(context.Context, *connect.Request[v2.GetSandboxStatsRequest]) (*connect.Response[v2.GetSandboxStatsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.SandboxService.GetSandboxStats is not implemented"))
+}
+
+// WorkflowServiceClient is a client for the agentcompose.v2.WorkflowService service.
+type WorkflowServiceClient interface {
+	CreateWorkflow(context.Context, *connect.Request[v2.CreateWorkflowRequest]) (*connect.Response[v2.CreateWorkflowResponse], error)
+	GetWorkflow(context.Context, *connect.Request[v2.GetWorkflowRequest]) (*connect.Response[v2.GetWorkflowResponse], error)
+	ListWorkflows(context.Context, *connect.Request[v2.ListWorkflowsRequest]) (*connect.Response[v2.ListWorkflowsResponse], error)
+	UpdateWorkflowDraft(context.Context, *connect.Request[v2.UpdateWorkflowDraftRequest]) (*connect.Response[v2.UpdateWorkflowDraftResponse], error)
+	ValidateWorkflowDraft(context.Context, *connect.Request[v2.ValidateWorkflowDraftRequest]) (*connect.Response[v2.ValidateWorkflowDraftResponse], error)
+	PublishWorkflow(context.Context, *connect.Request[v2.PublishWorkflowRequest]) (*connect.Response[v2.PublishWorkflowResponse], error)
+	GetWorkflowRevision(context.Context, *connect.Request[v2.GetWorkflowRevisionRequest]) (*connect.Response[v2.GetWorkflowRevisionResponse], error)
+	ListWorkflowRevisions(context.Context, *connect.Request[v2.ListWorkflowRevisionsRequest]) (*connect.Response[v2.ListWorkflowRevisionsResponse], error)
+	DeleteWorkflow(context.Context, *connect.Request[v2.DeleteWorkflowRequest]) (*connect.Response[v2.DeleteWorkflowResponse], error)
+	SetWorkflowEnabled(context.Context, *connect.Request[v2.SetWorkflowEnabledRequest]) (*connect.Response[v2.SetWorkflowEnabledResponse], error)
+	SetWorkflowTriggerEnabled(context.Context, *connect.Request[v2.SetWorkflowTriggerEnabledRequest]) (*connect.Response[v2.SetWorkflowTriggerEnabledResponse], error)
+	ListWorkflowNodeTypes(context.Context, *connect.Request[v2.ListWorkflowNodeTypesRequest]) (*connect.Response[v2.ListWorkflowNodeTypesResponse], error)
+}
+
+// NewWorkflowServiceClient constructs a client for the agentcompose.v2.WorkflowService service. By
+// default, it uses the Connect protocol with the binary Protobuf Codec, asks for gzipped responses,
+// and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply the
+// connect.WithGRPC() or connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewWorkflowServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) WorkflowServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	workflowServiceMethods := v2.File_agentcompose_v2_agentcompose_proto.Services().ByName("WorkflowService").Methods()
+	return &workflowServiceClient{
+		createWorkflow: connect.NewClient[v2.CreateWorkflowRequest, v2.CreateWorkflowResponse](
+			httpClient,
+			baseURL+WorkflowServiceCreateWorkflowProcedure,
+			connect.WithSchema(workflowServiceMethods.ByName("CreateWorkflow")),
+			connect.WithClientOptions(opts...),
+		),
+		getWorkflow: connect.NewClient[v2.GetWorkflowRequest, v2.GetWorkflowResponse](
+			httpClient,
+			baseURL+WorkflowServiceGetWorkflowProcedure,
+			connect.WithSchema(workflowServiceMethods.ByName("GetWorkflow")),
+			connect.WithClientOptions(opts...),
+		),
+		listWorkflows: connect.NewClient[v2.ListWorkflowsRequest, v2.ListWorkflowsResponse](
+			httpClient,
+			baseURL+WorkflowServiceListWorkflowsProcedure,
+			connect.WithSchema(workflowServiceMethods.ByName("ListWorkflows")),
+			connect.WithClientOptions(opts...),
+		),
+		updateWorkflowDraft: connect.NewClient[v2.UpdateWorkflowDraftRequest, v2.UpdateWorkflowDraftResponse](
+			httpClient,
+			baseURL+WorkflowServiceUpdateWorkflowDraftProcedure,
+			connect.WithSchema(workflowServiceMethods.ByName("UpdateWorkflowDraft")),
+			connect.WithClientOptions(opts...),
+		),
+		validateWorkflowDraft: connect.NewClient[v2.ValidateWorkflowDraftRequest, v2.ValidateWorkflowDraftResponse](
+			httpClient,
+			baseURL+WorkflowServiceValidateWorkflowDraftProcedure,
+			connect.WithSchema(workflowServiceMethods.ByName("ValidateWorkflowDraft")),
+			connect.WithClientOptions(opts...),
+		),
+		publishWorkflow: connect.NewClient[v2.PublishWorkflowRequest, v2.PublishWorkflowResponse](
+			httpClient,
+			baseURL+WorkflowServicePublishWorkflowProcedure,
+			connect.WithSchema(workflowServiceMethods.ByName("PublishWorkflow")),
+			connect.WithClientOptions(opts...),
+		),
+		getWorkflowRevision: connect.NewClient[v2.GetWorkflowRevisionRequest, v2.GetWorkflowRevisionResponse](
+			httpClient,
+			baseURL+WorkflowServiceGetWorkflowRevisionProcedure,
+			connect.WithSchema(workflowServiceMethods.ByName("GetWorkflowRevision")),
+			connect.WithClientOptions(opts...),
+		),
+		listWorkflowRevisions: connect.NewClient[v2.ListWorkflowRevisionsRequest, v2.ListWorkflowRevisionsResponse](
+			httpClient,
+			baseURL+WorkflowServiceListWorkflowRevisionsProcedure,
+			connect.WithSchema(workflowServiceMethods.ByName("ListWorkflowRevisions")),
+			connect.WithClientOptions(opts...),
+		),
+		deleteWorkflow: connect.NewClient[v2.DeleteWorkflowRequest, v2.DeleteWorkflowResponse](
+			httpClient,
+			baseURL+WorkflowServiceDeleteWorkflowProcedure,
+			connect.WithSchema(workflowServiceMethods.ByName("DeleteWorkflow")),
+			connect.WithClientOptions(opts...),
+		),
+		setWorkflowEnabled: connect.NewClient[v2.SetWorkflowEnabledRequest, v2.SetWorkflowEnabledResponse](
+			httpClient,
+			baseURL+WorkflowServiceSetWorkflowEnabledProcedure,
+			connect.WithSchema(workflowServiceMethods.ByName("SetWorkflowEnabled")),
+			connect.WithClientOptions(opts...),
+		),
+		setWorkflowTriggerEnabled: connect.NewClient[v2.SetWorkflowTriggerEnabledRequest, v2.SetWorkflowTriggerEnabledResponse](
+			httpClient,
+			baseURL+WorkflowServiceSetWorkflowTriggerEnabledProcedure,
+			connect.WithSchema(workflowServiceMethods.ByName("SetWorkflowTriggerEnabled")),
+			connect.WithClientOptions(opts...),
+		),
+		listWorkflowNodeTypes: connect.NewClient[v2.ListWorkflowNodeTypesRequest, v2.ListWorkflowNodeTypesResponse](
+			httpClient,
+			baseURL+WorkflowServiceListWorkflowNodeTypesProcedure,
+			connect.WithSchema(workflowServiceMethods.ByName("ListWorkflowNodeTypes")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// workflowServiceClient implements WorkflowServiceClient.
+type workflowServiceClient struct {
+	createWorkflow            *connect.Client[v2.CreateWorkflowRequest, v2.CreateWorkflowResponse]
+	getWorkflow               *connect.Client[v2.GetWorkflowRequest, v2.GetWorkflowResponse]
+	listWorkflows             *connect.Client[v2.ListWorkflowsRequest, v2.ListWorkflowsResponse]
+	updateWorkflowDraft       *connect.Client[v2.UpdateWorkflowDraftRequest, v2.UpdateWorkflowDraftResponse]
+	validateWorkflowDraft     *connect.Client[v2.ValidateWorkflowDraftRequest, v2.ValidateWorkflowDraftResponse]
+	publishWorkflow           *connect.Client[v2.PublishWorkflowRequest, v2.PublishWorkflowResponse]
+	getWorkflowRevision       *connect.Client[v2.GetWorkflowRevisionRequest, v2.GetWorkflowRevisionResponse]
+	listWorkflowRevisions     *connect.Client[v2.ListWorkflowRevisionsRequest, v2.ListWorkflowRevisionsResponse]
+	deleteWorkflow            *connect.Client[v2.DeleteWorkflowRequest, v2.DeleteWorkflowResponse]
+	setWorkflowEnabled        *connect.Client[v2.SetWorkflowEnabledRequest, v2.SetWorkflowEnabledResponse]
+	setWorkflowTriggerEnabled *connect.Client[v2.SetWorkflowTriggerEnabledRequest, v2.SetWorkflowTriggerEnabledResponse]
+	listWorkflowNodeTypes     *connect.Client[v2.ListWorkflowNodeTypesRequest, v2.ListWorkflowNodeTypesResponse]
+}
+
+// CreateWorkflow calls agentcompose.v2.WorkflowService.CreateWorkflow.
+func (c *workflowServiceClient) CreateWorkflow(ctx context.Context, req *connect.Request[v2.CreateWorkflowRequest]) (*connect.Response[v2.CreateWorkflowResponse], error) {
+	return c.createWorkflow.CallUnary(ctx, req)
+}
+
+// GetWorkflow calls agentcompose.v2.WorkflowService.GetWorkflow.
+func (c *workflowServiceClient) GetWorkflow(ctx context.Context, req *connect.Request[v2.GetWorkflowRequest]) (*connect.Response[v2.GetWorkflowResponse], error) {
+	return c.getWorkflow.CallUnary(ctx, req)
+}
+
+// ListWorkflows calls agentcompose.v2.WorkflowService.ListWorkflows.
+func (c *workflowServiceClient) ListWorkflows(ctx context.Context, req *connect.Request[v2.ListWorkflowsRequest]) (*connect.Response[v2.ListWorkflowsResponse], error) {
+	return c.listWorkflows.CallUnary(ctx, req)
+}
+
+// UpdateWorkflowDraft calls agentcompose.v2.WorkflowService.UpdateWorkflowDraft.
+func (c *workflowServiceClient) UpdateWorkflowDraft(ctx context.Context, req *connect.Request[v2.UpdateWorkflowDraftRequest]) (*connect.Response[v2.UpdateWorkflowDraftResponse], error) {
+	return c.updateWorkflowDraft.CallUnary(ctx, req)
+}
+
+// ValidateWorkflowDraft calls agentcompose.v2.WorkflowService.ValidateWorkflowDraft.
+func (c *workflowServiceClient) ValidateWorkflowDraft(ctx context.Context, req *connect.Request[v2.ValidateWorkflowDraftRequest]) (*connect.Response[v2.ValidateWorkflowDraftResponse], error) {
+	return c.validateWorkflowDraft.CallUnary(ctx, req)
+}
+
+// PublishWorkflow calls agentcompose.v2.WorkflowService.PublishWorkflow.
+func (c *workflowServiceClient) PublishWorkflow(ctx context.Context, req *connect.Request[v2.PublishWorkflowRequest]) (*connect.Response[v2.PublishWorkflowResponse], error) {
+	return c.publishWorkflow.CallUnary(ctx, req)
+}
+
+// GetWorkflowRevision calls agentcompose.v2.WorkflowService.GetWorkflowRevision.
+func (c *workflowServiceClient) GetWorkflowRevision(ctx context.Context, req *connect.Request[v2.GetWorkflowRevisionRequest]) (*connect.Response[v2.GetWorkflowRevisionResponse], error) {
+	return c.getWorkflowRevision.CallUnary(ctx, req)
+}
+
+// ListWorkflowRevisions calls agentcompose.v2.WorkflowService.ListWorkflowRevisions.
+func (c *workflowServiceClient) ListWorkflowRevisions(ctx context.Context, req *connect.Request[v2.ListWorkflowRevisionsRequest]) (*connect.Response[v2.ListWorkflowRevisionsResponse], error) {
+	return c.listWorkflowRevisions.CallUnary(ctx, req)
+}
+
+// DeleteWorkflow calls agentcompose.v2.WorkflowService.DeleteWorkflow.
+func (c *workflowServiceClient) DeleteWorkflow(ctx context.Context, req *connect.Request[v2.DeleteWorkflowRequest]) (*connect.Response[v2.DeleteWorkflowResponse], error) {
+	return c.deleteWorkflow.CallUnary(ctx, req)
+}
+
+// SetWorkflowEnabled calls agentcompose.v2.WorkflowService.SetWorkflowEnabled.
+func (c *workflowServiceClient) SetWorkflowEnabled(ctx context.Context, req *connect.Request[v2.SetWorkflowEnabledRequest]) (*connect.Response[v2.SetWorkflowEnabledResponse], error) {
+	return c.setWorkflowEnabled.CallUnary(ctx, req)
+}
+
+// SetWorkflowTriggerEnabled calls agentcompose.v2.WorkflowService.SetWorkflowTriggerEnabled.
+func (c *workflowServiceClient) SetWorkflowTriggerEnabled(ctx context.Context, req *connect.Request[v2.SetWorkflowTriggerEnabledRequest]) (*connect.Response[v2.SetWorkflowTriggerEnabledResponse], error) {
+	return c.setWorkflowTriggerEnabled.CallUnary(ctx, req)
+}
+
+// ListWorkflowNodeTypes calls agentcompose.v2.WorkflowService.ListWorkflowNodeTypes.
+func (c *workflowServiceClient) ListWorkflowNodeTypes(ctx context.Context, req *connect.Request[v2.ListWorkflowNodeTypesRequest]) (*connect.Response[v2.ListWorkflowNodeTypesResponse], error) {
+	return c.listWorkflowNodeTypes.CallUnary(ctx, req)
+}
+
+// WorkflowServiceHandler is an implementation of the agentcompose.v2.WorkflowService service.
+type WorkflowServiceHandler interface {
+	CreateWorkflow(context.Context, *connect.Request[v2.CreateWorkflowRequest]) (*connect.Response[v2.CreateWorkflowResponse], error)
+	GetWorkflow(context.Context, *connect.Request[v2.GetWorkflowRequest]) (*connect.Response[v2.GetWorkflowResponse], error)
+	ListWorkflows(context.Context, *connect.Request[v2.ListWorkflowsRequest]) (*connect.Response[v2.ListWorkflowsResponse], error)
+	UpdateWorkflowDraft(context.Context, *connect.Request[v2.UpdateWorkflowDraftRequest]) (*connect.Response[v2.UpdateWorkflowDraftResponse], error)
+	ValidateWorkflowDraft(context.Context, *connect.Request[v2.ValidateWorkflowDraftRequest]) (*connect.Response[v2.ValidateWorkflowDraftResponse], error)
+	PublishWorkflow(context.Context, *connect.Request[v2.PublishWorkflowRequest]) (*connect.Response[v2.PublishWorkflowResponse], error)
+	GetWorkflowRevision(context.Context, *connect.Request[v2.GetWorkflowRevisionRequest]) (*connect.Response[v2.GetWorkflowRevisionResponse], error)
+	ListWorkflowRevisions(context.Context, *connect.Request[v2.ListWorkflowRevisionsRequest]) (*connect.Response[v2.ListWorkflowRevisionsResponse], error)
+	DeleteWorkflow(context.Context, *connect.Request[v2.DeleteWorkflowRequest]) (*connect.Response[v2.DeleteWorkflowResponse], error)
+	SetWorkflowEnabled(context.Context, *connect.Request[v2.SetWorkflowEnabledRequest]) (*connect.Response[v2.SetWorkflowEnabledResponse], error)
+	SetWorkflowTriggerEnabled(context.Context, *connect.Request[v2.SetWorkflowTriggerEnabledRequest]) (*connect.Response[v2.SetWorkflowTriggerEnabledResponse], error)
+	ListWorkflowNodeTypes(context.Context, *connect.Request[v2.ListWorkflowNodeTypesRequest]) (*connect.Response[v2.ListWorkflowNodeTypesResponse], error)
+}
+
+// NewWorkflowServiceHandler builds an HTTP handler from the service implementation. It returns the
+// path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewWorkflowServiceHandler(svc WorkflowServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	workflowServiceMethods := v2.File_agentcompose_v2_agentcompose_proto.Services().ByName("WorkflowService").Methods()
+	workflowServiceCreateWorkflowHandler := connect.NewUnaryHandler(
+		WorkflowServiceCreateWorkflowProcedure,
+		svc.CreateWorkflow,
+		connect.WithSchema(workflowServiceMethods.ByName("CreateWorkflow")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workflowServiceGetWorkflowHandler := connect.NewUnaryHandler(
+		WorkflowServiceGetWorkflowProcedure,
+		svc.GetWorkflow,
+		connect.WithSchema(workflowServiceMethods.ByName("GetWorkflow")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workflowServiceListWorkflowsHandler := connect.NewUnaryHandler(
+		WorkflowServiceListWorkflowsProcedure,
+		svc.ListWorkflows,
+		connect.WithSchema(workflowServiceMethods.ByName("ListWorkflows")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workflowServiceUpdateWorkflowDraftHandler := connect.NewUnaryHandler(
+		WorkflowServiceUpdateWorkflowDraftProcedure,
+		svc.UpdateWorkflowDraft,
+		connect.WithSchema(workflowServiceMethods.ByName("UpdateWorkflowDraft")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workflowServiceValidateWorkflowDraftHandler := connect.NewUnaryHandler(
+		WorkflowServiceValidateWorkflowDraftProcedure,
+		svc.ValidateWorkflowDraft,
+		connect.WithSchema(workflowServiceMethods.ByName("ValidateWorkflowDraft")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workflowServicePublishWorkflowHandler := connect.NewUnaryHandler(
+		WorkflowServicePublishWorkflowProcedure,
+		svc.PublishWorkflow,
+		connect.WithSchema(workflowServiceMethods.ByName("PublishWorkflow")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workflowServiceGetWorkflowRevisionHandler := connect.NewUnaryHandler(
+		WorkflowServiceGetWorkflowRevisionProcedure,
+		svc.GetWorkflowRevision,
+		connect.WithSchema(workflowServiceMethods.ByName("GetWorkflowRevision")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workflowServiceListWorkflowRevisionsHandler := connect.NewUnaryHandler(
+		WorkflowServiceListWorkflowRevisionsProcedure,
+		svc.ListWorkflowRevisions,
+		connect.WithSchema(workflowServiceMethods.ByName("ListWorkflowRevisions")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workflowServiceDeleteWorkflowHandler := connect.NewUnaryHandler(
+		WorkflowServiceDeleteWorkflowProcedure,
+		svc.DeleteWorkflow,
+		connect.WithSchema(workflowServiceMethods.ByName("DeleteWorkflow")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workflowServiceSetWorkflowEnabledHandler := connect.NewUnaryHandler(
+		WorkflowServiceSetWorkflowEnabledProcedure,
+		svc.SetWorkflowEnabled,
+		connect.WithSchema(workflowServiceMethods.ByName("SetWorkflowEnabled")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workflowServiceSetWorkflowTriggerEnabledHandler := connect.NewUnaryHandler(
+		WorkflowServiceSetWorkflowTriggerEnabledProcedure,
+		svc.SetWorkflowTriggerEnabled,
+		connect.WithSchema(workflowServiceMethods.ByName("SetWorkflowTriggerEnabled")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workflowServiceListWorkflowNodeTypesHandler := connect.NewUnaryHandler(
+		WorkflowServiceListWorkflowNodeTypesProcedure,
+		svc.ListWorkflowNodeTypes,
+		connect.WithSchema(workflowServiceMethods.ByName("ListWorkflowNodeTypes")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/agentcompose.v2.WorkflowService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case WorkflowServiceCreateWorkflowProcedure:
+			workflowServiceCreateWorkflowHandler.ServeHTTP(w, r)
+		case WorkflowServiceGetWorkflowProcedure:
+			workflowServiceGetWorkflowHandler.ServeHTTP(w, r)
+		case WorkflowServiceListWorkflowsProcedure:
+			workflowServiceListWorkflowsHandler.ServeHTTP(w, r)
+		case WorkflowServiceUpdateWorkflowDraftProcedure:
+			workflowServiceUpdateWorkflowDraftHandler.ServeHTTP(w, r)
+		case WorkflowServiceValidateWorkflowDraftProcedure:
+			workflowServiceValidateWorkflowDraftHandler.ServeHTTP(w, r)
+		case WorkflowServicePublishWorkflowProcedure:
+			workflowServicePublishWorkflowHandler.ServeHTTP(w, r)
+		case WorkflowServiceGetWorkflowRevisionProcedure:
+			workflowServiceGetWorkflowRevisionHandler.ServeHTTP(w, r)
+		case WorkflowServiceListWorkflowRevisionsProcedure:
+			workflowServiceListWorkflowRevisionsHandler.ServeHTTP(w, r)
+		case WorkflowServiceDeleteWorkflowProcedure:
+			workflowServiceDeleteWorkflowHandler.ServeHTTP(w, r)
+		case WorkflowServiceSetWorkflowEnabledProcedure:
+			workflowServiceSetWorkflowEnabledHandler.ServeHTTP(w, r)
+		case WorkflowServiceSetWorkflowTriggerEnabledProcedure:
+			workflowServiceSetWorkflowTriggerEnabledHandler.ServeHTTP(w, r)
+		case WorkflowServiceListWorkflowNodeTypesProcedure:
+			workflowServiceListWorkflowNodeTypesHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedWorkflowServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedWorkflowServiceHandler struct{}
+
+func (UnimplementedWorkflowServiceHandler) CreateWorkflow(context.Context, *connect.Request[v2.CreateWorkflowRequest]) (*connect.Response[v2.CreateWorkflowResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowService.CreateWorkflow is not implemented"))
+}
+
+func (UnimplementedWorkflowServiceHandler) GetWorkflow(context.Context, *connect.Request[v2.GetWorkflowRequest]) (*connect.Response[v2.GetWorkflowResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowService.GetWorkflow is not implemented"))
+}
+
+func (UnimplementedWorkflowServiceHandler) ListWorkflows(context.Context, *connect.Request[v2.ListWorkflowsRequest]) (*connect.Response[v2.ListWorkflowsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowService.ListWorkflows is not implemented"))
+}
+
+func (UnimplementedWorkflowServiceHandler) UpdateWorkflowDraft(context.Context, *connect.Request[v2.UpdateWorkflowDraftRequest]) (*connect.Response[v2.UpdateWorkflowDraftResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowService.UpdateWorkflowDraft is not implemented"))
+}
+
+func (UnimplementedWorkflowServiceHandler) ValidateWorkflowDraft(context.Context, *connect.Request[v2.ValidateWorkflowDraftRequest]) (*connect.Response[v2.ValidateWorkflowDraftResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowService.ValidateWorkflowDraft is not implemented"))
+}
+
+func (UnimplementedWorkflowServiceHandler) PublishWorkflow(context.Context, *connect.Request[v2.PublishWorkflowRequest]) (*connect.Response[v2.PublishWorkflowResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowService.PublishWorkflow is not implemented"))
+}
+
+func (UnimplementedWorkflowServiceHandler) GetWorkflowRevision(context.Context, *connect.Request[v2.GetWorkflowRevisionRequest]) (*connect.Response[v2.GetWorkflowRevisionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowService.GetWorkflowRevision is not implemented"))
+}
+
+func (UnimplementedWorkflowServiceHandler) ListWorkflowRevisions(context.Context, *connect.Request[v2.ListWorkflowRevisionsRequest]) (*connect.Response[v2.ListWorkflowRevisionsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowService.ListWorkflowRevisions is not implemented"))
+}
+
+func (UnimplementedWorkflowServiceHandler) DeleteWorkflow(context.Context, *connect.Request[v2.DeleteWorkflowRequest]) (*connect.Response[v2.DeleteWorkflowResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowService.DeleteWorkflow is not implemented"))
+}
+
+func (UnimplementedWorkflowServiceHandler) SetWorkflowEnabled(context.Context, *connect.Request[v2.SetWorkflowEnabledRequest]) (*connect.Response[v2.SetWorkflowEnabledResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowService.SetWorkflowEnabled is not implemented"))
+}
+
+func (UnimplementedWorkflowServiceHandler) SetWorkflowTriggerEnabled(context.Context, *connect.Request[v2.SetWorkflowTriggerEnabledRequest]) (*connect.Response[v2.SetWorkflowTriggerEnabledResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowService.SetWorkflowTriggerEnabled is not implemented"))
+}
+
+func (UnimplementedWorkflowServiceHandler) ListWorkflowNodeTypes(context.Context, *connect.Request[v2.ListWorkflowNodeTypesRequest]) (*connect.Response[v2.ListWorkflowNodeTypesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowService.ListWorkflowNodeTypes is not implemented"))
+}
+
+// WorkflowRunServiceClient is a client for the agentcompose.v2.WorkflowRunService service.
+type WorkflowRunServiceClient interface {
+	StartWorkflowRun(context.Context, *connect.Request[v2.StartWorkflowRunRequest]) (*connect.Response[v2.StartWorkflowRunResponse], error)
+	GetWorkflowRun(context.Context, *connect.Request[v2.GetWorkflowRunRequest]) (*connect.Response[v2.GetWorkflowRunResponse], error)
+	ListWorkflowRuns(context.Context, *connect.Request[v2.ListWorkflowRunsRequest]) (*connect.Response[v2.ListWorkflowRunsResponse], error)
+	GetWorkflowNodeRun(context.Context, *connect.Request[v2.GetWorkflowNodeRunRequest]) (*connect.Response[v2.GetWorkflowNodeRunResponse], error)
+	FollowWorkflowRunEvents(context.Context, *connect.Request[v2.FollowWorkflowRunEventsRequest]) (*connect.ServerStreamForClient[v2.WorkflowRunEvent], error)
+	StopWorkflowRun(context.Context, *connect.Request[v2.StopWorkflowRunRequest]) (*connect.Response[v2.StopWorkflowRunResponse], error)
+}
+
+// NewWorkflowRunServiceClient constructs a client for the agentcompose.v2.WorkflowRunService
+// service. By default, it uses the Connect protocol with the binary Protobuf Codec, asks for
+// gzipped responses, and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply
+// the connect.WithGRPC() or connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewWorkflowRunServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) WorkflowRunServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	workflowRunServiceMethods := v2.File_agentcompose_v2_agentcompose_proto.Services().ByName("WorkflowRunService").Methods()
+	return &workflowRunServiceClient{
+		startWorkflowRun: connect.NewClient[v2.StartWorkflowRunRequest, v2.StartWorkflowRunResponse](
+			httpClient,
+			baseURL+WorkflowRunServiceStartWorkflowRunProcedure,
+			connect.WithSchema(workflowRunServiceMethods.ByName("StartWorkflowRun")),
+			connect.WithClientOptions(opts...),
+		),
+		getWorkflowRun: connect.NewClient[v2.GetWorkflowRunRequest, v2.GetWorkflowRunResponse](
+			httpClient,
+			baseURL+WorkflowRunServiceGetWorkflowRunProcedure,
+			connect.WithSchema(workflowRunServiceMethods.ByName("GetWorkflowRun")),
+			connect.WithClientOptions(opts...),
+		),
+		listWorkflowRuns: connect.NewClient[v2.ListWorkflowRunsRequest, v2.ListWorkflowRunsResponse](
+			httpClient,
+			baseURL+WorkflowRunServiceListWorkflowRunsProcedure,
+			connect.WithSchema(workflowRunServiceMethods.ByName("ListWorkflowRuns")),
+			connect.WithClientOptions(opts...),
+		),
+		getWorkflowNodeRun: connect.NewClient[v2.GetWorkflowNodeRunRequest, v2.GetWorkflowNodeRunResponse](
+			httpClient,
+			baseURL+WorkflowRunServiceGetWorkflowNodeRunProcedure,
+			connect.WithSchema(workflowRunServiceMethods.ByName("GetWorkflowNodeRun")),
+			connect.WithClientOptions(opts...),
+		),
+		followWorkflowRunEvents: connect.NewClient[v2.FollowWorkflowRunEventsRequest, v2.WorkflowRunEvent](
+			httpClient,
+			baseURL+WorkflowRunServiceFollowWorkflowRunEventsProcedure,
+			connect.WithSchema(workflowRunServiceMethods.ByName("FollowWorkflowRunEvents")),
+			connect.WithClientOptions(opts...),
+		),
+		stopWorkflowRun: connect.NewClient[v2.StopWorkflowRunRequest, v2.StopWorkflowRunResponse](
+			httpClient,
+			baseURL+WorkflowRunServiceStopWorkflowRunProcedure,
+			connect.WithSchema(workflowRunServiceMethods.ByName("StopWorkflowRun")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// workflowRunServiceClient implements WorkflowRunServiceClient.
+type workflowRunServiceClient struct {
+	startWorkflowRun        *connect.Client[v2.StartWorkflowRunRequest, v2.StartWorkflowRunResponse]
+	getWorkflowRun          *connect.Client[v2.GetWorkflowRunRequest, v2.GetWorkflowRunResponse]
+	listWorkflowRuns        *connect.Client[v2.ListWorkflowRunsRequest, v2.ListWorkflowRunsResponse]
+	getWorkflowNodeRun      *connect.Client[v2.GetWorkflowNodeRunRequest, v2.GetWorkflowNodeRunResponse]
+	followWorkflowRunEvents *connect.Client[v2.FollowWorkflowRunEventsRequest, v2.WorkflowRunEvent]
+	stopWorkflowRun         *connect.Client[v2.StopWorkflowRunRequest, v2.StopWorkflowRunResponse]
+}
+
+// StartWorkflowRun calls agentcompose.v2.WorkflowRunService.StartWorkflowRun.
+func (c *workflowRunServiceClient) StartWorkflowRun(ctx context.Context, req *connect.Request[v2.StartWorkflowRunRequest]) (*connect.Response[v2.StartWorkflowRunResponse], error) {
+	return c.startWorkflowRun.CallUnary(ctx, req)
+}
+
+// GetWorkflowRun calls agentcompose.v2.WorkflowRunService.GetWorkflowRun.
+func (c *workflowRunServiceClient) GetWorkflowRun(ctx context.Context, req *connect.Request[v2.GetWorkflowRunRequest]) (*connect.Response[v2.GetWorkflowRunResponse], error) {
+	return c.getWorkflowRun.CallUnary(ctx, req)
+}
+
+// ListWorkflowRuns calls agentcompose.v2.WorkflowRunService.ListWorkflowRuns.
+func (c *workflowRunServiceClient) ListWorkflowRuns(ctx context.Context, req *connect.Request[v2.ListWorkflowRunsRequest]) (*connect.Response[v2.ListWorkflowRunsResponse], error) {
+	return c.listWorkflowRuns.CallUnary(ctx, req)
+}
+
+// GetWorkflowNodeRun calls agentcompose.v2.WorkflowRunService.GetWorkflowNodeRun.
+func (c *workflowRunServiceClient) GetWorkflowNodeRun(ctx context.Context, req *connect.Request[v2.GetWorkflowNodeRunRequest]) (*connect.Response[v2.GetWorkflowNodeRunResponse], error) {
+	return c.getWorkflowNodeRun.CallUnary(ctx, req)
+}
+
+// FollowWorkflowRunEvents calls agentcompose.v2.WorkflowRunService.FollowWorkflowRunEvents.
+func (c *workflowRunServiceClient) FollowWorkflowRunEvents(ctx context.Context, req *connect.Request[v2.FollowWorkflowRunEventsRequest]) (*connect.ServerStreamForClient[v2.WorkflowRunEvent], error) {
+	return c.followWorkflowRunEvents.CallServerStream(ctx, req)
+}
+
+// StopWorkflowRun calls agentcompose.v2.WorkflowRunService.StopWorkflowRun.
+func (c *workflowRunServiceClient) StopWorkflowRun(ctx context.Context, req *connect.Request[v2.StopWorkflowRunRequest]) (*connect.Response[v2.StopWorkflowRunResponse], error) {
+	return c.stopWorkflowRun.CallUnary(ctx, req)
+}
+
+// WorkflowRunServiceHandler is an implementation of the agentcompose.v2.WorkflowRunService service.
+type WorkflowRunServiceHandler interface {
+	StartWorkflowRun(context.Context, *connect.Request[v2.StartWorkflowRunRequest]) (*connect.Response[v2.StartWorkflowRunResponse], error)
+	GetWorkflowRun(context.Context, *connect.Request[v2.GetWorkflowRunRequest]) (*connect.Response[v2.GetWorkflowRunResponse], error)
+	ListWorkflowRuns(context.Context, *connect.Request[v2.ListWorkflowRunsRequest]) (*connect.Response[v2.ListWorkflowRunsResponse], error)
+	GetWorkflowNodeRun(context.Context, *connect.Request[v2.GetWorkflowNodeRunRequest]) (*connect.Response[v2.GetWorkflowNodeRunResponse], error)
+	FollowWorkflowRunEvents(context.Context, *connect.Request[v2.FollowWorkflowRunEventsRequest], *connect.ServerStream[v2.WorkflowRunEvent]) error
+	StopWorkflowRun(context.Context, *connect.Request[v2.StopWorkflowRunRequest]) (*connect.Response[v2.StopWorkflowRunResponse], error)
+}
+
+// NewWorkflowRunServiceHandler builds an HTTP handler from the service implementation. It returns
+// the path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewWorkflowRunServiceHandler(svc WorkflowRunServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	workflowRunServiceMethods := v2.File_agentcompose_v2_agentcompose_proto.Services().ByName("WorkflowRunService").Methods()
+	workflowRunServiceStartWorkflowRunHandler := connect.NewUnaryHandler(
+		WorkflowRunServiceStartWorkflowRunProcedure,
+		svc.StartWorkflowRun,
+		connect.WithSchema(workflowRunServiceMethods.ByName("StartWorkflowRun")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workflowRunServiceGetWorkflowRunHandler := connect.NewUnaryHandler(
+		WorkflowRunServiceGetWorkflowRunProcedure,
+		svc.GetWorkflowRun,
+		connect.WithSchema(workflowRunServiceMethods.ByName("GetWorkflowRun")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workflowRunServiceListWorkflowRunsHandler := connect.NewUnaryHandler(
+		WorkflowRunServiceListWorkflowRunsProcedure,
+		svc.ListWorkflowRuns,
+		connect.WithSchema(workflowRunServiceMethods.ByName("ListWorkflowRuns")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workflowRunServiceGetWorkflowNodeRunHandler := connect.NewUnaryHandler(
+		WorkflowRunServiceGetWorkflowNodeRunProcedure,
+		svc.GetWorkflowNodeRun,
+		connect.WithSchema(workflowRunServiceMethods.ByName("GetWorkflowNodeRun")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workflowRunServiceFollowWorkflowRunEventsHandler := connect.NewServerStreamHandler(
+		WorkflowRunServiceFollowWorkflowRunEventsProcedure,
+		svc.FollowWorkflowRunEvents,
+		connect.WithSchema(workflowRunServiceMethods.ByName("FollowWorkflowRunEvents")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workflowRunServiceStopWorkflowRunHandler := connect.NewUnaryHandler(
+		WorkflowRunServiceStopWorkflowRunProcedure,
+		svc.StopWorkflowRun,
+		connect.WithSchema(workflowRunServiceMethods.ByName("StopWorkflowRun")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/agentcompose.v2.WorkflowRunService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case WorkflowRunServiceStartWorkflowRunProcedure:
+			workflowRunServiceStartWorkflowRunHandler.ServeHTTP(w, r)
+		case WorkflowRunServiceGetWorkflowRunProcedure:
+			workflowRunServiceGetWorkflowRunHandler.ServeHTTP(w, r)
+		case WorkflowRunServiceListWorkflowRunsProcedure:
+			workflowRunServiceListWorkflowRunsHandler.ServeHTTP(w, r)
+		case WorkflowRunServiceGetWorkflowNodeRunProcedure:
+			workflowRunServiceGetWorkflowNodeRunHandler.ServeHTTP(w, r)
+		case WorkflowRunServiceFollowWorkflowRunEventsProcedure:
+			workflowRunServiceFollowWorkflowRunEventsHandler.ServeHTTP(w, r)
+		case WorkflowRunServiceStopWorkflowRunProcedure:
+			workflowRunServiceStopWorkflowRunHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedWorkflowRunServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedWorkflowRunServiceHandler struct{}
+
+func (UnimplementedWorkflowRunServiceHandler) StartWorkflowRun(context.Context, *connect.Request[v2.StartWorkflowRunRequest]) (*connect.Response[v2.StartWorkflowRunResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowRunService.StartWorkflowRun is not implemented"))
+}
+
+func (UnimplementedWorkflowRunServiceHandler) GetWorkflowRun(context.Context, *connect.Request[v2.GetWorkflowRunRequest]) (*connect.Response[v2.GetWorkflowRunResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowRunService.GetWorkflowRun is not implemented"))
+}
+
+func (UnimplementedWorkflowRunServiceHandler) ListWorkflowRuns(context.Context, *connect.Request[v2.ListWorkflowRunsRequest]) (*connect.Response[v2.ListWorkflowRunsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowRunService.ListWorkflowRuns is not implemented"))
+}
+
+func (UnimplementedWorkflowRunServiceHandler) GetWorkflowNodeRun(context.Context, *connect.Request[v2.GetWorkflowNodeRunRequest]) (*connect.Response[v2.GetWorkflowNodeRunResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowRunService.GetWorkflowNodeRun is not implemented"))
+}
+
+func (UnimplementedWorkflowRunServiceHandler) FollowWorkflowRunEvents(context.Context, *connect.Request[v2.FollowWorkflowRunEventsRequest], *connect.ServerStream[v2.WorkflowRunEvent]) error {
+	return connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowRunService.FollowWorkflowRunEvents is not implemented"))
+}
+
+func (UnimplementedWorkflowRunServiceHandler) StopWorkflowRun(context.Context, *connect.Request[v2.StopWorkflowRunRequest]) (*connect.Response[v2.StopWorkflowRunResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("agentcompose.v2.WorkflowRunService.StopWorkflowRun is not implemented"))
 }

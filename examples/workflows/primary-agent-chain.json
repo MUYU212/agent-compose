@@ -1,0 +1,103 @@
+{
+  "spec": {
+    "name": "Incident analysis and notification",
+    "description": "Collect fixed facts, analyze risk, branch, notify, then invoke an ActionProvider.",
+    "nodes": [
+      {
+        "nodeId": "trigger",
+        "name": "Manual trigger",
+        "type": "manual",
+        "version": "v1",
+        "config": {},
+        "position": { "x": 0, "y": 120 }
+      },
+      {
+        "nodeId": "collect",
+        "name": "Collect facts",
+        "type": "command",
+        "version": "v1",
+        "config": {
+          "command": "sh",
+          "args": ["-lc", "printf '%s\\n' 'disk_usage=96%' 'service=payments'"]
+        },
+        "position": { "x": 220, "y": 120 }
+      },
+      {
+        "nodeId": "analyze",
+        "name": "Analyze incident",
+        "type": "agent",
+        "version": "v1",
+        "config": {
+          "agent_definition_id": "analysis-agent",
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "score": { "type": "number" },
+              "summary": { "type": "string" }
+            },
+            "required": ["score", "summary"],
+            "additionalProperties": false
+          }
+        },
+        "inputBindings": {
+          "prompt": "\"Analyze this incident and return JSON matching the schema. Facts: \" + nodes.collect.output"
+        },
+        "position": { "x": 440, "y": 120 }
+      },
+      {
+        "nodeId": "route",
+        "name": "High risk?",
+        "type": "condition",
+        "version": "v1",
+        "config": { "expression": "nodes.analyze.score >= 0.8" },
+        "position": { "x": 660, "y": 120 }
+      },
+      {
+        "nodeId": "notify",
+        "name": "Prepare notification",
+        "type": "agent",
+        "version": "v1",
+        "config": {
+          "agent_definition_id": "notification-agent",
+          "output_schema": {
+            "type": "object",
+            "properties": { "message": { "type": "string" } },
+            "required": ["message"],
+            "additionalProperties": false
+          }
+        },
+        "inputBindings": {
+          "prompt": "\"Write a concise incident notification for: \" + nodes.analyze.summary"
+        },
+        "position": { "x": 880, "y": 120 }
+      },
+      {
+        "nodeId": "action",
+        "name": "Send notification",
+        "type": "action",
+        "version": "v1",
+        "config": { "provider": "mock", "action": "send" },
+        "inputBindings": { "message": "nodes.notify.message" },
+        "position": { "x": 1100, "y": 120 }
+      }
+    ],
+    "edges": [
+      { "edgeId": "trigger-collect", "sourceNodeId": "trigger", "sourcePort": "output", "targetNodeId": "collect", "targetPort": "input" },
+      { "edgeId": "collect-analyze", "sourceNodeId": "collect", "sourcePort": "output", "targetNodeId": "analyze", "targetPort": "input" },
+      { "edgeId": "analyze-route", "sourceNodeId": "analyze", "sourcePort": "output", "targetNodeId": "route", "targetPort": "input" },
+      { "edgeId": "route-notify", "sourceNodeId": "route", "sourcePort": "output", "targetNodeId": "notify", "targetPort": "input", "condition": "nodes.route.result == true" },
+      { "edgeId": "notify-action", "sourceNodeId": "notify", "sourcePort": "output", "targetNodeId": "action", "targetPort": "input" }
+    ],
+    "triggers": [
+      { "triggerId": "manual", "nodeId": "trigger", "name": "Manual", "kind": "WORKFLOW_TRIGGER_KIND_MANUAL", "enabled": true, "config": {} }
+    ],
+    "settings": {
+      "concurrencyPolicy": "WORKFLOW_RUN_CONCURRENCY_POLICY_SERIAL",
+      "maxParallelNodes": 4,
+      "maxEventChainDepth": 16,
+      "defaultNodeTimeoutMs": "300000"
+    },
+    "labels": { "example": "primary-agent-chain" }
+  },
+  "clientRequestId": "example-primary-agent-chain"
+}

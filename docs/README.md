@@ -10,6 +10,7 @@ Chinese documentation is available at [zh-CN/README.md](zh-CN/README.md).
 - [Command line manual](command-line-manual.md)
 - [Configuration example](../.env.example)
 - [Loader script API](../examples/scheduler-script/README.md)
+- [Multi-agent workflows V1 (Chinese)](zh-CN/workflows-v1.md)
 - [Security policy](../SECURITY.md)
 - [Contributing guide](../CONTRIBUTING.md)
 

@@ -48,6 +48,7 @@ type TopicEventRecord struct {
 	PublisherType   string    `json:"publisher_type,omitempty"`
 	PublisherID     string    `json:"publisher_id,omitempty"`
 	PublisherRunID  string    `json:"publisher_run_id,omitempty"`
+	EventChainDepth int       `json:"event_chain_depth,omitempty"`
 	ReplayOfEventID string    `json:"replay_of_event_id,omitempty"`
 	ClaimID         string    `json:"claim_id,omitempty"`
 	ClaimUntil      time.Time `json:"claim_until,omitempty"`

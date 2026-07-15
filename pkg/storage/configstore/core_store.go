@@ -57,6 +57,7 @@ type ConfigStore struct {
 	*llmStore
 	*capabilityGatewayStore
 	*volumeStore
+	*workflowStore
 }
 
 func NewConfigStore(di do.Injector) (*ConfigStore, error) {
@@ -109,6 +110,7 @@ func FromDB(db *sql.DB) *ConfigStore {
 		llmStore:               &llmStore{db: db},
 		capabilityGatewayStore: &capabilityGatewayStore{db: db},
 		volumeStore:            &volumeStore{db: db},
+		workflowStore:          &workflowStore{db: db},
 	}
 }
 
@@ -167,6 +169,9 @@ func (s *ConfigStore) initSchema(ctx context.Context) error {
 		return err
 	}
 	if err := s.ensureEventSchema(ctx); err != nil {
+		return err
+	}
+	if err := s.ensureWorkflowSchema(ctx); err != nil {
 		return err
 	}
 	if err := s.copyLegacyEventSessionLinks(ctx); err != nil {

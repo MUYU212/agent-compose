@@ -4,6 +4,8 @@ package agentcompose.v2;
 
 option go_package = "agent-compose/proto/agentcompose/v2;agentcomposev2";
 
+import "google/protobuf/struct.proto";
+
 service ProjectService {
   rpc ValidateProject(ValidateProjectRequest) returns (ValidateProjectResponse);
   rpc ApplyProject(ApplyProjectRequest) returns (ApplyProjectResponse);
@@ -62,6 +64,32 @@ service VolumeService {
 service SandboxService {
   rpc RemoveSandbox(RemoveSandboxRequest) returns (RemoveSandboxResponse);
   rpc GetSandboxStats(GetSandboxStatsRequest) returns (GetSandboxStatsResponse);
+}
+
+// WorkflowService manages mutable drafts and immutable published workflow revisions.
+service WorkflowService {
+  rpc CreateWorkflow(CreateWorkflowRequest) returns (CreateWorkflowResponse);
+  rpc GetWorkflow(GetWorkflowRequest) returns (GetWorkflowResponse);
+  rpc ListWorkflows(ListWorkflowsRequest) returns (ListWorkflowsResponse);
+  rpc UpdateWorkflowDraft(UpdateWorkflowDraftRequest) returns (UpdateWorkflowDraftResponse);
+  rpc ValidateWorkflowDraft(ValidateWorkflowDraftRequest) returns (ValidateWorkflowDraftResponse);
+  rpc PublishWorkflow(PublishWorkflowRequest) returns (PublishWorkflowResponse);
+  rpc GetWorkflowRevision(GetWorkflowRevisionRequest) returns (GetWorkflowRevisionResponse);
+  rpc ListWorkflowRevisions(ListWorkflowRevisionsRequest) returns (ListWorkflowRevisionsResponse);
+  rpc DeleteWorkflow(DeleteWorkflowRequest) returns (DeleteWorkflowResponse);
+  rpc SetWorkflowEnabled(SetWorkflowEnabledRequest) returns (SetWorkflowEnabledResponse);
+  rpc SetWorkflowTriggerEnabled(SetWorkflowTriggerEnabledRequest) returns (SetWorkflowTriggerEnabledResponse);
+  rpc ListWorkflowNodeTypes(ListWorkflowNodeTypesRequest) returns (ListWorkflowNodeTypesResponse);
+}
+
+// WorkflowRunService starts and observes runs of immutable published revisions.
+service WorkflowRunService {
+  rpc StartWorkflowRun(StartWorkflowRunRequest) returns (StartWorkflowRunResponse);
+  rpc GetWorkflowRun(GetWorkflowRunRequest) returns (GetWorkflowRunResponse);
+  rpc ListWorkflowRuns(ListWorkflowRunsRequest) returns (ListWorkflowRunsResponse);
+  rpc GetWorkflowNodeRun(GetWorkflowNodeRunRequest) returns (GetWorkflowNodeRunResponse);
+  rpc FollowWorkflowRunEvents(FollowWorkflowRunEventsRequest) returns (stream WorkflowRunEvent);
+  rpc StopWorkflowRun(StopWorkflowRunRequest) returns (StopWorkflowRunResponse);
 }
 
 enum ProjectValidationSeverity {
@@ -185,6 +213,549 @@ enum CacheStatus {
   CACHE_STATUS_EXPIRED = 4;
   CACHE_STATUS_ORPHANED = 5;
   CACHE_STATUS_UNKNOWN = 6;
+}
+
+enum WorkflowValidationSeverity {
+  WORKFLOW_VALIDATION_SEVERITY_UNSPECIFIED = 0;
+  WORKFLOW_VALIDATION_SEVERITY_WARNING = 1;
+  WORKFLOW_VALIDATION_SEVERITY_ERROR = 2;
+}
+
+enum WorkflowTriggerKind {
+  WORKFLOW_TRIGGER_KIND_UNSPECIFIED = 0;
+  WORKFLOW_TRIGGER_KIND_MANUAL = 1;
+  WORKFLOW_TRIGGER_KIND_CRON = 2;
+  WORKFLOW_TRIGGER_KIND_INTERVAL = 3;
+  WORKFLOW_TRIGGER_KIND_WEBHOOK = 4;
+  WORKFLOW_TRIGGER_KIND_EVENT = 5;
+}
+
+enum WorkflowRunConcurrencyPolicy {
+  WORKFLOW_RUN_CONCURRENCY_POLICY_UNSPECIFIED = 0;
+  WORKFLOW_RUN_CONCURRENCY_POLICY_SERIAL = 1;
+  WORKFLOW_RUN_CONCURRENCY_POLICY_PARALLEL = 2;
+}
+
+enum WorkflowNodeFailurePolicy {
+  WORKFLOW_NODE_FAILURE_POLICY_UNSPECIFIED = 0;
+  WORKFLOW_NODE_FAILURE_POLICY_FAIL_WORKFLOW = 1;
+  WORKFLOW_NODE_FAILURE_POLICY_CONTINUE = 2;
+}
+
+enum WorkflowRunStatus {
+  WORKFLOW_RUN_STATUS_UNSPECIFIED = 0;
+  WORKFLOW_RUN_STATUS_QUEUED = 1;
+  WORKFLOW_RUN_STATUS_RUNNING = 2;
+  WORKFLOW_RUN_STATUS_CANCELING = 3;
+  WORKFLOW_RUN_STATUS_SUCCEEDED = 4;
+  WORKFLOW_RUN_STATUS_FAILED = 5;
+  WORKFLOW_RUN_STATUS_CANCELED = 6;
+}
+
+enum WorkflowNodeRunStatus {
+  WORKFLOW_NODE_RUN_STATUS_UNSPECIFIED = 0;
+  WORKFLOW_NODE_RUN_STATUS_BLOCKED = 1;
+  WORKFLOW_NODE_RUN_STATUS_READY = 2;
+  WORKFLOW_NODE_RUN_STATUS_RUNNING = 3;
+  WORKFLOW_NODE_RUN_STATUS_RETRY_WAIT = 4;
+  WORKFLOW_NODE_RUN_STATUS_SUCCEEDED = 5;
+  WORKFLOW_NODE_RUN_STATUS_FAILED = 6;
+  WORKFLOW_NODE_RUN_STATUS_SKIPPED = 7;
+  WORKFLOW_NODE_RUN_STATUS_CANCELED = 8;
+}
+
+enum WorkflowNodeAttemptStatus {
+  WORKFLOW_NODE_ATTEMPT_STATUS_UNSPECIFIED = 0;
+  WORKFLOW_NODE_ATTEMPT_STATUS_PENDING = 1;
+  WORKFLOW_NODE_ATTEMPT_STATUS_RUNNING = 2;
+  WORKFLOW_NODE_ATTEMPT_STATUS_SUCCEEDED = 3;
+  WORKFLOW_NODE_ATTEMPT_STATUS_FAILED = 4;
+  WORKFLOW_NODE_ATTEMPT_STATUS_CANCELED = 5;
+  WORKFLOW_NODE_ATTEMPT_STATUS_INTERRUPTED = 6;
+  WORKFLOW_NODE_ATTEMPT_STATUS_UNKNOWN = 7;
+}
+
+enum WorkflowRunEventType {
+  WORKFLOW_RUN_EVENT_TYPE_UNSPECIFIED = 0;
+  WORKFLOW_RUN_EVENT_TYPE_RUN_QUEUED = 1;
+  WORKFLOW_RUN_EVENT_TYPE_RUN_STARTED = 2;
+  WORKFLOW_RUN_EVENT_TYPE_RUN_CANCEL_REQUESTED = 3;
+  WORKFLOW_RUN_EVENT_TYPE_RUN_SUCCEEDED = 4;
+  WORKFLOW_RUN_EVENT_TYPE_RUN_FAILED = 5;
+  WORKFLOW_RUN_EVENT_TYPE_RUN_CANCELED = 6;
+  WORKFLOW_RUN_EVENT_TYPE_NODE_READY = 7;
+  WORKFLOW_RUN_EVENT_TYPE_NODE_STARTED = 8;
+  WORKFLOW_RUN_EVENT_TYPE_NODE_RETRY_SCHEDULED = 9;
+  WORKFLOW_RUN_EVENT_TYPE_NODE_SUCCEEDED = 10;
+  WORKFLOW_RUN_EVENT_TYPE_NODE_FAILED = 11;
+  WORKFLOW_RUN_EVENT_TYPE_NODE_SKIPPED = 12;
+  WORKFLOW_RUN_EVENT_TYPE_NODE_CANCELED = 13;
+  WORKFLOW_RUN_EVENT_TYPE_ATTEMPT_INTERRUPTED = 14;
+  WORKFLOW_RUN_EVENT_TYPE_NODE_OUTPUT = 15;
+  WORKFLOW_RUN_EVENT_TYPE_NODE_LOG = 16;
+}
+
+message CreateWorkflowRequest {
+  WorkflowSpec spec = 1;
+  string client_request_id = 2;
+}
+
+message CreateWorkflowResponse {
+  Workflow workflow = 1;
+  bool created = 2;
+}
+
+message GetWorkflowRequest {
+  string workflow_id = 1;
+  bool include_draft = 2;
+  bool include_current_revision_spec = 3;
+}
+
+message GetWorkflowResponse {
+  Workflow workflow = 1;
+}
+
+message ListWorkflowsRequest {
+  string query = 1;
+  bool include_deleted = 2;
+  bool enabled_only = 3;
+  uint32 offset = 4;
+  uint32 limit = 5;
+}
+
+message ListWorkflowsResponse {
+  repeated WorkflowSummary workflows = 1;
+  uint32 total_count = 2;
+  bool has_more = 3;
+  uint32 next_offset = 4;
+}
+
+message UpdateWorkflowDraftRequest {
+  string workflow_id = 1;
+  WorkflowSpec spec = 2;
+  // When set, the update fails if the stored draft hash differs.
+  string expected_spec_hash = 3;
+}
+
+message UpdateWorkflowDraftResponse {
+  WorkflowDraft draft = 1;
+  repeated WorkflowValidationIssue issues = 2;
+  bool unchanged = 3;
+}
+
+message ValidateWorkflowDraftRequest {
+  string workflow_id = 1;
+  // When present, validates this candidate without changing the stored draft.
+  // Otherwise the currently stored draft is validated.
+  WorkflowSpec spec = 2;
+}
+
+message ValidateWorkflowDraftResponse {
+  bool valid = 1;
+  repeated WorkflowValidationIssue issues = 2;
+  string spec_hash = 3;
+  WorkflowSpec normalized_spec = 4;
+}
+
+message PublishWorkflowRequest {
+  string workflow_id = 1;
+  // When set, publishing fails if the stored draft hash differs.
+  string expected_spec_hash = 2;
+  // When present, atomically changes the workflow enablement state.
+  optional bool enabled = 3;
+}
+
+message PublishWorkflowResponse {
+  WorkflowSummary workflow = 1;
+  WorkflowRevision revision = 2;
+  repeated WorkflowValidationIssue issues = 3;
+  bool published = 4;
+  bool unchanged = 5;
+}
+
+message GetWorkflowRevisionRequest {
+  string workflow_id = 1;
+  uint64 revision = 2;
+}
+
+message GetWorkflowRevisionResponse {
+  WorkflowRevision revision = 1;
+}
+
+message ListWorkflowRevisionsRequest {
+  string workflow_id = 1;
+  bool include_spec = 2;
+  uint32 offset = 3;
+  uint32 limit = 4;
+}
+
+message ListWorkflowRevisionsResponse {
+  repeated WorkflowRevision revisions = 1;
+  uint32 total_count = 2;
+  bool has_more = 3;
+  uint32 next_offset = 4;
+}
+
+message DeleteWorkflowRequest {
+  string workflow_id = 1;
+  string reason = 2;
+}
+
+message DeleteWorkflowResponse {
+  WorkflowSummary workflow = 1;
+  bool deleted = 2;
+}
+
+message SetWorkflowEnabledRequest {
+  string workflow_id = 1;
+  bool enabled = 2;
+}
+
+message SetWorkflowEnabledResponse {
+  WorkflowSummary workflow = 1;
+}
+
+message SetWorkflowTriggerEnabledRequest {
+  string workflow_id = 1;
+  string trigger_id = 2;
+  bool enabled = 3;
+}
+
+message SetWorkflowTriggerEnabledResponse {
+  WorkflowTrigger trigger = 1;
+}
+
+message ListWorkflowNodeTypesRequest {
+  string query = 1;
+  string category = 2;
+  bool exclude_triggers = 3;
+}
+
+message ListWorkflowNodeTypesResponse {
+  repeated WorkflowNodeTypeDescriptor node_types = 1;
+}
+
+message Workflow {
+  WorkflowSummary summary = 1;
+  WorkflowDraft draft = 2;
+  WorkflowRevision current_revision = 3;
+  repeated WorkflowTrigger triggers = 4;
+}
+
+message WorkflowSummary {
+  string workflow_id = 1;
+  string name = 2;
+  string description = 3;
+  bool enabled = 4;
+  uint64 current_revision = 5;
+  string current_spec_hash = 6;
+  string draft_spec_hash = 7;
+  uint32 node_count = 8;
+  uint32 trigger_count = 9;
+  uint32 running_run_count = 10;
+  string latest_run_id = 11;
+  string created_at = 12;
+  string updated_at = 13;
+  string deleted_at = 14;
+}
+
+message WorkflowDraft {
+  string workflow_id = 1;
+  WorkflowSpec spec = 2;
+  string spec_hash = 3;
+  uint64 draft_version = 4;
+  string created_at = 5;
+  string updated_at = 6;
+}
+
+message WorkflowRevision {
+  string workflow_id = 1;
+  uint64 revision = 2;
+  string spec_hash = 3;
+  WorkflowSpec spec = 4;
+  string created_at = 5;
+}
+
+message WorkflowSpec {
+  string name = 1;
+  string description = 2;
+  repeated WorkflowNode nodes = 3;
+  repeated WorkflowEdge edges = 4;
+  repeated WorkflowTriggerSpec triggers = 5;
+  WorkflowRunSettings settings = 6;
+  map<string, string> labels = 7;
+}
+
+message WorkflowNode {
+  string node_id = 1;
+  string name = 2;
+  string type = 3;
+  string version = 4;
+  google.protobuf.Struct config = 5;
+  // Each key is an input field and each value is a CEL expression.
+  map<string, string> input_bindings = 6;
+  // Optional CEL expression used when the complete input is a scalar or array.
+  string input_expression = 7;
+  uint64 timeout_ms = 8;
+  WorkflowRetryPolicy retry = 9;
+  WorkflowNodeFailurePolicy failure_policy = 10;
+  string sandbox_group = 11;
+  WorkflowNodePosition position = 12;
+  map<string, string> labels = 13;
+}
+
+message WorkflowEdge {
+  string edge_id = 1;
+  string source_node_id = 2;
+  string source_port = 3;
+  string target_node_id = 4;
+  string target_port = 5;
+  // Optional CEL expression evaluated after the source node succeeds.
+  string condition = 6;
+}
+
+message WorkflowTriggerSpec {
+  string trigger_id = 1;
+  string node_id = 2;
+  string name = 3;
+  WorkflowTriggerKind kind = 4;
+  bool enabled = 5;
+  google.protobuf.Struct config = 6;
+}
+
+message WorkflowRunSettings {
+  WorkflowRunConcurrencyPolicy concurrency_policy = 1;
+  uint32 max_parallel_nodes = 2;
+  uint32 max_event_chain_depth = 3;
+  uint64 default_node_timeout_ms = 4;
+}
+
+message WorkflowRetryPolicy {
+  uint32 max_attempts = 1;
+  uint64 initial_backoff_ms = 2;
+  uint64 max_backoff_ms = 3;
+  double multiplier = 4;
+}
+
+message WorkflowNodePosition {
+  double x = 1;
+  double y = 2;
+}
+
+message WorkflowTrigger {
+  string workflow_id = 1;
+  uint64 workflow_revision = 2;
+  string trigger_id = 3;
+  string node_id = 4;
+  string name = 5;
+  WorkflowTriggerKind kind = 6;
+  bool enabled = 7;
+  google.protobuf.Struct config = 8;
+  string next_run_at = 9;
+  string updated_at = 10;
+}
+
+message WorkflowValidationIssue {
+  WorkflowValidationSeverity severity = 1;
+  string code = 2;
+  string path = 3;
+  string message = 4;
+  string node_id = 5;
+  string edge_id = 6;
+  string trigger_id = 7;
+}
+
+message WorkflowNodeTypeDescriptor {
+  string type = 1;
+  string version = 2;
+  string display_name = 3;
+  string description = 4;
+  string category = 5;
+  google.protobuf.Struct config_schema = 6;
+  google.protobuf.Struct input_schema = 7;
+  google.protobuf.Struct output_schema = 8;
+  bool has_side_effects = 9;
+  bool is_trigger = 10;
+  bool supports_retries = 11;
+  bool requires_sandbox = 12;
+}
+
+message StartWorkflowRunRequest {
+  string workflow_id = 1;
+  // Zero selects the current published revision.
+  uint64 revision = 2;
+  string trigger_node_id = 3;
+  google.protobuf.Value input = 4;
+  string client_request_id = 5;
+  string correlation_id = 6;
+  string parent_event_id = 7;
+  string parent_run_id = 8;
+  uint32 event_chain_depth = 9;
+}
+
+message StartWorkflowRunResponse {
+  WorkflowRun run = 1;
+  bool started = 2;
+  bool deduplicated = 3;
+  repeated string warnings = 4;
+}
+
+message GetWorkflowRunRequest {
+  string run_id = 1;
+  bool include_node_runs = 2;
+}
+
+message GetWorkflowRunResponse {
+  WorkflowRunDetail run = 1;
+}
+
+message ListWorkflowRunsRequest {
+  string workflow_id = 1;
+  uint64 workflow_revision = 2;
+  WorkflowRunStatus status = 3;
+  string trigger_id = 4;
+  string started_from = 5;
+  string started_to = 6;
+  uint32 offset = 7;
+  uint32 limit = 8;
+}
+
+message ListWorkflowRunsResponse {
+  repeated WorkflowRun runs = 1;
+  uint32 total_count = 2;
+  bool has_more = 3;
+  uint32 next_offset = 4;
+}
+
+message GetWorkflowNodeRunRequest {
+  string run_id = 1;
+  string node_id = 2;
+}
+
+message GetWorkflowNodeRunResponse {
+  WorkflowNodeRun node_run = 1;
+  repeated WorkflowNodeAttempt attempts = 2;
+}
+
+message FollowWorkflowRunEventsRequest {
+  string run_id = 1;
+  // Events with a sequence greater than this value are returned.
+  uint64 after_sequence = 2;
+  // When false, the server returns the stored backlog and closes the stream.
+  bool follow = 3;
+}
+
+message StopWorkflowRunRequest {
+  string run_id = 1;
+  string reason = 2;
+}
+
+message StopWorkflowRunResponse {
+  WorkflowRun run = 1;
+  bool stop_requested = 2;
+}
+
+message WorkflowRun {
+  string run_id = 1;
+  string workflow_id = 2;
+  string workflow_name = 3;
+  uint64 workflow_revision = 4;
+  string spec_hash = 5;
+  string trigger_id = 6;
+  string trigger_node_id = 7;
+  WorkflowRunStatus status = 8;
+  google.protobuf.Value input = 9;
+  google.protobuf.Value output = 10;
+  string client_request_id = 11;
+  string correlation_id = 12;
+  string parent_event_id = 13;
+  string parent_run_id = 14;
+  uint32 event_chain_depth = 15;
+  uint32 total_node_count = 16;
+  uint32 completed_node_count = 17;
+  uint32 failed_node_count = 18;
+  string error = 19;
+  string cancel_reason = 20;
+  string created_at = 21;
+  string started_at = 22;
+  string completed_at = 23;
+  string updated_at = 24;
+  int64 duration_ms = 25;
+  string cancel_requested_at = 26;
+}
+
+message WorkflowRunDetail {
+  WorkflowRun summary = 1;
+  repeated WorkflowNodeRun node_runs = 2;
+}
+
+message WorkflowNodeRun {
+  string run_id = 1;
+  string workflow_id = 2;
+  uint64 workflow_revision = 3;
+  string node_id = 4;
+  string node_name = 5;
+  string node_type = 6;
+  WorkflowNodeRunStatus status = 7;
+  google.protobuf.Value input = 8;
+  google.protobuf.Value output = 9;
+  string raw_output = 10;
+  string error = 11;
+  uint32 current_attempt = 12;
+  uint32 max_attempts = 13;
+  string sandbox_id = 14;
+  string lease_owner = 15;
+  string lease_expires_at = 16;
+  repeated WorkflowArtifact artifacts = 17;
+  string created_at = 18;
+  string ready_at = 19;
+  string started_at = 20;
+  string completed_at = 21;
+  string updated_at = 22;
+  int64 duration_ms = 23;
+}
+
+message WorkflowNodeAttempt {
+  string attempt_id = 1;
+  string run_id = 2;
+  string node_id = 3;
+  uint32 attempt = 4;
+  string execution_id = 5;
+  string idempotency_key = 6;
+  WorkflowNodeAttemptStatus status = 7;
+  google.protobuf.Value input = 8;
+  google.protobuf.Value output = 9;
+  string raw_output = 10;
+  string error = 11;
+  bool output_truncated = 12;
+  repeated WorkflowArtifact artifacts = 13;
+  string created_at = 14;
+  string started_at = 15;
+  string completed_at = 16;
+  int64 duration_ms = 17;
+}
+
+message WorkflowArtifact {
+  string artifact_id = 1;
+  string name = 2;
+  string media_type = 3;
+  string path = 4;
+  uint64 size_bytes = 5;
+  string sha256 = 6;
+  bool truncated = 7;
+}
+
+message WorkflowRunEvent {
+  string event_id = 1;
+  string run_id = 2;
+  uint64 sequence = 3;
+  WorkflowRunEventType type = 4;
+  string node_id = 5;
+  string attempt_id = 6;
+  WorkflowRunStatus run_status = 7;
+  WorkflowNodeRunStatus node_status = 8;
+  google.protobuf.Value data = 9;
+  string created_at = 10;
 }
 
 message ValidateProjectRequest {

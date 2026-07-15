@@ -35,6 +35,7 @@ func (s *eventStore) ensureEventSchema(ctx context.Context) error {
 			publisher_type TEXT NOT NULL DEFAULT '',
 			publisher_id TEXT NOT NULL DEFAULT '',
 			publisher_run_id TEXT NOT NULL DEFAULT '',
+			event_chain_depth INTEGER NOT NULL DEFAULT 0,
 			replay_of_event_id TEXT NOT NULL DEFAULT '',
 			claim_id TEXT NOT NULL DEFAULT '',
 			claim_until INTEGER NOT NULL DEFAULT 0,
@@ -93,6 +94,7 @@ func (s *eventStore) ensureEventSchema(ctx context.Context) error {
 		}
 	}
 	for column, definition := range map[string]string{
+		"event_chain_depth":  "INTEGER NOT NULL DEFAULT 0",
 		"replay_of_event_id": "TEXT NOT NULL DEFAULT ''",
 		"claim_id":           "TEXT NOT NULL DEFAULT ''",
 		"claim_until":        "INTEGER NOT NULL DEFAULT 0",
@@ -139,9 +141,9 @@ func (s *eventStore) CreateEvent(ctx context.Context, item domain.TopicEventReco
 	}
 	result, err := s.db.ExecContext(ctx, `INSERT INTO event(
 		id, topic, source, provider, intent, correlation_id, idempotency_key, delivery_id, payload_hash, payload_json,
-		dispatch_status, parent_event_id, publisher_type, publisher_id, publisher_run_id, replay_of_event_id,
+		dispatch_status, parent_event_id, publisher_type, publisher_id, publisher_run_id, event_chain_depth, replay_of_event_id,
 		claim_id, claim_until, attempt_count, next_attempt_at, last_error, dead_letter_at, created_at, dispatched_at
-	) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+	) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 		normalized.ID,
 		normalized.Topic,
 		normalized.Source,
@@ -157,6 +159,7 @@ func (s *eventStore) CreateEvent(ctx context.Context, item domain.TopicEventReco
 		normalized.PublisherType,
 		normalized.PublisherID,
 		normalized.PublisherRunID,
+		normalized.EventChainDepth,
 		normalized.ReplayOfEventID,
 		normalized.ClaimID,
 		domain.NonZeroTimeUnixMilli(normalized.ClaimUntil),

@@ -1,0 +1,72 @@
+{
+  "spec": {
+    "name": "Parallel agent review",
+    "description": "Run two independent Agents in parallel, then join their outputs in one LLM summary.",
+    "nodes": [
+      {
+        "nodeId": "trigger",
+        "name": "Manual trigger",
+        "type": "manual",
+        "version": "v1",
+        "config": {},
+        "position": { "x": 0, "y": 180 }
+      },
+      {
+        "nodeId": "security",
+        "name": "Security review",
+        "type": "agent",
+        "version": "v1",
+        "config": { "agent_definition_id": "security-reviewer" },
+        "inputBindings": { "prompt": "\"Review this input for security risks: \" + trigger.change" },
+        "position": { "x": 260, "y": 80 }
+      },
+      {
+        "nodeId": "reliability",
+        "name": "Reliability review",
+        "type": "agent",
+        "version": "v1",
+        "config": { "agent_definition_id": "reliability-reviewer" },
+        "inputBindings": { "prompt": "\"Review this input for reliability risks: \" + trigger.change" },
+        "position": { "x": 260, "y": 280 }
+      },
+      {
+        "nodeId": "summary",
+        "name": "Merge reviews",
+        "type": "llm",
+        "version": "v1",
+        "config": {
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "summary": { "type": "string" },
+              "priority": { "type": "string" }
+            },
+            "required": ["summary", "priority"],
+            "additionalProperties": false
+          }
+        },
+        "inputBindings": {
+          "prompt": "\"Merge these two reviews into JSON. Security: \" + nodes.security._raw_text + \" Reliability: \" + nodes.reliability._raw_text"
+        },
+        "position": { "x": 560, "y": 180 }
+      }
+    ],
+    "edges": [
+      { "edgeId": "trigger-security", "sourceNodeId": "trigger", "sourcePort": "output", "targetNodeId": "security", "targetPort": "input" },
+      { "edgeId": "trigger-reliability", "sourceNodeId": "trigger", "sourcePort": "output", "targetNodeId": "reliability", "targetPort": "input" },
+      { "edgeId": "security-summary", "sourceNodeId": "security", "sourcePort": "output", "targetNodeId": "summary", "targetPort": "security" },
+      { "edgeId": "reliability-summary", "sourceNodeId": "reliability", "sourcePort": "output", "targetNodeId": "summary", "targetPort": "reliability" }
+    ],
+    "triggers": [
+      { "triggerId": "manual", "nodeId": "trigger", "name": "Manual", "kind": "WORKFLOW_TRIGGER_KIND_MANUAL", "enabled": true, "config": {} }
+    ],
+    "settings": {
+      "concurrencyPolicy": "WORKFLOW_RUN_CONCURRENCY_POLICY_SERIAL",
+      "maxParallelNodes": 4,
+      "maxEventChainDepth": 16,
+      "defaultNodeTimeoutMs": "300000"
+    },
+    "labels": { "example": "parallel-agents" }
+  },
+  "clientRequestId": "example-parallel-agents"
+}

@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"errors"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -15,6 +16,72 @@ import (
 	"agent-compose/pkg/storage/configstore"
 	"agent-compose/pkg/storage/sessionstore"
 )
+
+func TestStartWorkflowBackgroundManagersRecoversBeforeStartingRootScopedRunners(t *testing.T) {
+	rootCtx, cancel := context.WithCancel(context.Background())
+	started := make(chan string, 3)
+	stopped := make(chan string, 2)
+	components := workflowBackgroundComponents{
+		recover: func(context.Context) error {
+			started <- "recover"
+			return nil
+		},
+		controller: func(ctx context.Context) error {
+			started <- "controller"
+			<-ctx.Done()
+			stopped <- "controller"
+			return ctx.Err()
+		},
+		scheduler: func(ctx context.Context) error {
+			started <- "scheduler"
+			<-ctx.Done()
+			stopped <- "scheduler"
+			return ctx.Err()
+		},
+	}
+	if err := startWorkflowBackgroundManagers(rootCtx, context.Background(), components); err != nil {
+		t.Fatalf("startWorkflowBackgroundManagers returned error: %v", err)
+	}
+	if first := <-started; first != "recover" {
+		t.Fatalf("first workflow lifecycle call = %q, want recovery", first)
+	}
+	seen := map[string]bool{<-started: true, <-started: true}
+	if !seen["controller"] || !seen["scheduler"] {
+		t.Fatalf("started workflow managers = %#v", seen)
+	}
+	cancel()
+	for range 2 {
+		select {
+		case <-stopped:
+		case <-time.After(time.Second):
+			t.Fatal("workflow manager did not stop with the root context")
+		}
+	}
+}
+
+func TestStartWorkflowBackgroundManagersDoesNotStartWorkersAfterRecoveryFailure(t *testing.T) {
+	wantErr := errors.New("recovery failed")
+	started := make(chan string, 2)
+	err := startWorkflowBackgroundManagers(context.Background(), context.Background(), workflowBackgroundComponents{
+		recover: func(context.Context) error { return wantErr },
+		controller: func(context.Context) error {
+			started <- "controller"
+			return nil
+		},
+		scheduler: func(context.Context) error {
+			started <- "scheduler"
+			return nil
+		},
+	})
+	if !errors.Is(err, wantErr) {
+		t.Fatalf("startWorkflowBackgroundManagers error = %v, want %v", err, wantErr)
+	}
+	select {
+	case manager := <-started:
+		t.Fatalf("workflow manager %q started after failed recovery", manager)
+	default:
+	}
+}
 
 func TestReconcilePendingSessionStateMarksStaleStartupFailed(t *testing.T) {
 	ctx := context.Background()

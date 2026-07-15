@@ -359,33 +359,53 @@ func (r BindResolver) Resolve(source string) (string, error) {
 	if source == "" {
 		return "", fmt.Errorf("bind mount source is required")
 	}
+	logicalRoot := strings.TrimSpace(r.ProjectRoot)
 	path := source
 	if !filepath.IsAbs(path) {
-		root := strings.TrimSpace(r.ProjectRoot)
-		if root == "" {
+		if logicalRoot == "" {
 			var err error
-			root, err = os.Getwd()
+			logicalRoot, err = os.Getwd()
 			if err != nil {
 				return "", fmt.Errorf("resolve current dir: %w", err)
 			}
 		}
-		path = filepath.Join(root, path)
+		path = filepath.Join(logicalRoot, path)
 	}
 	absPath, err := filepath.Abs(filepath.Clean(path))
 	if err != nil {
 		return "", fmt.Errorf("resolve bind mount source %s: %w", source, err)
 	}
-	if evaluated, err := filepath.EvalSymlinks(absPath); err == nil {
-		absPath = evaluated
+	evaluatedPath := absPath
+	if evaluated, evaluateErr := filepath.EvalSymlinks(absPath); evaluateErr == nil {
+		evaluatedPath = evaluated
 	}
-	info, err := os.Stat(absPath)
+	info, err := os.Stat(evaluatedPath)
 	if err != nil {
-		return "", fmt.Errorf("stat bind mount source %s: %w", absPath, err)
+		return "", fmt.Errorf("stat bind mount source %s: %w", evaluatedPath, err)
 	}
 	if !info.IsDir() {
-		return "", fmt.Errorf("bind mount source %s is not a directory", absPath)
+		return "", fmt.Errorf("bind mount source %s is not a directory", evaluatedPath)
 	}
-	return absPath, nil
+	return rebaseBindPathToLogicalRoot(logicalRoot, evaluatedPath), nil
+}
+
+func rebaseBindPathToLogicalRoot(logicalRoot, evaluatedPath string) string {
+	if strings.TrimSpace(logicalRoot) == "" {
+		return evaluatedPath
+	}
+	logicalRoot, err := filepath.Abs(filepath.Clean(logicalRoot))
+	if err != nil {
+		return evaluatedPath
+	}
+	evaluatedRoot, err := filepath.EvalSymlinks(logicalRoot)
+	if err != nil {
+		return evaluatedPath
+	}
+	relative, err := filepath.Rel(evaluatedRoot, evaluatedPath)
+	if err != nil || relative == ".." || strings.HasPrefix(relative, ".."+string(filepath.Separator)) {
+		return evaluatedPath
+	}
+	return filepath.Join(logicalRoot, relative)
 }
 
 func ReservedTargetWarning(target string) string {

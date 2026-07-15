@@ -29,6 +29,7 @@ Concretely, agent-compose provides:
 - **Three runtime drivers**: `docker` (default), `boxlite` (microVM), and `microsandbox`.
 - A **scheduler** with `cron`, `interval`, `timeout`, and `event` triggers — or full inline JavaScript scheduler scripts.
 - **Event triggers and webhooks** for event-driven agent runs.
+- **Durable multi-agent workflows** with immutable revisions, DAG fan-out/join, CEL conditions, retries, cancellation, and resumable run events. See the [V1 workflow guide](docs/zh-CN/workflows-v1.md).
 - **Workspaces** provisioned from a local directory or a Git repository.
 - A **Runtime LLM Facade** that brokers LLM credentials so provider keys never enter guest containers.
 - **MCP servers, reusable skills, and named volumes** per agent.

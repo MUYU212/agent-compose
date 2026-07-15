@@ -18,6 +18,14 @@ func TestIntegrationAdapterRuntimeWorkflows(t *testing.T) {
 	t.Run("capability guide http", TestSandboxRPCBridgeCapabilityGuideFromHTTPProvider)
 	t.Run("adapter helpers", TestAdapterHelperCoverage)
 	t.Run("capability sandbox resolver", TestCapabilitySandboxResolverCoverage)
+	t.Run("workflow frozen agent", TestWorkflowRunFrozenAgentResolver)
+	t.Run("workflow agent structured output", TestWorkflowAgentInvokerUsesFrozenDefinitionAndStructuredOutput)
+	t.Run("workflow agent timeout", TestWorkflowAgentInvokerHonorsTimeout)
+	t.Run("workflow command cancellation", TestWorkflowCommandInvokerMapsRequestAndCancellation)
+	t.Run("workflow LLM structured output", TestWorkflowLLMInvokerHTTPStructuredOutputAndTimeout)
+	t.Run("workflow durable event", TestWorkflowEventPublisherIsDurableAndIdempotent)
+	t.Run("workflow capability action", TestWorkflowCapabilityActionProviderRegistersAndCallsConnectEndpoint)
+	t.Run("workflow sandbox groups", TestWorkflowSandboxManagerGroupsWithinRunOnly)
 }
 
 func TestE2EAdapterRuntimeWorkflows(t *testing.T) {
